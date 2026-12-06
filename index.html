@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xpfT7mTvoLmjXULt75KL8MemOeFourgHSyR3ozj+PE8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OT+GMQ0nnIdsN/TRBPP2RdKF+bai5G9V/3VYIycuCYU=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>李欣妍 Hsin-Yen Lee｜作品集與工具箱</title>
@@ -566,6 +566,19 @@
   .cv-list .ic{border:none;background:var(--fill);color:var(--ink);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;flex:0 0 auto}
   .cv-list .ic:hover{background:var(--line)}
   .cv-list .ic:disabled{opacity:.3;cursor:default}
+  .rd-ctl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 24px;margin-top:18px}
+  .rd-slider{display:flex;align-items:center;gap:10px;flex:1 1 280px;font-size:15px;font-weight:500}
+  .rd-slider input[type=range]{flex:1;min-width:100px;accent-color:var(--ink)}
+  .rd-slider input[type=number]{width:78px;flex:0 0 auto}
+  .rd-fmt{flex:0 1 230px}
+  .rd-view{margin:18px 0 0;text-align:center}
+  .cv-list button.dl{border:none;background:none;padding:0;font:inherit;font-weight:600;color:var(--link);cursor:pointer;white-space:nowrap}
+  .cv-list button.dl:disabled{opacity:.5;cursor:default}
+  .rd-view canvas{display:inline-block;max-width:100%;max-height:420px;
+    background:repeating-conic-gradient(var(--fill) 0 25%,var(--card) 0 50%) 0 0/20px 20px}
+  .rd-view figcaption{font-size:13px;color:var(--ink-2);margin-top:6px}
+  .cv-list li.on{box-shadow:inset 0 0 0 2px var(--ink-3)}
+  .cv-list li .nm.pick{cursor:pointer}
   .cv-how{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px}
   .cv-how li{color:var(--ink-2);font-size:15px;line-height:1.7}
   .code{font-family:var(--mono);font-size:14px;line-height:1.7;background:var(--fill-2);border-radius:var(--r-sm);padding:16px 18px;margin-top:10px;overflow-x:auto;white-space:pre}
@@ -1044,6 +1057,7 @@
     <button type="button" role="tab" aria-selected="true" data-tab="heic" data-en="HEIC → JPG">HEIC → JPG</button>
     <button type="button" role="tab" aria-selected="false" data-tab="merge" data-en="Merge PDFs">PDF 合併</button>
     <button type="button" role="tab" aria-selected="false" data-tab="word" data-en="PDF → Word">PDF → Word</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="round" data-en="Rounded corners">圖片圓角</button>
   </div>
 
   <div data-cv="heic">
@@ -1085,6 +1099,23 @@
         <li data-en="Slides and multi-column pages keep every text block pinned to its spot, with charts and shapes kept as a background picture. The text is still editable.">簡報和多欄排版的頁面，每一段文字都固定在原本的位置，圖表和形狀變成背景圖，文字一樣可以編輯。</li>
         <li data-en="Not possible: editing charts and shapes themselves, and scanned PDFs, which have no text and need OCR first.">做不到的：圖表和形狀本身沒辦法編輯；掃描檔沒有文字，要先做 OCR。</li>
       </ul>
+    </div>
+  </div>
+
+  <div data-cv="round" hidden>
+    <div class="panel">
+      <label class="drop" id="rdDrop"><input type="file" id="rdFile" accept="image/*,.heic,.heif" multiple>
+        <b data-en="Choose images">選擇圖片</b><span data-en="or drop them here. JPG, PNG, WebP and HEIC all work.">或拖到這裡，JPG、PNG、WebP、HEIC 都可以。</span></label>
+      <div class="rd-ctl">
+        <div class="seg" id="rdUnit"><button type="button" data-u="pct" aria-pressed="true" data-en="% of short side">短邊的 %</button><button type="button" data-u="px" aria-pressed="false" data-en="Pixels (px)">像素 px</button></div>
+        <label class="rd-slider"><span data-en="Corner radius">圓角大小</span><input type="range" id="rdR" min="0" max="50" step="1" value="10"><input type="number" class="input" id="rdNum" min="0" max="50" value="10" aria-label="圓角大小" data-en-label="Corner radius"><span id="rdUnitLbl">%</span></label>
+        <div class="field rd-fmt"><label for="rdFmt" data-en="Save as">儲存格式</label><select class="input" id="rdFmt"><option value="image/png" selected data-en="PNG (transparent corners)">PNG（角落透明）</option><option value="image/webp" data-en="WebP (transparent, smaller)">WebP（透明、檔案較小）</option></select></div>
+      </div>
+      <p class="note" id="rdHint" data-en="Everything outside the rounded corners is made fully transparent, so it blends into any background. 50% of the short side turns a square into a circle.">圓角外面會變成完全透明，放到什麼背景上都不會有白邊。設成短邊的 50%，正方形就會變成圓形。</p>
+      <figure class="rd-view" id="rdView" hidden><canvas id="rdCv" aria-label="圓角預覽" data-en-label="Rounded corner preview"></canvas><figcaption id="rdCap"></figcaption></figure>
+      <p class="note" id="rdMsg"></p>
+      <ul class="cv-list" id="rdList"></ul>
+      <div class="btns" id="rdAllBox" hidden style="margin-top:14px"><button type="button" class="pill dark" id="rdAll" data-en="Download all (ZIP)">全部下載（ZIP）</button></div>
     </div>
   </div>
 </main>
@@ -1695,7 +1726,7 @@
       return sv(doc(66, 'PDF', '#d23a2a') + doc(256, 'DOCX', '#2f6fd6') +
         '<path d="M170 114H236" stroke-width="8" style="stroke:var(--fill)" ' + S + '/><path class="t-flow" pathLength="1" d="M170 114H236" stroke-width="8" style="stroke:var(--link)" ' + S + '/>' +
         '<path d="M226 102l14 12-14 12" stroke-width="6" style="fill:none;stroke:var(--ink)" ' + S + '/>' +
-        '<text x="203" y="210" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink-2)">HEIC &#8594; JPG &#183; PDF + PDF</text>');
+        '<text x="203" y="210" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink-2)">HEIC &#8594; JPG &#183; PDF + PDF &#183; &#9634;</text>');
     }
   };
   TOOL_ART.n = 0;
@@ -1710,7 +1741,7 @@
       icon:'<path d="M22 5l7 7-3 3-7-7z M19 8L7 20l-2 7 7-2 12-12"/><path d="M9 21l4 4"/>'},
     {href:'#deadline', name:['比賽倒數', 'Deadline Countdown'], desc:['在比賽時可以設定繳交截止時間，|大字倒數好刺激。', 'Set the submission deadline during a competition.|A big countdown that keeps the adrenaline going.'],
       icon:'<path d="M9 4h16M9 30h16M11 4c0 8 12 8 12 13s-12 5-12 13M23 4c0 8-12 8-12 13s12 5 12 13"/>'},
-    {href:'#convert', name:['檔案轉換', 'File Converter'], desc:['不論你要 HEIC 轉 JPG、PDF 合併、|PDF 轉可編輯的 Word 都 OK！|全部都在瀏覽器裡處理，檔案不會上傳。', 'HEIC to JPG, merging PDFs, or PDF to editable Word, all OK!|Everything runs in your browser and no file is uploaded.'],
+    {href:'#convert', name:['檔案轉換', 'File Converter'], desc:['不論你要 HEIC 轉 JPG、PDF 合併、|PDF 轉可編輯的 Word、圖片圓角都 OK！|全部都在瀏覽器裡處理，檔案不會上傳。', 'HEIC to JPG, merging PDFs, PDF to editable Word or rounded image corners, all OK!|Everything runs in your browser and no file is uploaded.'],
       icon:'<path d="M8 4h12l6 6v8M8 4v26h10M20 4v6h6"/><path d="M22 24h9M27 20l4 4-4 4"/>'}
   ];
 
@@ -2465,6 +2496,128 @@
       saveBlob(await z.generateAsync({type:'blob'}), 'heic-to-jpg.zip');
     } catch (e) { $('heicMsg').textContent = tx(LIB_FAIL); }
   });
+
+  /* --- rounded corners (corners outside the radius become fully transparent) --- */
+  // only the File and a small preview are kept per image; full size is decoded again at download time
+  var RD = {items:[], sel:null, unit:'pct'}, rdBusy = Promise.resolve(), RD_PREV = 900;
+  function isHeic(f){ return /\.(heic|heif)$/i.test(f.name) || /hei[cf]/i.test(f.type); }
+  async function rdDecode(f){
+    if (!isHeic(f)) return await createImageBitmap(f);
+    try { return await createImageBitmap(f); } catch (e) {}
+    var heic = await loadMod('heic-to.min.js');
+    return await createImageBitmap(await heic.heicTo({blob:f, type:'image/png'}));
+  }
+  function rdRadius(w, h){
+    var s = Math.min(w, h), v = Math.max(0, +$('rdR').value || 0);
+    return Math.min(s / 2, RD.unit === 'pct' ? s * v / 100 : v);
+  }
+  function rdDraw(src, w, h, r, c){
+    c.width = w; c.height = h;
+    var g = c.getContext('2d');
+    g.clearRect(0, 0, w, h); g.drawImage(src, 0, 0, w, h);
+    if (r > 0) {
+      // keep only the pixels inside the rounded rectangle; the rest gets alpha 0 (anti-aliased edge)
+      g.globalCompositeOperation = 'destination-in';
+      g.beginPath(); g.moveTo(r, 0);
+      g.arcTo(w, 0, w, h, r); g.arcTo(w, h, 0, h, r); g.arcTo(0, h, 0, 0, r); g.arcTo(0, 0, w, 0, r);
+      g.closePath(); g.fill();
+      g.globalCompositeOperation = 'source-over';
+    }
+    return c;
+  }
+  function rdMaxPx(){ return RD.sel ? Math.floor(Math.min(RD.sel.w, RD.sel.h) / 2) : 1000; }
+  function rdLimits(){
+    var max = RD.unit === 'pct' ? 50 : rdMaxPx();
+    $('rdR').max = $('rdNum').max = max;
+    if (+$('rdR').value > max) $('rdR').value = max;
+    $('rdNum').value = $('rdR').value;
+    $('rdUnitLbl').textContent = RD.unit === 'pct' ? '%' : 'px';
+  }
+  function rdPreview(){
+    var it = RD.sel;
+    $('rdView').hidden = !it;
+    if (!it) return;
+    var k = it.thumb.width / it.w, r = rdRadius(it.w, it.h);
+    rdDraw(it.thumb, it.thumb.width, it.thumb.height, r * k, $('rdCv'));
+    $('rdCap').textContent = it.w + ' × ' + it.h + ' px · ' + t('圓角半徑 ', 'corner radius ') + Math.round(r) + ' px' +
+      (RD.items.length > 1 ? t('（每張圖都用同樣的設定）', ' (same setting for every image)') : '');
+  }
+  function rdSelect(it){
+    RD.items.forEach(function(o){ o.row.li.classList.toggle('on', o === it && RD.items.length > 1); });
+    RD.sel = it; rdLimits(); rdPreview();
+  }
+  async function rdExport(it){
+    var bmp = await rdDecode(it.file), c = document.createElement('canvas');
+    rdDraw(bmp, bmp.width, bmp.height, rdRadius(bmp.width, bmp.height), c);
+    if (bmp.close) bmp.close();
+    var b = await new Promise(function(res){ c.toBlob(res, $('rdFmt').value, 0.92); });
+    c.width = c.height = 0;
+    if (!b) throw new Error('big');
+    // browsers that can't write WebP fall back to PNG, so name the file after what was actually made
+    return {blob:b, name:baseName(it.file.name) + (b.type === 'image/webp' ? '.webp' : '.png')};
+  }
+  function rdErr(e){ return e && e.message === 'lib' ? tx(LIB_FAIL) : e && e.message === 'big' ? t('圖片太大，這個瀏覽器存不了', 'Image too large for this browser') : t('處理失敗', 'Processing failed'); }
+  segInit('rdUnit', 'aria-pressed', function(b){
+    var u = b.getAttribute('data-u'), v = +$('rdR').value || 0, it = RD.sel;
+    if (u === RD.unit) return;
+    // keep the same look when switching units
+    if (it) { var s = Math.min(it.w, it.h); v = u === 'px' ? Math.round(s * v / 100) : Math.round(v / s * 100); }
+    else v = u === 'px' ? 40 : 10;
+    RD.unit = u; $('rdR').max = u === 'pct' ? 50 : rdMaxPx(); $('rdR').value = v; rdLimits(); rdPreview();
+  });
+  $('rdR').addEventListener('input', function(){ $('rdNum').value = this.value; rdPreview(); });
+  $('rdNum').addEventListener('input', function(){
+    var v = Math.max(0, Math.min(+this.max, Math.round(+this.value || 0)));
+    $('rdR').value = v; rdPreview();
+  });
+  $('rdNum').addEventListener('change', function(){ this.value = $('rdR').value; });
+  dropZone('rdDrop', function(files){
+    $('rdMsg').textContent = files.length > LIM.heicN ? t('一次最多 ' + LIM.heicN + ' 張，只處理前 ' + LIM.heicN + ' 張。', 'Up to ' + LIM.heicN + ' images at a time; only the first ' + LIM.heicN + ' were added.') : '';
+    files.slice(0, LIM.heicN).forEach(function(f){
+      var row = cvRow('rdList', f.name);
+      if (!/^image\//.test(f.type) && !isHeic(f)) { row.error(t('不是圖片檔', 'Not an image')); return; }
+      if (f.size > LIM.heicMB * MB) { row.error(t('超過 ' + LIM.heicMB + ' MB', 'Over ' + LIM.heicMB + ' MB')); return; }
+      rdBusy = rdBusy.then(async function(){
+        row.status(t('讀取中…', 'Reading…'));
+        try {
+          var bmp = await rdDecode(f), k = Math.min(1, RD_PREV / Math.max(bmp.width, bmp.height)), th = document.createElement('canvas');
+          th.width = Math.max(1, Math.round(bmp.width * k)); th.height = Math.max(1, Math.round(bmp.height * k));
+          th.getContext('2d').drawImage(bmp, 0, 0, th.width, th.height);
+          var it = {file:f, w:bmp.width, h:bmp.height, thumb:th, row:row};
+          if (bmp.close) bmp.close();
+          row.status(it.w + ' × ' + it.h);
+          var nm = row.li.querySelector('.nm'); nm.classList.add('pick'); nm.title = t('點一下預覽', 'Click to preview');
+          nm.addEventListener('click', function(){ rdSelect(it); });
+          var btn = el('button', 'dl', t('下載', 'Download') + ' ↓'); btn.type = 'button'; row.li.appendChild(btn);
+          btn.addEventListener('click', async function(){
+            btn.disabled = true; row.status(t('處理中…', 'Processing…'));
+            try { var o = await rdExport(it); saveBlob(o.blob, o.name); row.status(it.w + ' × ' + it.h + ' · ' + fmtSize(o.blob.size)); }
+            catch (e) { row.error(rdErr(e)); }
+            btn.disabled = false;
+          });
+          RD.items.push(it);
+          if (!RD.sel) rdSelect(it); else rdSelect(RD.sel);
+          $('rdAllBox').hidden = RD.items.length < 2;
+        } catch (e) { row.error(e && e.message === 'lib' ? tx(LIB_FAIL) : t('讀不出這張圖', 'Couldn\'t read this image')); }
+      });
+    });
+  });
+  $('rdAll').addEventListener('click', async function(){
+    var b = this; b.disabled = true; $('rdMsg').textContent = t('處理中…', 'Processing…');
+    try {
+      await loadLib(CDN.zip);
+      var z = new JSZip(), used = {};
+      for (var i = 0; i < RD.items.length; i++) {
+        var o = await rdExport(RD.items[i]), n = o.name, k = 1, ext = n.slice(n.lastIndexOf('.'));
+        while (used[n]) n = baseName(o.name) + '-' + (++k) + ext;
+        used[n] = 1; z.file(n, o.blob);
+      }
+      saveBlob(await z.generateAsync({type:'blob'}), 'rounded-images.zip');
+      $('rdMsg').textContent = '';
+    } catch (e) { $('rdMsg').textContent = rdErr(e); }
+    b.disabled = false;
+  });
+  rdLimits();
 
   /* --- PDF merge --- */
   var MERGE = [];
