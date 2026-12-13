@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gihdLvQQy4gbv0xOhSyMOlqq1Q5C4FOPDNp1myAPT3o=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY4t2ljSpbdjceAmVWKiUXw43JsNUkht5kFx6f2K1EM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>李欣妍 Hsin-Yen Lee｜作品集與工具箱</title>
@@ -1749,15 +1749,24 @@
   // line-art covers for the toolbox cards, same style as the project illustrations
   var TOOL_ART = {
     round: function(){
-      var u = 'g' + (++TOOL_ART.n);
+      // 7 s loop: crop the wide photo → round the corners → add a white frame → drop a shadow → rewind
+      var u = 'g' + (++TOOL_ART.n), KT = '0;.14;.3;.48;.6;.72;.9;1', SPL = Array(8).join('.4 0 .2 1;').slice(0, -1);
+      var an = function(attr, v){ return RM ? '' : '<animate attributeName="' + attr + '" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="' + KT + '" keySplines="' + SPL + '" values="' + v + '"/>'; };
+      var geo = function(y, extra, more){
+        return '<rect x="' + (RM ? 110 : 70) + '" y="' + y + '" width="' + (RM ? 180 : 260) + '" height="150" rx="' + (RM ? 38 : 0) + '" ' + extra + '>' +
+          an('x', '70;70;110;110;110;110;110;70') + an('width', '260;260;180;180;180;180;180;260') + an('rx', '0;0;0;38;38;38;38;0') + (more || '') + '</rect>';
+      };
       return sv('<defs><pattern id="' + u + 'ck" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" style="fill:var(--card)"/><rect width="8" height="8" style="fill:var(--fill)"/><rect x="8" y="8" width="8" height="8" style="fill:var(--fill)"/></pattern>' +
-        '<linearGradient id="' + u + 'sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8a33d"/><stop offset="1" stop-color="#3d6be8"/></linearGradient></defs>' +
-        '<rect x="110" y="40" width="180" height="150" style="fill:url(#' + u + 'ck)"/>' +
-        '<rect class="rd-art" x="110" y="40" width="180" height="150" rx="38" style="fill:url(#' + u + 'sky)"/>' +
-        '<path d="M110 168l52-50 36 34 28-26 64 54" style="fill:none;stroke:#fff;stroke-width:6" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<circle cx="240" cy="86" r="14" style="fill:#fff"/>' +
-        '<path d="M110 40h40M110 40v40" stroke-width="3" stroke-dasharray="5 5" style="fill:none;stroke:var(--ink-3)"/>' +
-        '<text x="200" y="222" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink-2)">' + t('裁切 &#183; 圓角 &#183; 外框 &#183; 陰影', 'crop &#183; round &#183; frame &#183; shadow') + '</text>');
+        '<linearGradient id="' + u + 'sky" gradientUnits="userSpaceOnUse" x1="70" y1="40" x2="330" y2="190"><stop offset="0" stop-color="#e8a33d"/><stop offset="1" stop-color="#3d6be8"/></linearGradient>' +
+        '<clipPath id="' + u + 'cl">' + geo(40, '') + '</clipPath>' +
+        '<filter id="' + u + 'bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs>' +
+        '<g transform="translate(0 5)"><rect x="110" y="40" width="180" height="150" style="fill:url(#' + u + 'ck)"/>' +
+        geo(50, 'style="fill:#000" filter="url(#' + u + 'bl)" opacity="' + (RM ? .4 : 0) + '"', an('opacity', '0;0;0;0;0;.4;.4;0')) +
+        '<g clip-path="url(#' + u + 'cl)"><rect x="70" y="40" width="260" height="150" style="fill:url(#' + u + 'sky)"/>' +
+        '<path d="M70 170l62-58 40 36 32-28 60 50l70-44" style="fill:none;stroke:#fff;stroke-width:6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="250" cy="86" r="14" style="fill:#fff"/></g>' +
+        geo(40, 'style="fill:none;stroke:#fff" stroke-width="' + (RM ? 7 : 0) + '"', an('stroke-width', '0;0;0;0;7;7;7;0')) +
+        (RM ? '' : '<rect x="110" y="40" width="180" height="150" stroke-width="3" stroke-dasharray="6 5" style="fill:none;stroke:var(--ink-2)">' + an('opacity', '1;1;0;0;0;0;0;1') + '</rect>') + '</g>');
     },
     calc: function(){
       var bands = ['#7a4a22', '#1b1b1b', '#d23a2a', '#c9a227'], b = '';
