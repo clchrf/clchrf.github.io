@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cVWjjW9iW6cZwsEBpMXCFxOeF1JJ0T6CKZxTvrbNSkI=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gihdLvQQy4gbv0xOhSyMOlqq1Q5C4FOPDNp1myAPT3o=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>李欣妍 Hsin-Yen Lee｜作品集與工具箱</title>
@@ -566,17 +566,38 @@
   .cv-list .ic{border:none;background:var(--fill);color:var(--ink);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;flex:0 0 auto}
   .cv-list .ic:hover{background:var(--line)}
   .cv-list .ic:disabled{opacity:.3;cursor:default}
-  .rd-ctl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 24px;margin-top:18px}
-  .rd-slider{display:flex;align-items:center;gap:10px;flex:1 1 280px;font-size:15px;font-weight:500}
-  .rd-slider input[type=range]{flex:1;min-width:100px;accent-color:var(--ink)}
-  .rd-slider input[type=number]{width:78px;flex:0 0 auto}
-  .rd-fmt{flex:0 1 230px}
-  .rd-view{margin:18px 0 0;text-align:center}
+  .rd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 32px;margin-top:22px;align-items:start}
+  .rd-ctl{display:grid;gap:26px;min-width:0}
+  .rd-sec{display:grid;gap:12px;min-width:0}
+  .rd-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+  .rd-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .rd-chips .chip[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink)}
+  .rd-pre{display:inline-flex;align-items:center;gap:6px}
+  .rd-pre svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.6}
+  .rd-pre svg .sh{fill:currentColor;stroke:none;opacity:.25}
+  .rd-pre svg .in{fill:currentColor;stroke:none;opacity:.35}
+  .rd-pre svg .bg{fill:currentColor;stroke:none;opacity:.18}
+  .rd-pre.flash{background:var(--btn);color:var(--btn-ink)}
+  .rd-custom{display:flex;align-items:center;gap:8px}
+  .rd-custom input{width:80px}
+  .rd-slider{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;min-width:0}
+  .rd-slider .rd-lb{flex:0 0 3.6em}
+  .rd-slider input[type=range]{flex:1;min-width:60px;accent-color:var(--ink)}
+  .rd-slider input[type=number]{width:72px;flex:0 0 auto}
+  .rd-slider .rd-u{flex:0 0 2.6em;font-size:14px;color:var(--ink-2)}
+  .rd-sp{flex:0 0 40px}
+  .rd-color{flex:0 0 auto;width:40px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+  .rd-tip{margin:0}
+  .rd-fmt{max-width:260px}
+  .rd-view{margin:0;text-align:center;position:sticky;top:76px;min-width:0}
+  .rd-view canvas{display:inline-block;vertical-align:top;outline-offset:3px;
+    background:repeating-conic-gradient(var(--fill) 0 25%,var(--card) 0 50%) 0 0/20px 20px}
+  .rd-view canvas.crop{cursor:grab;touch-action:none}
+  .rd-view canvas.crop.drag{cursor:grabbing}
+  .rd-view figcaption{font-size:13px;color:var(--ink-2);margin-top:6px}
+  @media (max-width:860px){ .rd-grid{grid-template-columns:1fr} .rd-view{order:-1;position:static} }
   .cv-list button.dl{border:none;background:none;padding:0;font:inherit;font-weight:600;color:var(--link);cursor:pointer;white-space:nowrap}
   .cv-list button.dl:disabled{opacity:.5;cursor:default}
-  .rd-view canvas{display:inline-block;max-width:100%;max-height:420px;
-    background:repeating-conic-gradient(var(--fill) 0 25%,var(--card) 0 50%) 0 0/20px 20px}
-  .rd-view figcaption{font-size:13px;color:var(--ink-2);margin-top:6px}
   .cv-list li.on{box-shadow:inset 0 0 0 2px var(--ink-3)}
   .cv-list li .nm.pick{cursor:pointer}
   .cv-how{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px}
@@ -1057,7 +1078,6 @@
     <button type="button" role="tab" aria-selected="true" data-tab="heic" data-en="HEIC → JPG">HEIC → JPG</button>
     <button type="button" role="tab" aria-selected="false" data-tab="merge" data-en="Merge PDFs">PDF 合併</button>
     <button type="button" role="tab" aria-selected="false" data-tab="word" data-en="PDF → Word">PDF → Word</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="round" data-en="Rounded corners">圖片圓角</button>
   </div>
 
   <div data-cv="heic">
@@ -1102,21 +1122,73 @@
     </div>
   </div>
 
-  <div data-cv="round" hidden>
-    <div class="panel">
-      <label class="drop" id="rdDrop"><input type="file" id="rdFile" accept="image/*,.heic,.heif" multiple>
-        <b data-en="Choose images">選擇圖片</b><span data-en="or drop them here. JPG, PNG, WebP and HEIC all work.">或拖到這裡，JPG、PNG、WebP、HEIC 都可以。</span></label>
+</main>
+
+<!-- ===================== ROUNDED CORNERS ===================== -->
+<main class="wrap" data-view="round" hidden>
+  <div class="tool-top">
+    <a class="back" href="#tools" data-en="‹ Toolbox">‹ 工具箱</a>
+    <h1 class="tool-title" data-en="Round, Crop &amp; Frame Images">圖片圓角・裁切・外框</h1>
+    <p class="tool-sub" data-en="Crop to a ratio, round the corners and add a frame, padding or a shadow, with a live preview. Everything outside the corners becomes transparent unless you pick a background color. Images are processed in your browser and never uploaded. Up to 30 images of 40 MB each.">裁切成固定比例、把角變圓，再加上外框、留白或陰影，邊調邊看預覽。圓角外面預設是透明的，想要底色也可以自己選。圖片只在你的瀏覽器裡處理，不會上傳；一次最多 30 張、每張 40 MB。</p>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <label class="drop" id="rdDrop"><input type="file" id="rdFile" accept="image/*,.heic,.heif" multiple>
+      <b data-en="Choose images">選擇圖片</b><span data-en="or drop them here. JPG, PNG, WebP and HEIC all work.">或拖到這裡，JPG、PNG、WebP、HEIC 都可以。</span></label>
+    <div class="rd-grid">
       <div class="rd-ctl">
-        <div class="seg" id="rdUnit"><button type="button" data-u="pct" aria-pressed="true" data-en="% of short side">短邊的 %</button><button type="button" data-u="px" aria-pressed="false" data-en="Pixels (px)">像素 px</button></div>
-        <label class="rd-slider"><span data-en="Corner radius">圓角大小</span><input type="range" id="rdR" min="0" max="50" step="1" value="10"><input type="number" class="input" id="rdNum" min="0" max="50" value="10" aria-label="圓角大小" data-en-label="Corner radius"><span id="rdUnitLbl">%</span></label>
-        <div class="field rd-fmt"><label for="rdFmt" data-en="Save as">儲存格式</label><select class="input" id="rdFmt"><option value="image/png" selected data-en="PNG (transparent corners)">PNG（角落透明）</option><option value="image/webp" data-en="WebP (transparent, smaller)">WebP（透明、檔案較小）</option></select></div>
+        <div class="rd-sec">
+          <div class="k" data-en="Quick styles">快速套用</div>
+          <div class="rd-chips" id="rdPresets">
+            <button type="button" class="chip rd-pre" data-p="round"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4.5" width="16" height="11" rx="3.5"/></svg><span data-en="Corners only">只有圓角</span></button>
+            <button type="button" class="chip rd-pre" data-p="avatar"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/></svg><span data-en="Round avatar">圓形頭貼</span></button>
+            <button type="button" class="chip rd-pre" data-p="app"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="4"/></svg><span data-en="App icon">App 圖示</span></button>
+            <button type="button" class="chip rd-pre" data-p="slide"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="6" width="13" height="9" rx="1.5" class="sh"/><rect x="3" y="5" width="13" height="9" rx="1.5"/></svg><span data-en="Slide screenshot">簡報截圖</span></button>
+            <button type="button" class="chip rd-pre" data-p="photo"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="1.5"/><rect x="5" y="6.5" width="10" height="7" rx="1" class="in"/></svg><span data-en="White-framed photo">白框相片</span></button>
+            <button type="button" class="chip rd-pre" data-p="card"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3.5" width="17" height="13" rx="1" class="bg"/><rect x="5" y="6.5" width="10" height="7" rx="2"/></svg><span data-en="Soft card">柔和卡片</span></button>
+            <button type="button" class="chip rd-pre" data-p="clear"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="5" width="13" height="10"/></svg><span data-en="Reset all">全部清除</span></button>
+          </div>
+          <p class="note rd-tip" data-en="One tap sets the crop, corners, frame and shadow together. You can still fine-tune everything below.">按一下會一次設定好裁切、圓角、外框和陰影，之後還是可以在下面微調。</p>
+        </div>
+        <div class="rd-sec">
+          <div class="k" data-en="Crop to a ratio">裁切比例</div>
+          <div class="rd-chips" id="rdRatio">
+            <button type="button" class="chip" data-r="0" aria-pressed="true" data-en="Original">原圖</button>
+            <button type="button" class="chip" data-r="1" aria-pressed="false">1:1</button>
+            <button type="button" class="chip" data-r="1.3333333" aria-pressed="false">4:3</button>
+            <button type="button" class="chip" data-r="0.75" aria-pressed="false">3:4</button>
+            <button type="button" class="chip" data-r="1.7777778" aria-pressed="false">16:9</button>
+            <button type="button" class="chip" data-r="0.5625" aria-pressed="false">9:16</button>
+            <button type="button" class="chip" data-r="0.7070707" aria-pressed="false" data-en="A4 portrait">A4 直</button>
+            <button type="button" class="chip" data-r="1.4142857" aria-pressed="false" data-en="A4 landscape">A4 橫</button>
+            <button type="button" class="chip" data-r="c" aria-pressed="false" data-en="Custom">自訂</button>
+          </div>
+          <div class="rd-custom" id="rdCustom" hidden><input type="number" class="input" id="rdRW" min="1" max="100" value="3" aria-label="寬" data-en-label="Width"><span>:</span><input type="number" class="input" id="rdRH" min="1" max="100" value="2" aria-label="高" data-en-label="Height"></div>
+          <label class="rd-slider" id="rdZoomRow" hidden><span class="rd-lb" data-en="Zoom">放大</span><input type="range" id="rdZoom" min="100" max="400" step="1" value="100"><output id="rdZoomOut" class="rd-u">100%</output></label>
+          <p class="note rd-tip" id="rdCropTip" hidden data-en="Drag the preview to move the crop. With the preview selected, arrow keys work too. Each image keeps its own crop position.">拖曳預覽圖可以移動裁切位置，點一下預覽圖後也可以用方向鍵。每張圖的裁切位置分開記。</p>
+        </div>
+        <div class="rd-sec">
+          <div class="rd-head"><div class="k" data-en="Sizes">尺寸</div>
+            <div class="seg" id="rdUnit"><button type="button" data-u="pct" aria-pressed="true" data-en="% of short side">短邊的 %</button><button type="button" data-u="px" aria-pressed="false" data-en="Pixels (px)">像素 px</button></div></div>
+          <label class="rd-slider"><span class="rd-lb" data-en="Corners">圓角</span><input type="range" id="rd-rad" min="0" max="50" step="1" value="10"><input type="number" class="input" id="rd-radN" min="0" max="50" value="10" aria-label="圓角" data-en-label="Corner radius"><span class="rd-u">%</span><span class="rd-sp"></span></label>
+          <label class="rd-slider"><span class="rd-lb" data-en="Frame">外框</span><input type="range" id="rd-bord" min="0" max="20" step="1" value="0"><input type="number" class="input" id="rd-bordN" min="0" max="20" value="0" aria-label="外框粗細" data-en-label="Frame width"><span class="rd-u">%</span><input type="color" class="rd-color" id="rdBCol" value="#ffffff" aria-label="外框顏色" data-en-label="Frame color"></label>
+          <label class="rd-slider"><span class="rd-lb" data-en="Padding">留白</span><input type="range" id="rd-pad" min="0" max="40" step="1" value="0"><input type="number" class="input" id="rd-padN" min="0" max="40" value="0" aria-label="留白" data-en-label="Padding"><span class="rd-u">%</span><span class="rd-sp"></span></label>
+          <label class="rd-slider"><span class="rd-lb" data-en="Shadow">陰影</span><input type="range" id="rd-shad" min="0" max="20" step="1" value="0"><input type="number" class="input" id="rd-shadN" min="0" max="20" value="0" aria-label="陰影" data-en-label="Shadow"><span class="rd-u">%</span><span class="rd-sp"></span></label>
+          <p class="note rd-tip" data-en="% is measured on the short side after cropping, so images of different sizes come out looking the same. Corners at 50% make a circle or pill. A shadow adds the space it needs around the image.">% 是用裁切後的短邊來算，大小不同的圖也會長得一樣。圓角 50% 會變成圓形或膠囊形。開陰影時會自動在外圍留出需要的空間。</p>
+        </div>
+        <div class="rd-sec">
+          <div class="rd-head"><div class="k" data-en="Background">背景</div>
+            <div class="seg" id="rdBg"><button type="button" data-b="none" aria-pressed="true" data-en="Transparent">透明</button><button type="button" data-b="color" aria-pressed="false" data-en="Color">顏色</button></div>
+            <input type="color" class="rd-color" id="rdBgCol" value="#f5f5f7" hidden aria-label="背景顏色" data-en-label="Background color"></div>
+          <div class="field rd-fmt"><label for="rdFmt" data-en="Save as">儲存格式</label><select class="input" id="rdFmt"><option value="image/png" selected data-en="PNG (keeps transparency)">PNG（保留透明）</option><option value="image/webp" data-en="WebP (transparent, smaller)">WebP（透明、檔案較小）</option></select></div>
+        </div>
       </div>
-      <p class="note" id="rdHint" data-en="Everything outside the rounded corners is made fully transparent, so it blends into any background. 50% of the short side turns a square into a circle.">圓角外面會變成完全透明，放到什麼背景上都不會有白邊。設成短邊的 50%，正方形就會變成圓形。</p>
-      <figure class="rd-view" id="rdView" hidden><canvas id="rdCv" aria-label="圓角預覽" data-en-label="Rounded corner preview"></canvas><figcaption id="rdCap"></figcaption></figure>
-      <p class="note" id="rdMsg"></p>
-      <ul class="cv-list" id="rdList"></ul>
-      <div class="btns" id="rdAllBox" hidden style="margin-top:14px"><button type="button" class="pill dark" id="rdAll" data-en="Download all (ZIP)">全部下載（ZIP）</button></div>
+      <figure class="rd-view" id="rdView">
+        <canvas id="rdCv" tabindex="0" aria-label="預覽" data-en-label="Preview"></canvas><figcaption id="rdCap"></figcaption>
+      </figure>
     </div>
+    <p class="note" id="rdMsg"></p>
+    <ul class="cv-list" id="rdList"></ul>
+    <div class="btns" id="rdAllBox" hidden style="margin-top:14px"><button type="button" class="pill dark" id="rdAll" data-en="Download all (ZIP)">全部下載（ZIP）</button></div>
   </div>
 </main>
 
@@ -1377,7 +1449,7 @@
   new MutationObserver(drawThemeBtn).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 
   /* ================= router ================= */
-  var VIEWS = ['tools','calc','kmap','timer','hsv','deadline','convert','policy'], current = 'home';
+  var VIEWS = ['tools','round','calc','kmap','timer','hsv','deadline','convert','policy'], current = 'home';
   function route(){
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
     var view = VIEWS.indexOf(h) >= 0 ? h : 'home', changed = view !== current;
@@ -1676,6 +1748,17 @@
   }
   // line-art covers for the toolbox cards, same style as the project illustrations
   var TOOL_ART = {
+    round: function(){
+      var u = 'g' + (++TOOL_ART.n);
+      return sv('<defs><pattern id="' + u + 'ck" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" style="fill:var(--card)"/><rect width="8" height="8" style="fill:var(--fill)"/><rect x="8" y="8" width="8" height="8" style="fill:var(--fill)"/></pattern>' +
+        '<linearGradient id="' + u + 'sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8a33d"/><stop offset="1" stop-color="#3d6be8"/></linearGradient></defs>' +
+        '<rect x="110" y="40" width="180" height="150" style="fill:url(#' + u + 'ck)"/>' +
+        '<rect class="rd-art" x="110" y="40" width="180" height="150" rx="38" style="fill:url(#' + u + 'sky)"/>' +
+        '<path d="M110 168l52-50 36 34 28-26 64 54" style="fill:none;stroke:#fff;stroke-width:6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="240" cy="86" r="14" style="fill:#fff"/>' +
+        '<path d="M110 40h40M110 40v40" stroke-width="3" stroke-dasharray="5 5" style="fill:none;stroke:var(--ink-3)"/>' +
+        '<text x="200" y="222" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink-2)">' + t('裁切 &#183; 圓角 &#183; 外框 &#183; 陰影', 'crop &#183; round &#183; frame &#183; shadow') + '</text>');
+    },
     calc: function(){
       var bands = ['#7a4a22', '#1b1b1b', '#d23a2a', '#c9a227'], b = '';
       bands.forEach(function(c, i){ b += '<rect x="' + (166 + i * 18 + (i === 3 ? 10 : 0)) + '" y="96" width="9" height="48" rx="2" style="fill:' + c + '"/>'; });
@@ -1727,11 +1810,13 @@
       return sv(doc(66, 'PDF', '#d23a2a') + doc(256, 'DOCX', '#2f6fd6') +
         '<path d="M170 114H236" stroke-width="8" style="stroke:var(--fill)" ' + S + '/><path class="t-flow" pathLength="1" d="M170 114H236" stroke-width="8" style="stroke:var(--link)" ' + S + '/>' +
         '<path d="M226 102l14 12-14 12" stroke-width="6" style="fill:none;stroke:var(--ink)" ' + S + '/>' +
-        '<text x="203" y="210" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink-2)">HEIC &#8594; JPG &#183; PDF + PDF &#183; &#9634;</text>');
+        '<text x="203" y="210" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink-2)">HEIC &#8594; JPG &#183; PDF + PDF</text>');
     }
   };
   TOOL_ART.n = 0;
   var TOOLS = [
+    {href:'#round', name:['圖片圓角・裁切・外框', 'Round, Crop & Frame'], desc:['裁成 1:1、16:9 等固定比例，|四個角變圓、加外框、留白和陰影，|圓角外直接變透明，可以一次處理很多張。', 'Crop to 1:1, 16:9 and other ratios.|Round the corners and add a frame, padding or a shadow.|Corners turn transparent, and many images at once.'],
+      icon:'<rect x="5" y="7" width="24" height="20" rx="7"/><path d="M9 22l6-6 4 4 3-3 3 3"/><circle cx="22" cy="13" r="1.5"/>'},
     {href:'#calc', name:['電子計算機', 'Electronics Calculator'], desc:['電阻色碼、電容代碼、LED 限流電阻、分壓、RC 時間常數，|常用計算 All in one。', 'Resistor colors, capacitor codes, LED resistors, dividers and RC time constants.|Everyday calculations, all in one.'],
       icon:'<path d="M3 17h6M25 17h6"/><rect x="9" y="11" width="16" height="12" rx="4"/><path d="M14 11v12M18 11v12M21 11v12"/>'},
     {href:'#kmap', name:['卡諾圖化簡', 'Karnaugh Map Solver'], desc:['點格子或輸入 Σm，自動化簡成 SOP／POS，|還可以畫出邏輯閘電路圖！', 'Click cells or type Σm to get the minimal SOP / POS form.|It draws the logic gate circuit too!'],
@@ -1742,7 +1827,7 @@
       icon:'<path d="M22 5l7 7-3 3-7-7z M19 8L7 20l-2 7 7-2 12-12"/><path d="M9 21l4 4"/>'},
     {href:'#deadline', name:['比賽倒數', 'Deadline Countdown'], desc:['在比賽時可以設定繳交截止時間，|大字倒數好刺激。', 'Set the submission deadline during a competition.|A big countdown that keeps the adrenaline going.'],
       icon:'<path d="M9 4h16M9 30h16M11 4c0 8 12 8 12 13s-12 5-12 13M23 4c0 8-12 8-12 13s12 5 12 13"/>'},
-    {href:'#convert', name:['檔案轉換', 'File Converter'], desc:['不論你要 HEIC 轉 JPG、PDF 合併、|PDF 轉可編輯的 Word、圖片圓角都 OK！|全部都在瀏覽器裡處理，檔案不會上傳。', 'HEIC to JPG, merging PDFs, PDF to editable Word or rounded image corners, all OK!|Everything runs in your browser and no file is uploaded.'],
+    {href:'#convert', name:['檔案轉換', 'File Converter'], desc:['不論你要 HEIC 轉 JPG、PDF 合併、|PDF 轉可編輯的 Word 都 OK！|全部都在瀏覽器裡處理，檔案不會上傳。', 'HEIC to JPG, merging PDFs, or PDF to editable Word, all OK!|Everything runs in your browser and no file is uploaded.'],
       icon:'<path d="M8 4h12l6 6v8M8 4v26h10M20 4v6h6"/><path d="M22 24h9M27 20l4 4-4 4"/>'}
   ];
 
@@ -2498,9 +2583,10 @@
     } catch (e) { $('heicMsg').textContent = tx(LIB_FAIL); }
   });
 
-  /* --- rounded corners (corners outside the radius become fully transparent) --- */
+  /* --- image tool: crop → rounded corners → frame → padding / background → shadow --- */
   // only the File and a small preview are kept per image; full size is decoded again at download time
-  var RD = {items:[], sel:null, unit:'pct'}, rdBusy = Promise.resolve(), RD_PREV = 900;
+  var RD = {items:[], sel:null, unit:'pct', ratio:0, bg:'none'}, rdBusy = Promise.resolve(), RD_PREV = 1200;
+  var RD_KEYS = ['rad', 'bord', 'pad', 'shad'], RD_PCT = {rad:50, bord:20, pad:40, shad:20};  // slider max in % of the short side
   function isHeic(f){ return /\.(heic|heif)$/i.test(f.name) || /hei[cf]/i.test(f.type); }
   async function rdDecode(f){
     if (!isHeic(f)) return await createImageBitmap(f);
@@ -2508,48 +2594,112 @@
     var heic = await loadMod('heic-to.min.js');
     return await createImageBitmap(await heic.heicTo({blob:f, type:'image/png'}));
   }
-  function rdRadius(w, h){
-    var s = Math.min(w, h), v = Math.max(0, +$('rdR').value || 0);
-    return Math.min(s / 2, RD.unit === 'pct' ? s * v / 100 : v);
+  function rdAspect(){
+    if (RD.ratio !== 'c') return RD.ratio;
+    var w = +$('rdRW').value, h = +$('rdRH').value;
+    return w > 0 && h > 0 ? w / h : 0;
   }
-  function rdDraw(src, w, h, r, c){
-    c.width = w; c.height = h;
-    var g = c.getContext('2d');
-    g.clearRect(0, 0, w, h); g.drawImage(src, 0, 0, w, h);
-    if (r > 0) {
+  function rdOpts(){
+    var o = {unit:RD.unit, ratio:rdAspect(), bcol:$('rdBCol').value, bg:RD.bg === 'color' ? $('rdBgCol').value : null};
+    RD_KEYS.forEach(function(k){ o[k] = Math.max(0, +$('rd-' + k).value || 0); });
+    return o;
+  }
+  // geometry in original-image pixels; it.cx / it.cy (crop centre, 0–1) and it.z (zoom) belong to each image
+  function rdGeo(it, o){
+    var sw = it.w, sh = it.h, a = o.ratio, cw = sw, ch = sh;
+    if (a) { if (sw / sh > a) { ch = sh; cw = sh * a; } else { cw = sw; ch = sw / a; } cw /= it.z; ch /= it.z; }
+    var cx = Math.min(sw - cw / 2, Math.max(cw / 2, it.cx * sw)), cy = Math.min(sh - ch / 2, Math.max(ch / 2, it.cy * sh));
+    it.cx = cx / sw; it.cy = cy / sh;
+    var W = Math.max(1, Math.round(cw)), H = Math.max(1, Math.round(ch)), s = Math.min(W, H);
+    var px = function(v){ return o.unit === 'pct' ? s * v / 100 : v; };
+    var bl = px(o.shad), oy = bl / 3;
+    return {sx:cx - cw / 2, sy:cy - ch / 2, cw:cw, ch:ch, W:W, H:H, s:s, r:Math.min(s / 2, px(o.rad)), b:px(o.bord), bl:bl, oy:oy,
+      M:Math.max(px(o.pad), bl ? bl * 1.2 + oy : 0)};
+  }
+  function rrect(g, x, y, w, h, r){
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    g.beginPath(); g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+  // k = scale from original pixels to src pixels (the small preview, or ~1 for the full image)
+  function rdRender(src, k, g, o, c){
+    var R = function(v){ return Math.round(v * k); };
+    var W = Math.max(1, R(g.W)), H = Math.max(1, R(g.H)), B = R(g.b), M = R(g.M);
+    var I = document.createElement('canvas'); I.width = W; I.height = H;
+    var ig = I.getContext('2d'); ig.imageSmoothingQuality = 'high';
+    ig.drawImage(src, g.sx * k, g.sy * k, g.cw * k, g.ch * k, 0, 0, W, H);
+    if (g.r > 0) {
       // keep only the pixels inside the rounded rectangle; the rest gets alpha 0 (anti-aliased edge)
-      g.globalCompositeOperation = 'destination-in';
-      g.beginPath(); g.moveTo(r, 0);
-      g.arcTo(w, 0, w, h, r); g.arcTo(w, h, 0, h, r); g.arcTo(0, h, 0, 0, r); g.arcTo(0, 0, w, 0, r);
-      g.closePath(); g.fill();
-      g.globalCompositeOperation = 'source-over';
+      ig.globalCompositeOperation = 'destination-in'; rrect(ig, 0, 0, W, H, g.r * k); ig.fill();
     }
+    var L = I;
+    if (B > 0) {
+      L = document.createElement('canvas'); L.width = W + 2 * B; L.height = H + 2 * B;
+      var lg = L.getContext('2d');
+      lg.fillStyle = o.bcol; rrect(lg, 0, 0, L.width, L.height, g.r > 0 ? g.r * k + B : 0); lg.fill();
+      lg.drawImage(I, B, B);
+    }
+    c.width = L.width + 2 * M; c.height = L.height + 2 * M;
+    var x = c.getContext('2d');
+    x.clearRect(0, 0, c.width, c.height);
+    if (o.bg) { x.fillStyle = o.bg; x.fillRect(0, 0, c.width, c.height); }
+    if (g.bl > 0) { x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = g.bl * k; x.shadowOffsetY = g.oy * k; }
+    x.drawImage(L, M, M);
+    x.shadowColor = 'rgba(0,0,0,0)'; x.shadowBlur = 0; x.shadowOffsetY = 0;
+    I.width = I.height = 0; L.width = L.height = 0;
     return c;
   }
-  function rdMaxPx(){ return RD.sel ? Math.floor(Math.min(RD.sel.w, RD.sel.h) / 2) : 1000; }
+  // sample picture shown before anything is chosen, so every control can be tried right away (never downloaded)
+  function rdDemo(){
+    if (RD.demo) return RD.demo;
+    var c = document.createElement('canvas'); c.width = 1200; c.height = 750;
+    var g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 1200, 750);
+    gr.addColorStop(0, '#e8a33d'); gr.addColorStop(1, '#3d6be8');
+    g.fillStyle = gr; g.fillRect(0, 0, 1200, 750);
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '700 150px -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+    g.fillText('Cindy', 600, 385);
+    return (RD.demo = {w:1200, h:750, thumb:c, cx:0.5, cy:0.5, z:1, demo:true});
+  }
+  function rdCur(){ return RD.sel || rdDemo(); }
+  function rdShort(){ return rdGeo(rdCur(), rdOpts()).s; }
   function rdLimits(){
-    var max = RD.unit === 'pct' ? 50 : rdMaxPx();
-    $('rdR').max = $('rdNum').max = max;
-    if (+$('rdR').value > max) $('rdR').value = max;
-    $('rdNum').value = $('rdR').value;
-    $('rdUnitLbl').textContent = RD.unit === 'pct' ? '%' : 'px';
+    var s = rdShort() || 1000;
+    RD_KEYS.forEach(function(k){
+      var r = $('rd-' + k), n = $('rd-' + k + 'N'), max = RD.unit === 'pct' ? RD_PCT[k] : Math.max(1, Math.round(s * RD_PCT[k] / 100));
+      r.max = n.max = max;
+      if (+r.value > max) r.value = max;
+      n.value = r.value;
+    });
+    document.querySelectorAll('[data-view="round"] .rd-slider .rd-u:not(output)').forEach(function(u){ u.textContent = RD.unit === 'pct' ? '%' : 'px'; });
+  }
+  function rdCropUI(){
+    var on = !!rdAspect();
+    $('rdZoomRow').hidden = $('rdCropTip').hidden = !on;
+    $('rdCv').classList.toggle('crop', on);
+    var z = Math.round(rdCur().z * 100);
+    $('rdZoom').value = z; $('rdZoomOut').textContent = z + '%';
   }
   function rdPreview(){
-    var it = RD.sel;
-    $('rdView').hidden = !it;
-    if (!it) return;
-    var k = it.thumb.width / it.w, r = rdRadius(it.w, it.h);
-    rdDraw(it.thumb, it.thumb.width, it.thumb.height, r * k, $('rdCv'));
-    $('rdCap').textContent = it.w + ' × ' + it.h + ' px · ' + t('圓角半徑 ', 'corner radius ') + Math.round(r) + ' px' +
-      (RD.items.length > 1 ? t('（每張圖都用同樣的設定）', ' (same setting for every image)') : '');
+    var it = rdCur(), o = rdOpts(), g = rdGeo(it, o);
+    var cv = rdRender(it.thumb, it.thumb.width / it.w, g, o, $('rdCv'));
+    // fill the preview column (up to 520 px tall) even when a zoomed crop leaves only a few preview pixels
+    var vw = $('rdView').clientWidth, f = Math.min(vw / cv.width, 520 / cv.height);
+    if (vw) cv.style.width = Math.round(cv.width * f) + 'px'; if (vw) cv.style.height = Math.round(cv.height * f) + 'px';
+    var b = Math.round(g.b), M = Math.round(g.M);
+    $('rdCap').textContent = (it.demo ? t('範例圖，選好圖片就會換成你的 · ', 'Sample image, replaced once you choose yours · ') : '') + t('輸出 ', 'Output ') + (g.W + 2 * b + 2 * M) + ' × ' + (g.H + 2 * b + 2 * M) + ' px · ' +
+      t('圓角半徑 ', 'corner radius ') + Math.round(g.r) + ' px' + (b ? t(' · 外框 ', ' · frame ') + b + ' px' : '') +
+      (RD.items.length > 1 ? t('（每張圖都用同樣的設定）', ' (same settings for every image)') : '');
   }
+  function rdRefresh(){ rdLimits(); rdCropUI(); rdPreview(); }
   function rdSelect(it){
     RD.items.forEach(function(o){ o.row.li.classList.toggle('on', o === it && RD.items.length > 1); });
-    RD.sel = it; rdLimits(); rdPreview();
+    RD.sel = it; rdRefresh();
   }
   async function rdExport(it){
-    var bmp = await rdDecode(it.file), c = document.createElement('canvas');
-    rdDraw(bmp, bmp.width, bmp.height, rdRadius(bmp.width, bmp.height), c);
+    var o = rdOpts(), bmp = await rdDecode(it.file), c = document.createElement('canvas');
+    rdRender(bmp, bmp.width / it.w, rdGeo(it, o), o, c);
     if (bmp.close) bmp.close();
     var b = await new Promise(function(res){ c.toBlob(res, $('rdFmt').value, 0.92); });
     c.width = c.height = 0;
@@ -2559,19 +2709,58 @@
   }
   function rdErr(e){ return e && e.message === 'lib' ? tx(LIB_FAIL) : e && e.message === 'big' ? t('圖片太大，這個瀏覽器存不了', 'Image too large for this browser') : t('處理失敗', 'Processing failed'); }
   segInit('rdUnit', 'aria-pressed', function(b){
-    var u = b.getAttribute('data-u'), v = +$('rdR').value || 0, it = RD.sel;
+    var u = b.getAttribute('data-u');
     if (u === RD.unit) return;
     // keep the same look when switching units
-    if (it) { var s = Math.min(it.w, it.h); v = u === 'px' ? Math.round(s * v / 100) : Math.round(v / s * 100); }
-    else v = u === 'px' ? 40 : 10;
-    RD.unit = u; $('rdR').max = u === 'pct' ? 50 : rdMaxPx(); $('rdR').value = v; rdLimits(); rdPreview();
+    var s = rdShort() || 400;
+    RD_KEYS.forEach(function(k){
+      var r = $('rd-' + k), v = +r.value || 0;
+      r.max = 100000; r.value = u === 'px' ? Math.round(s * v / 100) : Math.round(v / s * 100);
+    });
+    RD.unit = u; rdRefresh();
   });
-  $('rdR').addEventListener('input', function(){ $('rdNum').value = this.value; rdPreview(); });
-  $('rdNum').addEventListener('input', function(){
-    var v = Math.max(0, Math.min(+this.max, Math.round(+this.value || 0)));
-    $('rdR').value = v; rdPreview();
+  segInit('rdRatio', 'aria-pressed', function(b){
+    var v = b.getAttribute('data-r');
+    RD.ratio = v === 'c' ? 'c' : +v; $('rdCustom').hidden = v !== 'c';
+    rdRefresh();
   });
-  $('rdNum').addEventListener('change', function(){ this.value = $('rdR').value; });
+  segInit('rdBg', 'aria-pressed', function(b){ RD.bg = b.getAttribute('data-b'); $('rdBgCol').hidden = RD.bg !== 'color'; rdPreview(); });
+  ['rdRW', 'rdRH'].forEach(function(id){ $(id).addEventListener('input', rdRefresh); });
+  ['rdBCol', 'rdBgCol'].forEach(function(id){ $(id).addEventListener('input', rdPreview); });
+  RD_KEYS.forEach(function(k){
+    var r = $('rd-' + k), n = $('rd-' + k + 'N');
+    r.addEventListener('input', function(){ n.value = r.value; rdPreview(); });
+    n.addEventListener('input', function(){ r.value = Math.max(0, Math.min(+r.max, Math.round(+n.value || 0))); rdPreview(); });
+    n.addEventListener('change', function(){ n.value = r.value; });
+  });
+  $('rdZoom').addEventListener('input', function(){
+    $('rdZoomOut').textContent = this.value + '%';
+    rdCur().z = this.value / 100; rdLimits(); rdPreview();
+  });
+  (function(){
+    // drag the preview (or use arrow keys) to move the crop window over the image
+    var c = $('rdCv'), drag = null;
+    function nudge(dx, dy){ var it = rdCur(); it.cx -= dx / it.w; it.cy -= dy / it.h; rdPreview(); }
+    function scale(){ var it = rdCur(); return (c.clientWidth / c.width) * (it.thumb.width / it.w); }  // screen px per original px
+    c.addEventListener('pointerdown', function(e){
+      if (!rdAspect()) return;
+      drag = {x:e.clientX, y:e.clientY}; c.classList.add('drag');
+      try { c.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    c.addEventListener('pointermove', function(e){
+      if (!drag) return;
+      var f = scale(); nudge((e.clientX - drag.x) / f, (e.clientY - drag.y) / f);
+      drag.x = e.clientX; drag.y = e.clientY;
+    });
+    ['pointerup', 'pointercancel'].forEach(function(ev){ c.addEventListener(ev, function(){ drag = null; c.classList.remove('drag'); }); });
+    c.addEventListener('keydown', function(e){
+      var d = {ArrowLeft:[1, 0], ArrowRight:[-1, 0], ArrowUp:[0, 1], ArrowDown:[0, -1]}[e.key];
+      if (!d || !rdAspect()) return;
+      e.preventDefault();
+      var it = rdCur(), step = 0.02 * Math.min(it.w, it.h);
+      nudge(d[0] * step, d[1] * step);
+    });
+  })();
   dropZone('rdDrop', function(files){
     $('rdMsg').textContent = files.length > LIM.heicN ? t('一次最多 ' + LIM.heicN + ' 張，只處理前 ' + LIM.heicN + ' 張。', 'Up to ' + LIM.heicN + ' images at a time; only the first ' + LIM.heicN + ' were added.') : '';
     files.slice(0, LIM.heicN).forEach(function(f){
@@ -2584,7 +2773,7 @@
           var bmp = await rdDecode(f), k = Math.min(1, RD_PREV / Math.max(bmp.width, bmp.height)), th = document.createElement('canvas');
           th.width = Math.max(1, Math.round(bmp.width * k)); th.height = Math.max(1, Math.round(bmp.height * k));
           th.getContext('2d').drawImage(bmp, 0, 0, th.width, th.height);
-          var it = {file:f, w:bmp.width, h:bmp.height, thumb:th, row:row};
+          var it = {file:f, w:bmp.width, h:bmp.height, thumb:th, row:row, cx:0.5, cy:0.5, z:1};
           if (bmp.close) bmp.close();
           row.status(it.w + ' × ' + it.h);
           var nm = row.li.querySelector('.nm'); nm.classList.add('pick'); nm.title = t('點一下預覽', 'Click to preview');
@@ -2597,7 +2786,7 @@
             btn.disabled = false;
           });
           RD.items.push(it);
-          if (!RD.sel) rdSelect(it); else rdSelect(RD.sel);
+          rdSelect(RD.sel || it);
           $('rdAllBox').hidden = RD.items.length < 2;
         } catch (e) { row.error(e && e.message === 'lib' ? tx(LIB_FAIL) : t('讀不出這張圖', 'Couldn\'t read this image')); }
       });
@@ -2613,12 +2802,39 @@
         while (used[n]) n = baseName(o.name) + '-' + (++k) + ext;
         used[n] = 1; z.file(n, o.blob);
       }
-      saveBlob(await z.generateAsync({type:'blob'}), 'rounded-images.zip');
+      saveBlob(await z.generateAsync({type:'blob'}), 'images.zip');
       $('rdMsg').textContent = '';
     } catch (e) { $('rdMsg').textContent = rdErr(e); }
     b.disabled = false;
   });
-  rdLimits();
+  // quick styles: ratio (data-r of a ratio chip), sizes in % of the short side, frame colour, background
+  var RD_PRESETS = {
+    round:{r:'0', rad:10, bord:0, pad:0, shad:0, bg:'none'},
+    avatar:{r:'1', rad:50, bord:0, pad:0, shad:0, bg:'none'},
+    app:{r:'1', rad:22, bord:0, pad:0, shad:0, bg:'none'},
+    slide:{r:'0', rad:3, bord:0, pad:6, shad:4, bg:'none'},
+    photo:{r:'0', rad:2, bord:4, bcol:'#ffffff', pad:3, shad:3, bg:'none'},
+    card:{r:'1.7777778', rad:6, bord:0, pad:8, shad:4, bg:'color', bgcol:'#f5f5f7'},
+    clear:{r:'0', rad:0, bord:0, pad:0, shad:0, bg:'none'}
+  };
+  document.querySelectorAll('#rdPresets .rd-pre').forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = RD_PRESETS[b.getAttribute('data-p')];
+      if (RD.unit !== 'pct') document.querySelector('#rdUnit [data-u="pct"]').click();
+      document.querySelector('#rdRatio [data-r="' + p.r + '"]').click();
+      RD_KEYS.forEach(function(k){ var r = $('rd-' + k); r.max = RD_PCT[k]; r.value = p[k]; });
+      if (p.bcol) $('rdBCol').value = p.bcol;
+      if (p.bgcol) $('rdBgCol').value = p.bgcol;
+      document.querySelector('#rdBg [data-b="' + p.bg + '"]').click();
+      rdRefresh();
+      b.classList.add('flash'); setTimeout(function(){ b.classList.remove('flash'); }, 500);
+    });
+  });
+  rdRefresh();
+  // refit the preview when the page is shown or the window changes size
+  window.addEventListener('resize', function(){ if (current === 'round') rdPreview(); });
+  window.addEventListener('hashchange', function(){ if (current === 'round') rdPreview(); });
+  setTimeout(function(){ if (current === 'round') rdPreview(); }, 0);
 
   /* --- PDF merge --- */
   var MERGE = [];
