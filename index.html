@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/s90pZbheFBYf6GQqtYA+8whQ/iN6336GBiscJE6x7A=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7uQAT7yNEQ7X77P2BWqQjoO2q4+6fd5q8byb4O2sPtY=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>李欣妍 Hsin-Yen Lee｜作品集與工具箱</title>
@@ -215,9 +215,9 @@
   .proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:36px}
   @media (max-width:760px){ .proj-grid{grid-template-columns:1fr} }
   @media (min-width:761px){
-    .proj-grid > .proj:last-child:nth-child(odd){grid-column:1 / -1;flex-direction:row}
-    .proj-grid > .proj:last-child:nth-child(odd) .proj-media{flex:0 0 56%}
-    .proj-grid > .proj:last-child:nth-child(odd) .proj-body{justify-content:center;padding:32px 36px}
+    .proj-grid > .proj:first-child:nth-last-child(odd){grid-column:1 / -1;flex-direction:row}
+    .proj-grid > .proj:first-child:nth-last-child(odd) .proj-media{flex:0 0 56%}
+    .proj-grid > .proj:first-child:nth-last-child(odd) .proj-body{justify-content:center;padding:32px 36px}
   }
   .go-btn{border:none;background:none;font-family:inherit;cursor:pointer;padding:8px 0 0;text-align:left}
   .go-btn::after{content:"";position:absolute;inset:0;border-radius:var(--r-lg)}
@@ -344,6 +344,9 @@
   .pd-team{font-size:14px;font-weight:500;color:var(--ink-2)}
   .pd-media{margin:22px 0 0;border-radius:var(--r-md);overflow:hidden;background:var(--fill-2);display:flex;justify-content:center}
   .pd-zoom{display:block;padding:0;border:none;background:none;cursor:zoom-in;line-height:0}
+  .pd-zoom[hidden]{display:none}
+  .pd-art{width:100%;max-width:620px}
+  .pd-art svg{display:block;width:100%;height:auto}
   .pd-media img{display:block;width:auto;max-width:100%;height:auto;max-height:min(64vh,560px)}
   .pd-thumbs{display:flex;gap:10px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
   .pd-thumbs button{flex:0 1 104px;min-width:0;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;
@@ -1407,7 +1410,7 @@
     <h2 id="pdTitle"></h2>
     <p class="pd-pitch" id="pdPitch"></p>
     <div class="pd-meta"><span class="rank" id="pdRank"></span><span class="pd-team" id="pdTeam"></span></div>
-    <figure class="pd-media"><button type="button" class="pd-zoom" aria-label="放大" data-en-label="Enlarge"><img id="pdImg" alt=""></button></figure>
+    <figure class="pd-media"><button type="button" class="pd-zoom" aria-label="放大" data-en-label="Enlarge"><img id="pdImg" alt=""></button><div class="pd-art" id="pdArt" hidden></div></figure>
     <div class="pd-thumbs" id="pdThumbs"></div>
     <section class="pd-app" id="pdAppSec"><h3 data-en="App screens">App 畫面</h3><div class="pd-phones" id="pdPhones"></div></section>
     <div class="pd-body">
@@ -1610,6 +1613,29 @@
       return sv('<g>' + (RM ? '' : '<animateTransform attributeName="transform" type="rotate" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1" values="-6 150 206;7 150 206;-6 150 206"/>') + g + '</g>' +
         '<path d="M270 78h72a18 18 0 0 1 18 18v28a18 18 0 0 1-18 18h-56l-18 18v-18a16 16 0 0 1-16-16V96a18 18 0 0 1 18-18z" style="fill:var(--ink)"/><text x="306" y="118" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--card)">早安</text>');
     },
+    op3: function(){
+      var D = ' dur="6.5s" repeatCount="indefinite" ', sw = [], i;
+      for (i = 0; i <= 10; i++) sw.push(i === 0 || i === 10 ? 0 : (i % 2 ? 15 : -15));
+      function walk(sign){
+        if (RM) return '';
+        return '<animateTransform attributeName="transform" type="rotate"' + D + 'keyTimes="' + sw.map(function(_, k){ return (k * 0.05).toFixed(2); }).join(';') + ';1" values="' + sw.map(function(v){ return v * sign + ' 0 0'; }).join(';') + ';0 0 0"/>';
+      }
+      function leg(sign, c){ return '<g>' + walk(sign) + '<path d="M0 0V44" stroke-width="13" style="stroke:' + c + '" ' + S + '/><rect x="-10" y="46" width="32" height="11" rx="5" style="fill:var(--ink)"/></g>'; }
+      var go = RM ? '' : '<animateTransform attributeName="transform" type="translate"' + D + 'keyTimes="0;.5;1" values="78 149;206 149;206 149"/>';
+      var drop = RM ? '' : '<animateTransform attributeName="transform" type="translate"' + D + 'calcMode="spline" keySplines="0 0 1 1;0 0 1 1;.5 0 .9 .6;0 0 1 1" keyTimes="0;.5;.6;.68;1" values="78 149;206 149;206 149;206 220;206 220"/>';
+      var fade = RM ? '' : '<animate attributeName="opacity"' + D + 'keyTimes="0;.04;.93;.98;1" values="0;1;1;0;0"/>';
+      var tag = '', bits = ['0100', '1011', '0110', '1101'];
+      bits.forEach(function(r, y){ r.split('').forEach(function(b, x){ if (b === '1') tag += '<rect x="' + (334 + x * 8) + '" y="' + (50 + y * 8) + '" width="8.3" height="8.3" style="fill:#fff"/>'; }); });
+      return sv('<path d="M30 207H370" stroke-width="4" style="stroke:var(--ink-3)" ' + S + '/>' +
+        '<rect x="319" y="35" width="62" height="62" rx="5" style="fill:#fff"/><rect x="326" y="42" width="48" height="48" style="fill:#1d1d1f"/>' + tag +
+        '<path d="M350 98V206" stroke-width="5" style="stroke:var(--ink-3)" ' + S + '/>' +
+        '<g>' + fade + '<g transform="translate(206 149)">' + drop + '<circle cx="68" cy="-32" r="11" style="fill:var(--link)"/></g>' +
+          '<g transform="translate(206 149)">' + go + leg(-1, 'var(--ink-3)') + leg(1, 'var(--ink-2)') +
+            '<rect x="-23" y="-57" width="46" height="60" rx="12" style="fill:var(--card);stroke:var(--ink)" stroke-width="4"/>' +
+            '<rect x="-21" y="-99" width="46" height="36" rx="12" style="fill:var(--ink)"/><circle cx="6" cy="-81" r="5" style="fill:var(--card)"/><circle cx="18" cy="-81" r="4" style="fill:var(--card)"/>' +
+            '<path d="M-2 -42L24 -20L55 -26" stroke-width="10" style="stroke:var(--ink-2)" ' + S + '/><path d="M55 -26l7 9M55 -26l2 -13" stroke-width="5" style="stroke:var(--ink)" ' + S + '/><circle cx="-2" cy="-42" r="7" stroke-width="4" style="fill:var(--card);stroke:var(--ink)"/></g></g>' +
+        '<path d="M252 160L259 207H289L296 160Z" stroke-width="4" stroke-linejoin="round" style="fill:var(--card);stroke:var(--ink)"/>');
+    },
     control: function(){
       var s = '';
       [['J1', 0.3, 0.62, '0s'], ['J2', 0.62, 0.3, '-1.1s'], ['J3', 0.45, 0.78, '-2.2s']].forEach(function(r, i){
@@ -1626,6 +1652,9 @@
 
   /* ================= data ================= */
   var FEATURED = [
+    {name:['OP3 人形機器人', 'OP3 Humanoid Robot'], meta:['學校專題・機器人', 'University project · Robotics'], art:'op3',
+      desc:['讓一台人形機器人練兩個比賽項目：短跑時看著標記走直線、偏了自己修回來；籃球則是夾起球、走到杯子前，再把球放進去。', 'Teaching a humanoid robot two competition events. In the sprint it watches a marker, walks straight and corrects its own drift. In basketball it picks up a ball, walks to a cup and drops it in.'],
+      tags:['ROS','Python','OpenCV','ArUco', ['逆運動學', 'Inverse kinematics']], url:null, comp:'op3', ctx:{comp:['ROBOTIS OP3・短跑和籃球', 'ROBOTIS OP3 · Sprint and basketball'], year:'2026', rank:['進行中', 'In progress']}},
     {name:'Air Digits', meta:['個人專案・機器人', 'Personal project · Robotics'], art:'airdigits',
       desc:['在空中用手指寫一個數字，攝影機辨識之後，三軸機械手臂就動作對應的次數。沒有實體手臂時也能在模擬裡跑。', 'Write a digit in the air with your finger. A camera reads it and the 3-axis robot arm moves that many times. It also runs in simulation when there\'s no arm around.'],
       tags:['ROS 2 Jazzy','MediaPipe','OpenCV','PyQt6','Arduino'], url:'https://github.com/clchrf/ntu-robotics-2026-robotarm-air-digits'},
@@ -1656,6 +1685,16 @@
   /* competition → project shown in the project dialog; role:null hides 我負責 */
   var GH = 'https://github.com/';
   var COMP = {
+    op3: {name:['OP3 人形機器人', 'OP3 Humanoid Robot'], art:'op3', team:['學校專題小組', 'University project team'],
+      pitch:['教一台人形機器人走直線，再教它把球放進杯子。', 'Teaching a humanoid robot to walk straight, then to put a ball in a cup.'],
+      desc:['ROBOTIS OP3 是一台用兩隻腳走路的小型人形機器人。我們參考 HuroCup 的比賽項目做短跑和籃球。短跑的步態和時間表來自學長 2026 年的比賽程式，原本只靠計時和陀螺儀，我們加上視覺，讓它知道自己走到哪、偏了多少。', 'ROBOTIS OP3 is a small humanoid that walks on two legs. We work on sprint and basketball, based on HuroCup events. The sprint gait and timing come from our seniors\' 2026 competition code, which ran on a timer and gyroscope alone. We added vision, so the robot knows how far it has gone and how far it has drifted.'],
+      did:[['短跑：用相機看 ArUco 標記，算出距離和方向，邊走邊修正，靠近時減速停下', 'Sprint: the camera reads an ArUco marker to get distance and direction, so the robot steers as it walks, then slows down and stops near the marker'],
+        ['短跑：倒退走時容易往旁邊偏，就看標記和地上的線把自己帶回跑道', 'Sprint: it tends to drift when walking backward, so it uses the marker and the floor lines to get back into its lane'],
+        ['短跑：加上視覺之後，在縮短的場地實測了 75 趟，每趟都留下紀錄再調整', 'Sprint: 75 logged runs on a shortened track since adding vision, each one used for tuning'],
+        ['籃球：用手把機器人的手臂扳到想要的姿勢，錄成一步一步的動作；播放前先檢查碰撞和平衡', 'Basketball: pose the arm by hand and record it as a step-by-step motion, which is checked for collisions and balance before it plays'],
+        ['籃球：從球座夾球、走到杯子前放進去，2026 年 11 月 24 日實測 4 次都成功（球放在固定位置）', 'Basketball: pick the ball off a stand, walk to the cup and drop it in. All 4 runs worked on 24 November 2026, with the ball in a fixed spot'],
+        ['還在做：用逆運動學算出夾球姿勢（手臂的算法參考組員的做法），讓球換位置也夾得到', 'In progress: using inverse kinematics to work out the grasp (the arm solution follows a teammate\'s approach), so it can reach a ball in other spots']],
+      imgs:[], role:[['短跑和籃球兩項都有做，包括功能開發、上機測試，還有看紀錄找問題', 'Worked on both sprint and basketball: building features, testing on the robot and tracking down problems in the logs']], links:[]},
     mitsu: {name:['三菱重工空調 App', 'Mitsubishi Heavy Industries A/C App'],
       pitch:['讓冷氣看得懂房間，也聽得懂「好熱」。', 'An air conditioner that understands your room, and understands "I\'m hot".'],
       desc:['大家其實看不太懂溫度數字和用電度數，所以我們把冷氣改成用「感覺」跟「錢」來溝通：掃一次房間，冷氣就知道風該往哪吹；覺得熱就按一下，剩下交給演算法。', 'Most people don\'t really get temperature numbers or kWh, so we made the A/C talk in feelings and money: scan the room once and it knows where to blow; feel hot, press one button, and the algorithm handles the rest.'],
@@ -3541,7 +3580,9 @@
     p.links.forEach(function(l){
       var a = el('a', 'pd-link', tx(l[0]) + ' ↗'); a.href = l[1]; a.target = '_blank'; a.rel = 'noopener'; ln.appendChild(a);
     });
-    showProjImg(Math.min(PD.i, PD.list.length - 1));
+    var ar = $('pdArt'), im0 = PD.list.length > 0; ar.hidden = im0; ar.innerHTML = im0 ? '' : ART[p.art]();
+    document.querySelector('.pd-zoom').hidden = !im0;
+    if (im0) showProjImg(Math.min(PD.i, PD.list.length - 1));
   }
   function openProj(key, ctx){
     if (!COMP[key]) return;
