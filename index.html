@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jbOUKe/X1UgMQJsaJUtfELXhCm/zY1zgr7Vcwxonqx4=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/s90pZbheFBYf6GQqtYA+8whQ/iN6336GBiscJE6x7A=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>李欣妍 Hsin-Yen Lee｜作品集與工具箱</title>
@@ -430,6 +430,10 @@
   @keyframes blink{50%{opacity:.15}}
   @media (prefers-reduced-motion: reduce){ .km-g{animation:none;stroke-dashoffset:0} .tm-ring,.dl-colon,.tool-card:hover .tool-media svg{animation:none;transform:none} }
   .tool-card p .ln{display:block}
+  .play-title{font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-0.02em;margin-top:56px}
+  .play-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+  .play-grid .tool-media{aspect-ratio:5/2}
+  @media (max-width:860px){ .play-grid{grid-template-columns:1fr} .play-grid .tool-media{aspect-ratio:2/1} }
   .privacy{font-size:14px;color:var(--ink-3);margin-top:18px;text-align:center}
 
   /* cv */
@@ -783,7 +787,7 @@
         <div class="nums">
           <div><b>6</b><span data-en="competition awards">次比賽得獎</span></div>
           <div><b>15</b><span data-en="hackathons &amp; competitions">場黑客松與競賽</span></div>
-          <div><b>24</b><span data-en="public GitHub repositories">個公開 GitHub 專案</span></div>
+          <div><b>27</b><span data-en="public GitHub repositories">個公開 GitHub 專案</span></div>
           <div><b>4</b><span data-en="technical certificates">張技術證照</span></div>
         </div>
       </div>
@@ -882,6 +886,8 @@
     </div>
     <div class="tool-grid" data-tool-cards></div>
     <p class="privacy" data-en="Everything runs in your browser with no sign-in. Files you choose are never uploaded.">全部在瀏覽器裡計算，不用登入，選取的檔案不會上傳。</p>
+    <h3 class="play-title" data-en="Take a break">放鬆一下</h3>
+    <div class="tool-grid play-grid" data-play-cards></div>
   </section>
 
   <section class="card cv-card" id="cv">
@@ -916,6 +922,8 @@
     <p class="tool-sub" data-en="Little tools every EE student needs. Everything runs in your browser, and files you choose are never uploaded.">電機系日常會用到、但每次都要重新找的小工具。全部在瀏覽器裡計算，選取的檔案不會上傳。</p>
   </div>
   <div class="tool-grid" data-tool-cards></div>
+  <h3 class="play-title" data-en="Take a break">放鬆一下</h3>
+  <div class="tool-grid play-grid" data-play-cards></div>
 </main>
 
 <!-- ===================== CALC ===================== -->
@@ -1594,6 +1602,14 @@
         '<g transform="translate(70 70)"><rect x="0" y="0" width="44" height="56" rx="6" stroke-width="4" style="fill:var(--card);stroke:var(--ink)"/>' + ln(10, 16, 24, 'var(--ink-2)') + ln(10, 28, 24, 'var(--ink-2)') + ln(10, 40, 14, 'var(--ink-2)') +
         '<g class="yf"><rect x="-14" y="62" width="44" height="56" rx="6" stroke-width="4" style="fill:var(--card);stroke:var(--ink)"/>' + ln(-4, 78, 24, 'var(--ink-2)') + ln(-4, 90, 24, 'var(--ink-2)') + '</g></g>');
     },
+    sign: function(){
+      var P = [[150,206],[116,184],[92,156],[76,132],[62,112],[124,118],[114,82],[108,58],[104,38],[150,112],[148,72],[147,46],[146,24],[174,118],[180,82],[184,58],[187,38],[196,132],[208,106],[215,88],[221,72]];
+      var E = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[9,10],[10,11],[11,12],[13,14],[14,15],[15,16],[0,17],[17,18],[18,19],[19,20],[5,9],[9,13],[13,17]], g = '';
+      E.forEach(function(e){ g += '<path d="M' + P[e[0]] + 'L' + P[e[1]] + '" stroke-width="6" style="stroke:var(--ink-3)" ' + S + '/>'; });
+      P.forEach(function(p, i){ g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i ? 6 : 8) + '" stroke-width="3" style="fill:' + (i && i % 4 === 0 ? 'var(--link)' : 'var(--card)') + ';stroke:var(--ink)"/>'; });
+      return sv('<g>' + (RM ? '' : '<animateTransform attributeName="transform" type="rotate" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1" values="-6 150 206;7 150 206;-6 150 206"/>') + g + '</g>' +
+        '<path d="M270 78h72a18 18 0 0 1 18 18v28a18 18 0 0 1-18 18h-56l-18 18v-18a16 16 0 0 1-16-16V96a18 18 0 0 1 18-18z" style="fill:var(--ink)"/><text x="306" y="118" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--card)">早安</text>');
+    },
     control: function(){
       var s = '';
       [['J1', 0.3, 0.62, '0s'], ['J2', 0.62, 0.3, '-1.1s'], ['J3', 0.45, 0.78, '-2.2s']].forEach(function(r, i){
@@ -1624,11 +1640,15 @@
       tags:['LINE Bot','TypeScript','Express','SQLite'], url:null, comp:'kahao', ctx:{comp:['梅竹黑客松（第 14 屆）', 'Meichu Hackathon (14th)'], year:'2026', rank:['第二名', '2nd place']}},
     {name:['機械手臂控制中心', 'Robot Arm Control Center'], meta:['個人專案・機器人', 'Personal project · Robotics'], art:'control',
       desc:['拉滑桿、輸入座標或示教播放來控制三軸機械手臂，旁邊還有 3D 模擬可以先看動作對不對。', 'Drive a 3-axis robot arm with sliders, coordinates or teach-and-playback, with a 3D simulation to check the motion first.'],
-      tags:['Python','Arduino'], url:'https://github.com/clchrf/robot-arm-control-center'}
+      tags:['Python','Arduino'], url:'https://github.com/clchrf/robot-arm-control-center'},
+    {name:'Sign', meta:['個人專案・原型', 'Personal project · Prototype'], art:'sign',
+      desc:['對著鏡頭比手語，瀏覽器會認出詞彙、轉成中文；對方說的話也會變成大字。影像不會上傳。內建的 25 個台灣手語詞用的是 Meganlin0000 的開源模型，其他詞可以自己教它。', 'Sign to the camera and the browser recognizes the word and shows it in Chinese, while speech turns into large text. No video is uploaded. The 25 built-in Taiwan Sign Language words use an open-source model by Meganlin0000, and you can teach it more.'],
+      tags:['JavaScript','MediaPipe','TensorFlow.js'], url:'https://clchrf.com/sign/', live:true}
   ];
   var MORE = [
     {name:'mathshoes 數鞋', desc:['免費、開放的繁體中文數學自主學習網站，內容是 0～100 的數感與整數加減法。沒有分數、排名和計時，學習紀錄只存在瀏覽器裡。', 'A free, open maths self-learning site in Traditional Chinese, covering number sense up to 100 and whole-number addition and subtraction. No scores, rankings or timers; progress stays in the browser.'], url:'https://github.com/clchrf/mathshoes', live:'https://mathshoes.clchrf.com'},
     {name:'freshflow', desc:['給小型食品批發商用的訂單、出貨、應收帳款與採購系統。', 'Orders, deliveries, receivables and purchasing for a small food wholesaler.'], url:'https://github.com/clchrf/freshflow', live:'https://freshflow-iota.vercel.app'},
+    {name:['極簡記帳', 'Money'], desc:['打開、輸入金額、選分類就記好一筆的手機記帳 App，整個介面只用黑、灰、白。', 'A phone-first expense tracker: open it, type the amount, pick a category, done. The whole interface is black, grey and white.'], url:'https://github.com/clchrf/money'},
     {name:'NtnuTransferHelper', desc:['用 Gemini 驅動的對話機器人，回答轉學生的常見問題。', 'A Gemini-powered chatbot that answers transfer students\' common questions.'], url:'https://github.com/clchrf/NtnuTransferHelper'},
     {name:'ntnu-trans-hub', desc:['師大轉學生、轉系生資訊站：學分抵免、排課、校園生活。', 'An info hub for NTNU transfer students: credit transfer, scheduling, campus life.'], url:'https://github.com/clchrf/ntnu-trans-hub'},
     {name:'moocs-public', desc:['磨課師平台 AI 課程盤點與能力導向的課程推薦網站。', 'A survey of AI courses on Taiwan\'s MOOC platform, with competency-based recommendations.'], url:'https://github.com/moocs-ai/moocs-public', live:'https://moocs-ai.github.io/moocs-public/'}
@@ -1904,6 +1924,22 @@
     }
   };
   TOOL_ART.n = 0;
+  var PLAY_ART = {
+    fingertip: function(){
+      // the gradient-sorting game: two tiles are out of order and swap back
+      var C = ['#ffd84d','#ffc247','#ffa94a','#ff8f52', '#ff9fb0','#f283b4','#d873c4','#b56ad2', '#8fb8ff','#6f9df5','#5583e6','#3f69d1'], g = '', A = 1, B = 10;
+      var pos = function(i){ return [114 + (i % 4) * 44, 54 + Math.floor(i / 4) * 44]; };
+      C.forEach(function(c, i){
+        var p = pos(i), q = i === A ? pos(B) : i === B ? pos(A) : null, d = q ? [q[0] - p[0], q[1] - p[1]] : null;
+        g += '<rect x="' + p[0] + '" y="' + p[1] + '" width="40" height="40" rx="10" style="fill:' + c + '">' + (d && !RM ? '<animateTransform attributeName="transform" type="translate" dur="4.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.5;.9;1" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;.4 0 .2 1" values="' + d + ';' + d + ';0,0;0,0;' + d + '"/>' : '') + '</rect>';
+      });
+      return sv('<rect x="98" y="38" width="204" height="160" rx="24" style="fill:var(--card)"/>' + g);
+    },
+    slow: function(){
+      var c = function(r, o, r2){ return '<circle cx="200" cy="120" r="' + r + '" style="fill:#7fa99b" opacity="' + o + '">' + (RM ? '' : '<animate attributeName="r" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.42;.5;1" keySplines=".4 0 .4 1;0 0 1 1;.4 0 .4 1" values="' + [r, r2, r2, r].join(';') + '"/>') + '</circle>'; };
+      return sv(c(52, .16, 100) + c(42, .28, 74) + c(32, .9, 48));
+    }
+  };
   var TOOLS = [
     {href:'#round', name:['圖片圓角・裁切・外框', 'Round, Crop & Frame'], desc:['裁成 1:1、16:9 等固定比例，|四個角變圓、加外框、留白和陰影，|圓角外直接變透明，可以一次處理很多張。', 'Crop to 1:1, 16:9 and other ratios.|Round the corners and add a frame, padding or a shadow.|Corners turn transparent, and many images at once.'],
       icon:'<rect x="5" y="7" width="24" height="20" rx="7"/><path d="M9 22l6-6 4 4 3-3 3 3"/><circle cx="22" cy="13" r="1.5"/>'},
@@ -1923,6 +1959,11 @@
       icon:'<path d="M8 4h12l6 6v8M8 4v26h10M20 4v6h6"/><path d="M22 24h9M27 20l4 4-4 4"/>'}
   ];
 
+  var PLAY = [
+    {href:'fingertip/', art:'fingertip', name:['指尖小遊戲', 'Fingertip'], desc:['八個一根手指就能玩的小遊戲，像短影音一樣往上滑，|但它有盡頭。可以加到手機主畫面，離線也能玩。', 'Eight one-finger mini-games you swipe through like short videos,|except this feed ends. Add it to your home screen to play offline. In Chinese.']},
+    {href:'https://clchrf.com/slow-down/', art:'slow', name:['慢慢來', 'Slow Down'], desc:['需要喘口氣的時候可以打開：呼吸練習、54321 著陸、|身體放鬆和背景聲。免登入，筆記只留在你的瀏覽器裡。', 'For when you need a breather: breathing, 54321 grounding,|body relaxation and ambient sound. No sign-in, and notes stay in your browser. In Chinese.']}
+  ];
+
   /* ================= render home ================= */
   function renderHome(){
     var pg = $('projGrid'); pg.innerHTML = '';
@@ -1935,7 +1976,7 @@
       body.appendChild(el('h3', null, tx(p.name)));
       body.appendChild(el('p', null, tx(p.desc)));
       var tags = el('div', 'tags'); p.tags.forEach(function(g){ tags.appendChild(el('span', 'tag', tx(g))); }); body.appendChild(tags);
-      if (p.url) body.appendChild(el('span', 'go', t('在 GitHub 看', 'View on GitHub') + ' ↗'));
+      if (p.url) body.appendChild(el('span', 'go', (p.live ? t('打開網站', 'Open the site') : t('在 GitHub 看', 'View on GitHub')) + ' ↗'));
       else if (p.comp) {
         var gb = el('button', 'go go-btn', t('看介紹', 'See details') + ' →'); gb.type = 'button';
         gb.addEventListener('click', function(){ openProj(p.comp, p.ctx); });
@@ -1951,7 +1992,7 @@
         var a = el('a', null, l[1] + ' ↗'); a.href = l[0]; a.target = '_blank'; a.rel = 'noopener';
         links.appendChild(a);
       });
-      row.appendChild(el('b', null, m.name)); row.appendChild(links); row.appendChild(el('span', null, tx(m.desc)));
+      row.appendChild(el('b', null, tx(m.name))); row.appendChild(links); row.appendChild(el('span', null, tx(m.desc)));
       ml.appendChild(row);
     });
     var ag = $('awardGrid'); ag.innerHTML = '';
@@ -1992,6 +2033,16 @@
         body.appendChild(el('h3', null, tx(tl.name))); var dp = el('p'); tx(tl.desc).split('|').forEach(function(l){ dp.appendChild(el('span', 'ln', l)); }); body.appendChild(dp); body.appendChild(el('span', 'go', t('打開 →', 'Open →')));
         a.appendChild(body);
         box.appendChild(a);
+      });
+    });
+    document.querySelectorAll('[data-play-cards]').forEach(function(box){
+      box.innerHTML = '';
+      PLAY.forEach(function(p){
+        var a = el('a', 'card tool-card'); a.href = p.href; a.target = '_blank'; a.rel = 'noopener';
+        var media = el('div', 'proj-media tool-media'), body = el('div', 'tool-body'), dp = el('p'); media.innerHTML = PLAY_ART[p.art]();
+        tx(p.desc).split('|').forEach(function(l){ dp.appendChild(el('span', 'ln', l)); });
+        body.appendChild(el('h3', null, tx(p.name))); body.appendChild(dp); body.appendChild(el('span', 'go', t('打開', 'Open') + ' ↗'));
+        a.appendChild(media); a.appendChild(body); box.appendChild(a);
       });
     });
   }
