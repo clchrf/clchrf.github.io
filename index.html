@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY4t2ljSpbdjceAmVWKiUXw43JsNUkht5kFx6f2K1EM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jbOUKe/X1UgMQJsaJUtfELXhCm/zY1zgr7Vcwxonqx4=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>李欣妍 Hsin-Yen Lee｜作品集與工具箱</title>
@@ -606,6 +606,24 @@
   .check{display:flex;gap:10px;align-items:center;font-size:15px;margin-top:16px;cursor:pointer}
   .check input{width:18px;height:18px;accent-color:var(--ink)}
 
+  /* aruco markers */
+  .ar-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 36px;align-items:start}
+  .ar-ctl{display:grid;gap:16px;min-width:0}
+  .ar-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .ar-tip{margin:0;font-size:14px}
+  .ar-seg{justify-self:start}
+  .ar-check{margin-top:0;padding-block:5px}
+  .ar-btns{margin-top:0}
+  #arMsg:empty{display:none}
+  .ar-view{margin:0;position:sticky;top:76px;min-width:0;text-align:center}
+  .ar-paper{background:var(--fill-2);border-radius:var(--r-md);padding:22px}
+  .ar-paper svg{display:block;margin:auto;height:auto;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+  .ar-view figcaption{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .ar-view .chip:disabled{opacity:.35;cursor:default}
+  .ar-axis{transform-origin:200px 108px;animation:arAxis 5s ease-in-out infinite}
+  @keyframes arAxis{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+  @media (max-width:860px){ .ar-grid{grid-template-columns:1fr} .ar-view{position:static} }
+  @media (prefers-reduced-motion: reduce){ .ar-axis{animation:none} }
   /* ===================== Frog photo mini-game ===================== */
   .hero{position:relative}
   .hero-photo{position:relative;overflow:visible;background:none;box-shadow:none;border-radius:0}
@@ -1038,6 +1056,61 @@
   </div>
 </main>
 
+<!-- ===================== ARUCO ===================== -->
+<main class="wrap" data-view="aruco" hidden>
+  <div class="tool-top">
+    <a class="back" href="#tools" data-en="‹ Toolbox">‹ 工具箱</a>
+    <h1 class="tool-title" data-en="ArUco Marker Generator">ArUco 標記產生器</h1>
+    <p class="tool-sub" data-en="Pick a dictionary, IDs and a size, and get a PDF that prints at the exact size. The matching OpenCV detection code is ready to copy too.">選字典、編號和尺寸，直接輸出尺寸準確、可以列印的 PDF，對應的 OpenCV 偵測程式也幫你寫好。</p>
+  </div>
+  <div class="panel">
+    <div class="ar-grid">
+      <div class="ar-ctl">
+        <div class="field"><label for="arDict" data-en="Dictionary">字典</label><select class="input" id="arDict"></select></div>
+        <div class="field"><label for="arIds" data-en="Marker IDs (e.g. 0-5, 8, 12)">編號（例如 0-5, 8, 12）</label><input class="input" id="arIds" value="0-3" autocomplete="off" spellcheck="false"></div>
+        <div class="ar-row">
+          <div class="field"><label for="arSize" data-en="Side length (mm)">邊長（mm）</label><input class="input" id="arSize" type="number" inputmode="decimal" min="5" max="400" step="1" value="50"></div>
+          <div class="field"><label for="arCopies" data-en="Copies of each">每個印幾張</label><input class="input" id="arCopies" type="number" inputmode="numeric" min="1" max="50" step="1" value="1"></div>
+        </div>
+        <p class="note ar-tip" data-en="Side length means the black square, edge to edge. It's the number you give OpenCV as the marker size.">邊長是指黑色方塊外緣到外緣的長度，也就是要填給 OpenCV 的標記尺寸。</p>
+        <div class="ar-row">
+          <div class="field"><label for="arMargin" data-en="Margin (1 cell is best)">白邊（建議 1 格）</label><select class="input" id="arMargin"><option value="1" data-en="1 cell">1 格</option><option value="2" data-en="2 cells">2 格</option><option value="0" data-en="None">不留</option></select></div>
+          <div class="field"><label for="arPaper" data-en="Paper">紙張</label><select class="input" id="arPaper"><option value="A4">A4</option><option value="A3">A3</option><option value="Letter">Letter</option></select></div>
+        </div>
+        <div class="seg ar-seg" id="arOrient"><button type="button" data-o="p" aria-pressed="true" data-en="Portrait">直向</button><button type="button" data-o="l" aria-pressed="false" data-en="Landscape">橫向</button></div>
+        <div>
+          <label class="check ar-check"><input type="checkbox" id="arCut" checked><span data-en="Dashed cutting lines">印出裁切虛線</span></label>
+          <label class="check ar-check"><input type="checkbox" id="arLabel" checked><span data-en="Print dictionary, ID and size under each marker">標記下方印出字典、編號和尺寸</span></label>
+        </div>
+        <div class="btns ar-btns"><button type="button" class="pill dark" id="arPdf" data-en="Download PDF">下載 PDF</button><button type="button" class="pill gray" id="arPng" data-en="Download PNG">下載 PNG</button></div>
+        <p class="note ar-tip" id="arMsg" role="status" aria-live="polite"></p>
+      </div>
+      <figure class="ar-view">
+        <div class="ar-paper" id="arPaperBox"></div>
+        <figcaption>
+          <button type="button" class="chip" id="arPrev" aria-label="上一頁" data-en-label="Previous page">‹</button>
+          <span id="arPage"></span>
+          <button type="button" class="chip" id="arNext" aria-label="下一頁" data-en-label="Next page">›</button>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="panel">
+    <h3 data-en="Before you print">列印前看一下</h3>
+    <ul class="cv-how">
+      <li data-en="In the print dialog choose “Actual size” or 100%, not “Fit to page”. Otherwise the size will be off and so will the distances you measure.">列印時選「實際大小」或 100%，不要選「符合頁面」，不然尺寸會跑掉，量出來的距離也會錯。</li>
+      <li data-en="Every page has a 100 mm line at the bottom. Measure it with a ruler to check the print is true to size.">每頁最下面有一條 100 mm 的線，印出來用尺量一下，就知道比例對不對。</li>
+      <li data-en="Matte paper on a flat board works best. Glare and bent paper make detection unstable.">用不反光的紙，貼在平的板子上。反光和彎曲都會讓辨識不穩定。</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <div class="rd-head"><div class="k">Python</div>
+      <div class="seg" id="arApi"><button type="button" data-v="new" aria-pressed="true" data-en="OpenCV 4.7+">OpenCV 4.7 以上</button><button type="button" data-v="old" aria-pressed="false" data-en="4.6 and older">4.6 以下</button></div></div>
+    <pre class="code" id="arCode"></pre>
+    <div class="btns" style="margin-top:14px"><button type="button" class="pill dark" id="arCopy" data-en="Copy code">複製程式碼</button></div>
+  </div>
+</main>
+
 <!-- ===================== DEADLINE ===================== -->
 <main class="wrap" data-view="deadline" hidden>
   <div class="tool-top">
@@ -1449,7 +1522,7 @@
   new MutationObserver(drawThemeBtn).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 
   /* ================= router ================= */
-  var VIEWS = ['tools','round','calc','kmap','timer','hsv','deadline','convert','policy'], current = 'home';
+  var VIEWS = ['tools','round','calc','kmap','timer','hsv','aruco','deadline','convert','policy'], current = 'home';
   function route(){
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
     var view = VIEWS.indexOf(h) >= 0 ? h : 'home', changed = view !== current;
@@ -1806,6 +1879,14 @@
         '<rect x="270" y="56" width="90" height="128" rx="12" style="fill:#000"/><circle cx="315" cy="104" r="22" style="fill:#fff"/><circle cx="300" cy="150" r="12" style="fill:#fff"/>' +
         '<text x="315" y="206" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink-2)">mask</text>');
     },
+    aruco: function(){
+      // DICT_4X4_50, ID 7, with the detected outline and the pose axes OpenCV draws
+      return sv('<g class="ar-axis"><rect x="122" y="30" width="156" height="156" rx="10" style="fill:#fff"/><rect x="140" y="48" width="120" height="120" style="fill:#000"/>' +
+        '<path transform="translate(140 48) scale(20)" d="M1 1h1v1h-1zM2 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM3 4h1v1h-1z" style="fill:#fff"/>' +
+        '<path class="km-g" d="M140 48h120v120h-120z" pathLength="1" stroke-width="5" style="fill:none;stroke:#30d158" stroke-linejoin="round"/>' +
+        '<path d="M200 108H246" stroke-width="6" style="stroke:#ff453a" ' + S + '/><path d="M200 108V62" stroke-width="6" style="stroke:#32d74b" ' + S + '/><path d="M200 108l-26 24" stroke-width="6" style="stroke:#409cff" ' + S + '/><circle cx="200" cy="108" r="5" style="fill:#fff"/></g>' +
+        '<text x="322" y="104" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--ink)">ID 7</text><text x="322" y="126" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink-2)">50 mm</text>');
+    },
     deadline: function(){
       var d = function(x, txt){ return '<rect x="' + x + '" y="78" width="62" height="84" rx="12" style="fill:var(--screen)"/><text x="' + (x + 31) + '" y="136" text-anchor="middle" font-size="40" font-weight="700" style="fill:var(--screen-ink)">' + txt + '</text>'; };
       var colon = function(x){ return '<g class="dl-colon"><circle cx="' + x + '" cy="108" r="5" style="fill:var(--ink)"/><circle cx="' + x + '" cy="134" r="5" style="fill:var(--ink)"/></g>'; };
@@ -1834,6 +1915,8 @@
       icon:'<circle cx="17" cy="19" r="11"/><path d="M17 19v-6M13 4h8M17 4v4M26 9l2-2"/>'},
     {href:'#hsv', name:['OpenCV HSV 色彩門檻', 'OpenCV HSV Picker'], desc:['上傳照片拉滑桿，即時看遮罩，|直接複製 lower、upper 陣列。|做顏色追蹤必備。', 'Upload a photo and drag the sliders to watch the mask.|Copy the lower and upper arrays.|A must for color tracking.'],
       icon:'<path d="M22 5l7 7-3 3-7-7z M19 8L7 20l-2 7 7-2 12-12"/><path d="M9 21l4 4"/>'},
+    {href:'#aruco', name:['ArUco 標記產生器', 'ArUco Marker Generator'], desc:['選字典、編號和尺寸，|輸出尺寸準確、可以列印的 PDF。|機器人定位、相機測距都用得到。', 'Pick a dictionary, IDs and a size.|Get a PDF that prints at the exact size.|For robot localization and camera ranging.'],
+      icon:'<rect x="5" y="5" width="24" height="24" rx="3"/><path d="M11 11h6v6h-6zM20 17h3v6h-6"/>'},
     {href:'#deadline', name:['比賽倒數', 'Deadline Countdown'], desc:['在比賽時可以設定繳交截止時間，|大字倒數好刺激。', 'Set the submission deadline during a competition.|A big countdown that keeps the adrenaline going.'],
       icon:'<path d="M9 4h16M9 30h16M11 4c0 8 12 8 12 13s-12 5-12 13M23 4c0 8-12 8-12 13s12 5 12 13"/>'},
     {href:'#convert', name:['檔案轉換', 'File Converter'], desc:['不論你要 HEIC 轉 JPG、PDF 合併、|PDF 轉可編輯的 Word 都 OK！|全部都在瀏覽器裡處理，檔案不會上傳。', 'HEIC to JPG, merging PDFs, or PDF to editable Word, all OK!|Everything runs in your browser and no file is uploaded.'],
@@ -3725,6 +3808,206 @@
   })();
 
 
+  /* ================= ArUco markers ================= */
+  // vendor/aruco-dict.json holds OpenCV's predefined dictionaries, one bit per cell (1 = white), row by row.
+  // The 50/100/250 sets are the first entries of the 1000 set, so only the largest of each is stored.
+  var AR = {db:null, wait:null, orient:'p', api:'new', page:0, lay:null, ids:[]};
+  var AR_PAPER = {A4:[210, 297], A3:[297, 420], Letter:[215.9, 279.4]}, AR_EDGE = 10, AR_FOOT = 12, AR_GAP = 4, AR_LABEL = 6, AR_MAX = 600;
+  (function(){
+    var groups = [4, 5, 6, 7].map(function(n){ return [n + '×' + n, [50, 100, 250, 1000].map(function(c){ return n + 'X' + n + '_' + c; })]; });
+    groups.push(['ArUco Original', ['ARUCO_ORIGINAL']], ['AprilTag', ['APRILTAG_36h11']]);
+    groups.forEach(function(g){
+      var og = el('optgroup'); og.label = g[0];
+      g[1].forEach(function(k){ var o = el('option', null, 'DICT_' + k); o.value = k; og.appendChild(o); });
+      $('arDict').appendChild(og);
+    });
+  })();
+  function arLoad(){
+    if (!AR.wait) AR.wait = fetch(VEND('aruco-dict.json')).then(function(r){ if (!r.ok) throw new Error('lib'); return r.json(); }).then(function(j){
+      Object.keys(j.dicts).forEach(function(k){ var s = atob(j.dicts[k].data), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); j.dicts[k].bytes = a; });
+      AR.db = j.dicts;
+    }).catch(function(e){ AR.wait = null; throw e; });
+    return AR.wait;
+  }
+  function arDict(){
+    var v = $('arDict').value, m = /^(\dX\d)_(\d+)$/.exec(v), key = m ? m[1] : v, d = AR.db[key];
+    return {name:'DICT_' + v, d:d, n:d.n, N:d.n + 2, count:m ? +m[2] : d.count};
+  }
+  // black cells of a marker, including the one-cell black border
+  function arCells(D, id){
+    var len = Math.ceil(D.n * D.n / 8), N = D.N;
+    return function(r, c){
+      if (r < 0 || c < 0 || r >= N || c >= N) return false;
+      if (!r || !c || r === N - 1 || c === N - 1) return true;
+      var i = (r - 1) * D.n + c - 1;
+      return !(D.d.bytes[id * len + (i >> 3)] >> (7 - (i & 7)) & 1);
+    };
+  }
+  // one outline around all black cells, so no hairlines show between neighbouring squares
+  function arPath(D, id){
+    var B = arCells(D, id), N = D.N, W = N + 1, out = {}, d = '';
+    var add = function(x0, y0, x1, y1){ var k = y0 * W + x0; (out[k] = out[k] || []).push([x1, y1]); };
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+      if (!B(r, c)) continue;
+      if (!B(r - 1, c)) add(c, r, c + 1, r);
+      if (!B(r, c + 1)) add(c + 1, r, c + 1, r + 1);
+      if (!B(r + 1, c)) add(c + 1, r + 1, c, r + 1);
+      if (!B(r, c - 1)) add(c, r + 1, c, r);
+    }
+    Object.keys(out).forEach(function(k){
+      while (out[k].length) {
+        var pts = [[k % W, Math.floor(k / W)]], p = out[k].pop();
+        while (p[0] !== pts[0][0] || p[1] !== pts[0][1]) { pts.push(p); p = out[p[1] * W + p[0]].pop(); }
+        pts = pts.filter(function(q, i){ var a = pts[(i || pts.length) - 1], b = pts[(i + 1) % pts.length]; return !(a[0] === q[0] && q[0] === b[0]) && !(a[1] === q[1] && q[1] === b[1]); });
+        d += 'M' + pts.map(function(q){ return q[0] + ' ' + q[1]; }).join('L') + 'Z';
+      }
+    });
+    return d;
+  }
+  function arParse(txt, count){
+    var ids = [], seen = {}, over = 0, bad = [];
+    txt.replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/\s*[-－–—~～]\s*/g, '-').split(/[\s,，、;；]+/).forEach(function(p){
+      if (!p) return;
+      var m = /^(\d{1,6})(?:-(\d{1,6}))?$/.exec(p);
+      if (!m) { bad.push(p); return; }
+      var a = +m[1], b = m[2] == null ? a : +m[2], lo = Math.min(a, b), hi = Math.max(a, b);
+      if (hi >= count) { over += hi - Math.max(lo, count) + 1; hi = count - 1; }
+      for (var i = lo; i <= hi; i++) if (!seen[i]) { seen[i] = 1; ids.push(i); }
+    });
+    return {ids:ids, over:over, bad:bad};
+  }
+  // positions in mm from the top-left of the page; the preview and the PDF both draw from this
+  function arLayout(D, ids){
+    var P = AR_PAPER[$('arPaper').value], W = AR.orient === 'l' ? P[1] : P[0], H = AR.orient === 'l' ? P[0] : P[1];
+    var size = parseFloat($('arSize').value), copies = Math.min(50, Math.max(1, Math.floor(+$('arCopies').value) || 1)), mg = +$('arMargin').value, lab = $('arLabel').checked ? AR_LABEL : 0;
+    var aw = W - 2 * AR_EDGE, ah = H - 2 * AR_EDGE - AR_FOOT, k = 1 + 2 * mg / D.N;
+    var L = {W:W, H:H, size:size, lab:lab, m:size * mg / D.N, pages:[], max:Math.floor(Math.min(aw, ah - lab) / k), total:ids.length * copies};
+    if (!(size >= 5)) { L.err = 'small'; return L; }
+    L.tw = size * k; L.th = size * k + lab;
+    if (L.tw > aw + 1e-6 || L.th > ah + 1e-6) { L.err = 'big'; return L; }
+    if (L.total > AR_MAX) { L.err = 'many'; return L; }
+    var cols = Math.floor((aw + AR_GAP + 1e-6) / (L.tw + AR_GAP)), rows = Math.floor((ah + AR_GAP + 1e-6) / (L.th + AR_GAP)), per = cols * rows;
+    var used = Math.min(cols, Math.max(1, L.total)), x0 = (W - used * L.tw - (used - 1) * AR_GAP) / 2, i = 0;
+    ids.forEach(function(id){ for (var c = 0; c < copies; c++, i++) {
+      var s = i % per; if (!s) L.pages.push([]);
+      L.pages[L.pages.length - 1].push({id:id, x:x0 + (s % cols) * (L.tw + AR_GAP), y:AR_EDGE + Math.floor(s / cols) * (L.th + AR_GAP)});
+    } });
+    return L;
+  }
+  function arText(D, id, size){ return D.name.slice(5) + '  ID ' + id + '  ' + size + ' mm'; }
+  function arFont(L){ return Math.min(3, L.tw / 15); }   // label height in mm, small enough to fit its marker
+  function arRender(){
+    var msg = $('arMsg'), box = $('arPaperBox');
+    if (!AR.db) return;
+    var D = arDict(), p = arParse($('arIds').value, D.count), L = arLayout(D, p.ids), notes = [];
+    AR.lay = L; AR.ids = p.ids;
+    if (p.bad.length) notes.push(t('看不懂「' + p.bad.join(' ') + '」，已略過。', 'Couldn\'t read "' + p.bad.join(' ') + '", skipped.'));
+    if (p.over) notes.push(t(D.name + ' 只有 0–' + (D.count - 1) + ' 號，超出的 ' + p.over + ' 個已略過。', D.name + ' only has IDs 0–' + (D.count - 1) + '. Skipped ' + p.over + '.'));
+    if (!p.ids.length) notes.push(t('請輸入至少一個編號。', 'Enter at least one ID.'));
+    if (L.err === 'small') notes.push(t('邊長至少要 5 mm。', 'The side length must be at least 5 mm.'));
+    if (L.err === 'big') notes.push(t('這張紙放不下，目前的設定最大可以到 ' + L.max + ' mm。可以換大一點的紙，或減少白邊。', 'That doesn\'t fit on this paper. The largest size with these settings is ' + L.max + ' mm. Try bigger paper or a smaller margin.'));
+    if (L.err === 'many') notes.push(t('一次最多 ' + AR_MAX + ' 個標記，現在有 ' + L.total + ' 個。', 'Up to ' + AR_MAX + ' markers at a time. You have ' + L.total + '.'));
+    msg.textContent = notes.join(' ');
+    var ok = !L.err && L.pages.length > 0; $('arPdf').disabled = !ok; $('arPng').disabled = !ok;
+    AR.page = Math.max(0, Math.min(AR.page, L.pages.length - 1));
+    var f = arFont(L), cut = $('arCut').checked, s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + L.W + ' ' + L.H + '" style="width:min(100%, min(62vh, 560px) * ' + (L.W / L.H).toFixed(4) + ')" role="img" aria-label="' + t('列印預覽', 'Print preview') + '">';
+    (ok ? L.pages[AR.page] : []).forEach(function(q){
+      if (cut) s += '<rect x="' + q.x + '" y="' + q.y + '" width="' + L.tw + '" height="' + L.th + '" fill="none" stroke="#aaa" stroke-width=".25" stroke-dasharray="1.5 1.5"/>';
+      s += '<path transform="translate(' + (q.x + L.m) + ' ' + (q.y + L.m) + ') scale(' + L.size / D.N + ')" d="' + arPath(D, q.id) + '" fill="#000"/>';
+      if (L.lab) s += '<text x="' + (q.x + L.tw / 2) + '" y="' + (q.y + L.th - 2) + '" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="' + f + '" fill="#555">' + arText(D, q.id, L.size) + '</text>';
+    });
+    var ry = L.H - AR_EDGE, rx = (L.W - 100) / 2;
+    s += '<path d="M' + rx + ' ' + ry + 'h100M' + rx + ' ' + (ry - 2) + 'v4M' + (rx + 100) + ' ' + (ry - 2) + 'v4" stroke="#000" stroke-width=".3" fill="none"/>' +
+      '<text x="' + L.W / 2 + '" y="' + (ry - 1.6) + '" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="2.8" fill="#555">100 mm</text></svg>';
+    box.innerHTML = s;
+    $('arPage').textContent = ok ? t('第 ' + (AR.page + 1) + '／' + L.pages.length + ' 頁・共 ' + L.total + ' 個', 'Page ' + (AR.page + 1) + ' of ' + L.pages.length + ' · ' + L.total + (L.total === 1 ? ' marker' : ' markers')) : t('沒有可以預覽的標記', 'Nothing to preview');
+    $('arPrev').disabled = !ok || AR.page === 0; $('arNext').disabled = !ok || AR.page >= L.pages.length - 1;
+    arCode(D, L);
+  }
+  function arCode(D, L){
+    var old = AR.api === 'old', mm = L.size > 0 ? L.size : 50;
+    $('arCode').textContent = ['import cv2', 'import numpy as np', '',
+      'MARKER_MM = ' + mm + '  # ' + t('黑色方塊邊長', 'side of the black square'), '',
+      old ? 'dictionary = cv2.aruco.Dictionary_get(cv2.aruco.' + D.name + ')' : 'dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.' + D.name + ')',
+      old ? 'params = cv2.aruco.DetectorParameters_create()' : 'detector = cv2.aruco.ArucoDetector(dictionary, cv2.aruco.DetectorParameters())', '',
+      'gray = cv2.imread("photo.jpg", cv2.IMREAD_GRAYSCALE)',
+      old ? 'corners, ids, _ = cv2.aruco.detectMarkers(gray, dictionary, parameters=params)' : 'corners, ids, _ = detector.detectMarkers(gray)', '',
+      '# ' + t('算距離：camera.npz 是你的相機校正結果', 'Distance: camera.npz is your own camera calibration'),
+      'cam = np.load("camera.npz")', 'h = MARKER_MM / 2',
+      'square = np.array([[-h, h, 0], [h, h, 0], [h, -h, 0], [-h, -h, 0]], dtype=np.float32)', '',
+      'if ids is not None:', '    for quad, i in zip(corners, ids.ravel()):',
+      '        ok, rvec, tvec = cv2.solvePnP(square, quad.reshape(4, 2), cam["K"], cam["dist"])',
+      '        print(f"ID {i}: {np.linalg.norm(tvec):.0f} mm")'].join('\n');
+  }
+  function arName(D, L, ids){ return 'aruco-' + D.name.slice(5) + '-' + (ids.length === 1 ? 'id' + ids[0] : ids.length + 'ids') + '-' + L.size + 'mm'; }
+  async function arMakePdf(D, L, ids){
+    await loadLib(CDN.pdflib);
+    var K = 72 / 25.4, X = PDFLib, doc = await X.PDFDocument.create(), font = await doc.embedFont(X.StandardFonts.Helvetica);
+    var f = arFont(L) * K, gray = X.rgb(.33, .33, .33), black = X.rgb(0, 0, 0), cut = $('arCut').checked, paths = {};
+    var center = function(pg, s, x, y, fs){ pg.drawText(s, {x:x * K - font.widthOfTextAtSize(s, fs) / 2, y:(L.H - y) * K, size:fs, font:font, color:gray}); };
+    L.pages.forEach(function(items){
+      var pg = doc.addPage([L.W * K, L.H * K]);
+      items.forEach(function(q){
+        if (cut) pg.drawRectangle({x:q.x * K, y:(L.H - q.y - L.th) * K, width:L.tw * K, height:L.th * K, borderColor:X.rgb(.67, .67, .67), borderWidth:.6, borderDashArray:[4, 4]});
+        pg.drawSvgPath(paths[q.id] = paths[q.id] || arPath(D, q.id), {x:(q.x + L.m) * K, y:(L.H - q.y - L.m) * K, scale:L.size / D.N * K, color:black, borderWidth:0});
+        if (L.lab) center(pg, arText(D, q.id, L.size), q.x + L.tw / 2, q.y + L.th - 2, f);
+      });
+      var ry = AR_EDGE * K, rx = (L.W - 100) / 2 * K, ln = function(a, b, c, d){ pg.drawLine({start:{x:a, y:b}, end:{x:c, y:d}, thickness:.8, color:black}); };
+      ln(rx, ry, rx + 100 * K, ry); ln(rx, ry - 2 * K, rx, ry + 2 * K); ln(rx + 100 * K, ry - 2 * K, rx + 100 * K, ry + 2 * K);
+      center(pg, '100 mm  (print at 100% / actual size)', L.W / 2, L.H - AR_EDGE - 1.6, 2.8 * K);
+    });
+    // ask PDF viewers not to scale the page when printing
+    doc.catalog.getOrCreateViewerPreferences().setPrintScaling(X.PrintScaling.None);
+    doc.setTitle(arName(D, L, ids));
+    return new Blob([await doc.save()], {type:'application/pdf'});
+  }
+  function arMakePng(D, id, size, mg){
+    var N = D.N, px = Math.max(10, Math.min(120, Math.round(size / 25.4 * 300 / N))), c = document.createElement('canvas'), x = c.getContext('2d'), B = arCells(D, id);
+    c.width = c.height = px * (N + 2 * mg); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000';
+    for (var r = 0; r < N; r++) for (var k = 0; k < N; k++) if (B(r, k)) x.fillRect((k + mg) * px, (r + mg) * px, px, px);
+    return new Promise(function(res){ c.toBlob(res, 'image/png'); });
+  }
+  async function arRun(btn, job){
+    var msg = $('arMsg'); btn.disabled = true; msg.textContent = t('產生中…', 'Working…');
+    try { msg.textContent = await job(); }
+    catch (e) { msg.textContent = e && e.message === 'lib' ? tx(LIB_FAIL) : t('產生失敗，請再試一次。', 'That didn\'t work. Please try again.'); }
+    btn.disabled = false;
+  }
+  $('arPdf').addEventListener('click', function(){
+    arRun(this, async function(){
+      var D = arDict(), L = AR.lay, ids = AR.ids, blob = await arMakePdf(D, L, ids); saveBlob(blob, arName(D, L, ids) + '.pdf');
+      return t('完成：共 ' + L.pages.length + ' 頁。列印時記得選「實際大小」。', 'Done: ' + L.pages.length + (L.pages.length === 1 ? ' page' : ' pages') + '. Remember to print at actual size.');
+    });
+  });
+  $('arPng').addEventListener('click', function(){
+    arRun(this, async function(){
+      var D = arDict(), L = AR.lay, ids = AR.ids, mg = +$('arMargin').value, nm = function(i){ return 'aruco-' + D.name.slice(5) + '-id' + i + '.png'; };
+      if (ids.length === 1) saveBlob(await arMakePng(D, ids[0], L.size, mg), nm(ids[0]));
+      else {
+        await loadLib(CDN.zip); var z = new JSZip();
+        for (var i = 0; i < ids.length; i++) z.file(nm(ids[i]), await arMakePng(D, ids[i], L.size, mg));
+        saveBlob(await z.generateAsync({type:'blob'}), arName(D, L, ids) + '-png.zip');
+      }
+      return t('完成。PNG 適合放在螢幕或模擬器裡，要準確尺寸請用 PDF。', 'Done. PNGs suit screens and simulators. Use the PDF when the size matters.');
+    });
+  });
+  ['arDict', 'arIds', 'arSize', 'arCopies', 'arMargin', 'arPaper', 'arCut', 'arLabel'].forEach(function(id){ $(id).addEventListener('input', function(){ AR.page = 0; arRender(); }); });
+  segInit('arOrient', 'aria-pressed', function(b){ AR.orient = b.getAttribute('data-o'); AR.page = 0; arRender(); });
+  segInit('arApi', 'aria-pressed', function(b){ AR.api = b.getAttribute('data-v'); if (AR.db) arRender(); });
+  $('arPrev').addEventListener('click', function(){ AR.page--; arRender(); });
+  $('arNext').addEventListener('click', function(){ AR.page++; arRender(); });
+  $('arCopy').addEventListener('click', function(){
+    var b = this, sel = function(){ var rg = document.createRange(); rg.selectNodeContents($('arCode')); var s = getSelection(); s.removeAllRanges(); s.addRange(rg); };
+    try { navigator.clipboard.writeText($('arCode').textContent).then(function(){ b.textContent = t('已複製', 'Copied'); setTimeout(function(){ b.textContent = t('複製程式碼', 'Copy code'); }, 1400); }, sel); } catch (e) { sel(); }
+  });
+  // the dictionary file is only fetched when this tool is opened
+  function arOpen(){
+    if (current !== 'aruco' || AR.db) return;
+    $('arPdf').disabled = $('arPng').disabled = true;
+    arLoad().then(arRender, function(){ $('arMsg').textContent = t('字典檔下載失敗，請確認網路後重新整理。', 'Couldn\'t load the dictionaries. Check your connection and refresh.'); });
+  }
+  window.addEventListener('hashchange', arOpen);
+
   /* ================= language switch ================= */
   function renderAll(){
     applyStatic();
@@ -3736,7 +4019,7 @@
     renderCV();
     if ($('projDlg').open && PD.key) fillProj();
     calcCap(); if ($('capReverseMsg').textContent) $('capReverseMsg').textContent = '';
-    hsvSync(false); if (HSV.hsv) hsvRender(); dlTick();
+    hsvSync(false); if (HSV.hsv) hsvRender(); dlTick(); arRender();
   }
   $('langBtn').addEventListener('click', function(){ LANG = LANG === 'en' ? 'zh' : 'en'; save('hy-lang', LANG); renderAll(); });
 
@@ -3851,6 +4134,7 @@
   tmSetup();
   renderAll();
   route();
+  arOpen();
   maybeIntro();
   FROG.refresh();
   window.addEventListener('hashchange', FROG.refresh);
