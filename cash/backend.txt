@@ -1,0 +1,349 @@
+/**
+ * 明天帶多少：存帳和寄提醒信。附在一份 Google 試算表上使用。
+ * 下面這行讓它只能用這一份試算表，讀不到你其他檔案。
+ * @OnlyCurrentDoc
+ */
+
+// 連線碼：知道它的人才能看和改你的帳，不要公開這份程式碼。
+const KEY = '__KEY__';
+
+function doPost(e) { return App.handle(e, KEY); }
+function doGet() { return App.hello(); }
+function tick() { App.tick(); }
+
+var App = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // cloud/backend.js
+  var backend_exports = {};
+  __export(backend_exports, {
+    handle: () => handle,
+    hello: () => hello,
+    tick: () => tick
+  });
+
+  // public/calc.js
+  var WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
+  var HISTORY_WEEKS = 8;
+  function parts(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, d));
+  }
+  function addDays(iso, days) {
+    const d = parts(iso);
+    d.setUTCDate(d.getUTCDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  var weekday = (iso) => parts(iso).getUTCDay();
+  var formatTWD = (n) => `NT$${Math.round(n).toLocaleString("en-US")}`;
+  var sum = (items) => items.reduce((total, item) => total + item.amount, 0);
+  var fixedOn = (fixed, iso) => fixed.filter((f) => f.days.includes(weekday(iso)));
+  function weekdayHistory(entries, target) {
+    const days = [];
+    for (let week = 1; week <= HISTORY_WEEKS; week += 1) {
+      const date = addDays(target, -7 * week);
+      const recorded = entries.filter((e) => e.date === date);
+      if (recorded.length === 0) continue;
+      days.push({ date, amount: sum(recorded.filter((e) => e.method === "cash" && !e.planned)) });
+    }
+    const average = days.length ? Math.ceil(sum(days) / days.length) : 0;
+    return { days, average };
+  }
+  function suggest({ entries, fixed, events }, today) {
+    const date = addDays(today, 1);
+    const fixedItems = fixedOn(fixed, date);
+    const dayEvents = events.filter((e) => e.date === date);
+    const eventItems = dayEvents.filter((e) => e.method === "cash");
+    const history = weekdayHistory(entries, date);
+    const subtotal = sum(fixedItems) + sum(eventItems) + history.average;
+    const total = Math.ceil(subtotal / 10) * 10;
+    return {
+      date,
+      fixedItems,
+      eventItems,
+      skippedEvents: dayEvents.filter((e) => e.method !== "cash"),
+      history,
+      subtotal,
+      rounding: total - subtotal,
+      total
+    };
+  }
+
+  // public/validate.js
+  var CATEGORY_ICONS = {
+    早餐: "🥐",
+    午餐: "🍱",
+    晚餐: "🍜",
+    飲料: "🧋",
+    交通: "🚇",
+    購物: "🛍️",
+    娛樂: "🎮",
+    帳單: "🧾",
+    其他: "📦"
+  };
+  var CATEGORIES = Object.keys(CATEGORY_ICONS);
+  var MAX_AMOUNT = 9999999;
+  var fail = (message) => {
+    throw new RangeError(message);
+  };
+  function parseAmount(raw) {
+    const text = String(raw != null ? raw : "").normalize("NFKC").replace(/NT\$|[$,\s元]/gi, "");
+    if (!text) return fail("請輸入金額");
+    if (!/^\d+$/.test(text)) return fail("金額請輸入整數，例如 80");
+    const amount = Number(text);
+    if (amount < 1) return fail("金額要大於 0");
+    if (amount > MAX_AMOUNT) return fail("金額太大了，最多 9,999,999 元");
+    return amount;
+  }
+  function parseDate(raw) {
+    const text = String(raw != null ? raw : "");
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(text) ? /* @__PURE__ */ new Date(`${text}T00:00:00Z`) : null;
+    if (!date || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== text) {
+      return fail("請選擇日期");
+    }
+    return text;
+  }
+  var parseText = (raw, max) => String(raw != null ? raw : "").trim().slice(0, max);
+  var parseName = (raw) => parseText(raw, 30) || fail("請輸入名稱");
+  var parseMethod = (raw) => ["cash", "epay"].includes(raw) ? raw : fail("請選擇付現或電子支付");
+  function parseDays(raw) {
+    const days = [...new Set(Array.isArray(raw) ? raw.map(Number) : [])].sort();
+    if (!days.length) return fail("請至少選一天");
+    if (days.some((d) => !Number.isInteger(d) || d < 0 || d > 6)) return fail("星期不正確");
+    return days;
+  }
+  var cleaners = {
+    entries: (x) => ({
+      amount: parseAmount(x.amount),
+      category: CATEGORIES.includes(x.category) ? x.category : fail("請選擇類別"),
+      method: parseMethod(x.method),
+      date: parseDate(x.date),
+      note: parseText(x.note, 60),
+      planned: x.method === "cash" && x.planned === true,
+      planId: x.method === "cash" && x.planned === true ? parseText(x.planId, 60) : ""
+    }),
+    fixed: (x) => ({
+      name: parseName(x.name),
+      amount: parseAmount(x.amount),
+      days: parseDays(x.days)
+    }),
+    events: (x) => ({
+      name: parseName(x.name),
+      amount: parseAmount(x.amount),
+      method: parseMethod(x.method),
+      date: parseDate(x.date)
+    })
+  };
+
+  // mail/message.mjs
+  var escape = (text) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  var short = (iso) => iso.slice(5).split("-").map(Number).join("/");
+  function reminderMessage(state2, target, today) {
+    const s = suggest(state2, addDays(target, -1));
+    const day = target === today ? "今天" : "明天";
+    const wd = `週${WEEKDAYS[weekday(target)]}`;
+    const total = formatTWD(s.total);
+    const rows = [
+      ["固定花費", sum(s.fixedItems), s.fixedItems],
+      ["特別行程", sum(s.eventItems), s.eventItems],
+      [`平常${wd}的其他現金`, s.history.average, []]
+    ];
+    const empty = s.total === 0;
+    const hint = empty ? "目前沒有要付現的項目。加上固定花費或行程，數字會更準。" : "只算付現，不含電子支付。";
+    const text = [
+      `${day}至少帶 ${total}`,
+      `${short(target)}（${wd}）`,
+      hint,
+      "",
+      ...rows.flatMap(([name, amount, items]) => [
+        `${name}：${formatTWD(amount)}`,
+        ...items.map((i) => `  ${i.name} ${formatTWD(i.amount)}`)
+      ]),
+      "",
+      `加起來 ${formatTWD(s.subtotal)}，進位到 10 元是 ${total}`
+    ].join("\n");
+    const line = (name, amount, style) => `<tr><td style="padding:4px 12px 4px 0;${style}">${escape(name)}</td><td align="right" style="padding:4px 0;white-space:nowrap;${style}">${formatTWD(amount)}</td></tr>`;
+    const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'PingFang TC','Microsoft JhengHei',sans-serif;max-width:420px;margin:0 auto;padding:32px 24px;color:#111">
+<p style="font-size:15px;color:#6b6b6b;margin:0 0 4px">${day}至少帶・${short(target)}（${wd}）</p>
+<h1 style="font-size:48px;line-height:1.1;letter-spacing:-1px;margin:0 0 8px">${total}</h1>
+<p style="font-size:15px;color:#6b6b6b;margin:0 0 24px">${hint}</p>
+<table width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;border-top:1px solid #ddd;padding-top:12px">
+${rows.map(([name, amount, items]) => line(name, amount, "font-weight:600;padding-top:12px") + items.map((i) => line(i.name, i.amount, "color:#6b6b6b")).join("")).join("\n")}
+${line("加起來", s.subtotal, "padding-top:20px")}
+${line("進位到 10 元", s.total, "font-weight:600")}
+</table></div>`;
+    return { subject: `${day}至少帶 ${total}（${short(target)} ${wd}）`, text, html };
+  }
+
+  // mail/schedule.mjs
+  var fail2 = (message) => {
+    throw new RangeError(message);
+  };
+  function cleanSchedule({ when, time }) {
+    if (!["evening", "morning"].includes(when)) fail2("請選擇前一天或當天");
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) fail2("請選擇時間");
+    return { when, time };
+  }
+  function dueTarget({ when, time }, now2) {
+    const today = now2.slice(0, 10);
+    for (const target of [addDays(today, 1), today]) {
+      const start = `${when === "evening" ? addDays(target, -1) : target}T${time}`;
+      const end = when === "evening" ? `${target}T12:00` : `${addDays(target, 1)}T00:00`;
+      if (now2 >= start && now2 < end) return target;
+    }
+    return null;
+  }
+
+  // cloud/backend.js
+  var ZONE = "Asia/Taipei";
+  var fail3 = (message) => {
+    throw new RangeError(message);
+  };
+  var now = () => Utilities.formatDate(/* @__PURE__ */ new Date(), ZONE, "yyyy-MM-dd'T'HH:mm");
+  var METHOD = { cash: "付現", epay: "電子支付" };
+  var DAYS = ["日", "一", "二", "三", "四", "五", "六"];
+  var SHEETS = {
+    entries: ["紀錄", ["日期", "金額", "類別", "付款", "備註"], (x) => [x.date, x.amount, x.category, METHOD[x.method], x.note]],
+    fixed: ["固定花費", ["名稱", "金額", "星期"], (x) => [x.name, x.amount, x.days.map((d) => DAYS[d]).join("、")]],
+    events: ["行程", ["日期", "名稱", "金額", "付款"], (x) => [x.date, x.name, x.amount, METHOD[x.method]]]
+  };
+  function sheetFor(coll) {
+    const [name, titles] = SHEETS[coll];
+    const book = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = book.getSheetByName(name);
+    if (!sheet) {
+      sheet = book.insertSheet(name);
+      sheet.getRange(1, 1, 1, titles.length + 2).setValues([["編號（勿改）", "資料（勿改，請在網頁上修改）", ...titles]]);
+      sheet.setFrozenRows(1);
+      sheet.hideColumns(1, 2);
+    }
+    return sheet;
+  }
+  var cell = (value) => typeof value === "number" ? value : `'${value}`;
+  var toRow = (coll, item) => [item.id, JSON.stringify(item), ...SHEETS[coll][2](item).map(cell)];
+  function readAll(coll) {
+    const sheet = sheetFor(coll);
+    const count = sheet.getLastRow() - 1;
+    if (count < 1) return [];
+    return sheet.getRange(2, 2, count, 1).getValues().filter(([json]) => json).map(([json]) => JSON.parse(json));
+  }
+  function rowOf(sheet, id) {
+    const count = sheet.getLastRow() - 1;
+    if (count < 1) return 0;
+    const index = sheet.getRange(2, 1, count, 1).getValues().findIndex(([value]) => String(value) === id);
+    return index < 0 ? 0 : index + 2;
+  }
+  function write(coll, item, row) {
+    const values = toRow(coll, item);
+    const sheet = sheetFor(coll);
+    if (row) sheet.getRange(row, 1, 1, values.length).setValues([values]);
+    else sheet.appendRow(values);
+    return item;
+  }
+  var state = () => ({ entries: readAll("entries"), fixed: readAll("fixed"), events: readAll("events") });
+  function change(method, coll, id, action, body) {
+    if (!Object.prototype.hasOwnProperty.call(SHEETS, coll)) fail3("找不到");
+    if (!/^[\w-]{8,64}$/.test(id || "")) fail3("編號不正確");
+    const sheet = sheetFor(coll);
+    const row = rowOf(sheet, id);
+    const old = row ? JSON.parse(sheet.getRange(row, 2, 1, 1).getValues()[0][0]) : null;
+    const cache = CacheService.getScriptCache();
+    if (method === "POST" && action === "restore") {
+      if (old) return old;
+      const gone = cache.get(id);
+      return gone ? write(coll, JSON.parse(gone)) : fail3("已經超過可以復原的時間");
+    }
+    if (method === "POST") return old || write(coll, { id, createdAt: Date.now(), ...cleaners[coll](body) });
+    if (!old) return fail3("這筆已經不在了");
+    if (method === "PUT") return write(coll, { id, createdAt: old.createdAt, ...cleaners[coll](body) }, row);
+    if (method === "DELETE") {
+      cache.put(id, JSON.stringify(old), 600);
+      if (sheet.getMaxRows() < 3) sheet.insertRowsAfter(sheet.getMaxRows(), 1);
+      sheet.deleteRow(row);
+      return old;
+    }
+    return fail3("不支援的操作");
+  }
+  var DEFAULTS = { enabled: false, when: "evening", time: "21:00", lastSent: "", lastError: "" };
+  var readMail = () => ({ ...DEFAULTS, ...JSON.parse(PropertiesService.getScriptProperties().getProperty("mail") || "{}") });
+  var saveMail = (config) => PropertiesService.getScriptProperties().setProperty("mail", JSON.stringify(config));
+  var owner = () => Session.getEffectiveUser().getEmail();
+  var mailView = () => ({ ...readMail(), email: owner(), managed: true, hasPassword: true });
+  function send(target) {
+    const { subject, text, html } = reminderMessage(state(), target, now().slice(0, 10));
+    MailApp.sendEmail({ to: owner(), subject, body: text, htmlBody: html, name: "明天帶多少" });
+  }
+  function updateMail(body) {
+    saveMail({ ...readMail(), ...cleanSchedule(body), enabled: body.enabled === true, lastError: "" });
+    for (const trigger of ScriptApp.getProjectTriggers()) {
+      if (trigger.getHandlerFunction() === "tick") ScriptApp.deleteTrigger(trigger);
+    }
+    if (body.enabled === true) ScriptApp.newTrigger("tick").timeBased().everyMinutes(10).create();
+  }
+  function tick() {
+    locked(() => {
+      const config = readMail();
+      const target = config.enabled ? dueTarget(config, now()) : null;
+      if (!target || config.lastSent >= target) return;
+      try {
+        send(target);
+        saveMail({ ...config, lastSent: target, lastError: "" });
+      } catch (error) {
+        saveMail({ ...config, lastError: String(error.message || error) });
+      }
+    });
+  }
+  function locked(run) {
+    const lock = LockService.getScriptLock();
+    lock.waitLock(2e4);
+    try {
+      return run();
+    } finally {
+      SpreadsheetApp.flush();
+      lock.releaseLock();
+    }
+  }
+  function route(method, path, body) {
+    if (path === "state") return { state: state() };
+    if (path === "mail" && method === "GET") return { result: mailView() };
+    if (path === "mail" && method === "PUT") return locked(() => {
+      updateMail(body);
+      return { result: mailView() };
+    });
+    if (path === "mail/test") {
+      send(addDays(now().slice(0, 10), 1));
+      return { result: mailView() };
+    }
+    const [coll, id, action] = path.split("/");
+    return locked(() => ({ result: change(method, coll, id, action, body), state: state() }));
+  }
+  var reply = (value) => ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON);
+  function handle(event, key) {
+    try {
+      const { key: given, method, path, body } = JSON.parse(event.postData.contents);
+      if (given !== key) return reply({ error: "連線碼不對，請重新貼上連線連結。", denied: true });
+      return reply(route(method, String(path), body || {}));
+    } catch (error) {
+      if (!(error instanceof RangeError)) console.error(error);
+      return reply({ error: error instanceof RangeError ? error.message : "Google 那邊出錯了，請再試一次。" });
+    }
+  }
+  var hello = () => ContentService.createTextOutput("部署成功。請把這一頁的網址貼回記帳網頁。");
+  return __toCommonJS(backend_exports);
+})();

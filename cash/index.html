@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>明天帶多少</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="app">
+  <p class="offline" id="offline" role="alert" hidden>連不到記帳程式。請確認電腦上的程式還開著。</p>
+  <main>
+    <section id="view-record" class="view record" aria-label="記帳" hidden></section>
+
+    <section id="view-history" class="view grouped" hidden>
+      <header class="head"><h1>紀錄</h1></header>
+      <div class="scroll" id="week"></div>
+    </section>
+
+    <section id="view-tomorrow" class="view grouped" hidden>
+      <header class="head">
+        <h1>明天</h1>
+        <button type="button" class="icon-button" id="event-add" aria-label="新增行程"></button>
+      </header>
+      <div class="scroll">
+        <p class="section" id="hero-date"></p>
+        <div class="card hero">
+          <h2>明天至少帶</h2>
+          <output id="hero-total"></output>
+          <p id="hero-hint"></p>
+        </div>
+        <h2 class="section">怎麼算的</h2>
+        <div id="how"></div>
+        <h2 class="section">接下來的行程</h2>
+        <div id="event-list"></div>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view grouped" hidden>
+      <header class="head"><h1>設定</h1></header>
+      <div class="scroll">
+        <h2 class="section">固定花費</h2>
+        <div id="fixed-list"></div>
+        <p class="caption">每天或每週都會付的現金，會自動算進會發生的那幾天。</p>
+        <h2 class="section">每天寄信提醒</h2>
+        <div id="mail"></div>
+        <div id="connect"></div>
+      </div>
+    </section>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </main>
+  <nav class="tabs" id="tabs" aria-label="主選單"></nav>
+</div>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="sheet-head">
+    <button type="button" id="dialog-close">取消</button>
+    <h2 id="dialog-title"></h2>
+  </div>
+  <div id="dialog-body"></div>
+</dialog>
+</body>
+</html>
