@@ -91,7 +91,7 @@ footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:13px;c
 <script src="ort.wasm.min.js" defer></script>
 <script type="module">
 const $=i=>document.getElementById(i), W=1080, H=1350;
-// 取名後端的網址（pets-api/）。空字串＝不用 AI，只看毛色取名，照片不離開裝置。
+// 取名後端的網址（pets-api/）。空字串＝用瀏覽器裡的小模型（petnet.onnx）看照片，從 names.json 挑名字，照片不離開裝置。
 const API='';
 const LIB=[{"id": "reach", "t": "伸手", "d": "躺著、伸出一隻前腳", "l": [["薪水", "放這隻手上"], ["美甲師：換手", "我：不要"], ["計程車", "載我去廚房"], ["保單在哪裡簽", "快，我要睡了"]], "n": "貴妃"}, {"id": "mutter", "t": "碎念", "d": "嘴巴微開、半瞇著眼像在抱怨", "l": [["我跟你講", "你不要跟別人講"], ["不是我愛唸", "你罐頭又買錯"], ["聽說房租要漲", "我又沒付過"], ["這家店", "我以前常來"]], "n": "阿姨"}, {"id": "pupil", "t": "大眼", "d": "瞳孔放大、眼睛又圓又黑", "l": [["半夜兩點", "你也還沒睡喔"], ["說好只看一集", "天亮了"], ["看到帳單", "關燈當沒看到"], ["聽到罐頭聲", "是隔壁的"]], "n": "夜班"}, {"id": "bin", "t": "進桶", "d": "坐在垃圾桶、箱子或袋子裡", "l": [["租屋廣告", "採光佳，近廚房"], ["你說要斷捨離", "先從我開始？"], ["垃圾車來了", "我先躲一下"], ["履歷投出去", "我就在這裡"]], "n": "套房"}, {"id": "laugh", "t": "大笑", "d": "張嘴笑、看起來很開心", "l": [["同事：我要離職了", "我：好可惜喔"], ["主揪說他請客", "那我加點三份"], ["考卷發下來", "至少名字寫對了"], ["前任傳：在嗎", "全群組都在看"], ["聽到你被罵", "我在幫你打氣"]], "n": "直銷"}, {"id": "yell", "t": "大叫", "d": "嘴巴張很大、打哈欠或像在喊", "l": [["半夜三點", "我只是想聊聊"], ["飯碗露出一點底", "我要餓死了！"], ["看到一隻蟑螂", "你去！"], ["踩到我尾巴", "叫我律師來"], ["門關得很輕", "全家都被我叫醒"]], "n": "淑芬"}, {"id": "tongue", "t": "舔嘴", "d": "伸舌頭舔嘴或鼻子", "l": [["醫生說要忌口", "舔一下不算"], ["隔壁開罐頭", "我可以姓陳"], ["才剛吃飽", "我今天還沒吃"], ["減肥第一天", "聞一下會胖嗎"], ["你的便當", "本來就少一塊"]], "n": "試吃員"}, {"id": "side", "t": "斜眼", "d": "眼睛瞄旁邊或看向別處", "l": [["朋友說他不八卦", "然後講了兩小時"], ["你身上有狗味", "牠叫什麼名字"], ["你說在路上了", "我聽到你在洗澡"], ["你說最後一包", "上個月也這樣說"], ["阿姨問月薪多少", "阿姨你先說"]], "n": "鄰居"}, {"id": "grumpy", "t": "臭臉", "d": "板著臉、瞇眼、不耐煩", "l": [["週五 17:59", "主管：有空嗎"], ["親戚：還記得我嗎", "不記得"], ["你說出去一下", "七小時了"], ["你幫我穿衣服", "還發限動"], ["群組：收到請回", "已讀 47"]], "n": "主任"}, {"id": "stare", "t": "死盯", "d": "正面直直盯著鏡頭", "l": [["你打開洋芋片", "我們是家人對吧"], ["你去上廁所", "門為什麼要關"], ["早上六點", "我知道你醒著"], ["你說沒有零食了", "左邊口袋"], ["你在跟誰視訊", "牠有我可愛嗎"]], "n": "班導"}, {"id": "flat", "t": "趴平", "d": "整隻趴在地上不想動", "l": [["星期一早上九點", "我已經盡力了"], ["散步走到一半", "幫我叫車"], ["健身房年費", "只去洗過澡"], ["醫生說要多走動", "我走到這裡了"], ["薪水入帳三分鐘", "我跟我的戶頭"]], "n": "連假"}, {"id": "sleep", "t": "想睡", "d": "眼睛快閉上或睡著", "l": [["線上會議", "我有在聽"], ["昨晚跑酷到四點", "白天不要吵我"], ["老師：下課再睡", "那我先預習"], ["你加班到十點", "看你忙我好累"]], "n": "早八"}, {"id": "belly", "t": "翻肚", "d": "翻過來、肚子朝上", "l": [["肚子可以摸", "第三下會咬人"], ["車禍現場", "三個罐頭和解"], ["到了動物醫院", "我突然會裝死"], ["說好不吵架", "我先躺下算你輸"]], "n": "碰瓷"}, {"id": "up", "t": "抬頭", "d": "抬頭往上看", "l": [["牆上什麼都沒有", "你確定？"], ["老闆畫的大餅", "在哪我看看"], ["看到薪資單", "小數點點錯了吧"], ["樓上又在拖椅子", "我記住你了"]], "n": "監工"}, {"id": "run", "t": "衝刺", "d": "跑步或走過來", "l": [["聽到塑膠袋聲", "我來了我來了"], ["垃圾車來了", "等等我啊！"], ["最後一組特價", "阿姨請讓開"], ["冰箱門開了", "我人在隔壁縣市"]], "n": "外送"}, {"id": "bite", "t": "咬著", "d": "嘴裡咬著東西", "l": [["你另一隻拖鞋呢", "什麼拖鞋"], ["你丟我撿", "到底誰在運動"], ["警察：嘴巴張開", "這是我奶奶的"], ["你的有線耳機", "幫你改成無線"]], "n": "回收"}, {"id": "tilt", "t": "歪頭", "d": "頭歪一邊、很疑惑", "l": [["你叫我坐下", "有薪水嗎"], ["你剛說散步", "結果是去打針"], ["你說牠是新妹妹", "我同意了嗎"], ["主管：你懂我意思嗎", "完全不懂"], ["電話說我中獎了", "你要我的帳號？"]], "n": "登愣"}, {"id": "hang", "t": "掛著", "d": "掛在或癱在家具、東西上", "l": [["瑜珈第一堂", "老師我卡住了"], ["連假最後一天", "靈魂還在墾丁"], ["續攤第三間", "我叫好車了"], ["家族旅行第二天", "我想回家"]], "n": "星期一"}, {"id": "dress", "t": "穿搭", "d": "穿衣服、戴帽子或配件", "l": [["媽媽說外面冷", "外面三十二度"], ["相親當天", "我媽幫我搭的"], ["賣家說有色差", "這叫色差？"], ["表哥穿不下的", "現在是我的了"]], "n": "乖孫"}, {"id": "sad", "t": "委屈", "d": "眉頭皺、眼神可憐", "l": [["我沒有偷吃", "嘴邊那是胎記"], ["晚餐吃過了", "跟爸爸說還沒"], ["你點了鹹酥雞", "問都沒問我"], ["醫生說我胖", "那是毛"]], "n": "冤枉"}, {"id": "paw", "t": "出手", "d": "舉起前腳、抓東西或擊掌", "l": [["杯子放在桌邊", "我幫你推一下"], ["握手可以", "先付訂金"], ["你的報告我看過", "幫你全刪了"], ["你在打報告", "送出我幫你按了"], ["老師我有問題", "可以下課嗎"]], "n": "水電"}, {"id": "shy", "t": "害羞", "d": "低頭、躲著、害怕緊張", "l": [["不急", "慢慢認識我"], ["我比較慢熟", "熟了會很黏"], ["先坐我旁邊", "不用說話"]], "n": "新同學"}];
 const act=()=>LIB.find(m=>m.id==st.res.act)||LIB.find(m=>m.id=='stare'),pics={};
@@ -104,14 +104,15 @@ let st={res:DEMO,i:0,k:0,tpl:'dup',subj:'me',mode:'own',demo:true,photo:null,edi
 const seen=new Set();let img=null, pet=null, run=0, ctl=null, busy=false, sess=null, lastUrl=null, drawN=0;
 const flower=new Image(); flower.src='flower.webp'; const flowerOk=flower.decode().catch(()=>{});
 const lib=()=>st.tpl=='dup'&&st.subj=='lib';
-const cur=()=>st.res.names[st.i], pair=()=>{const p=[...(st.res.match||[]),...act().l];return p[st.k%p.length]}, text=()=>st.edit||(st.tpl=='dup'?{name:lib()?act().n:cur().name,a:pair()[0],b:pair()[1]}:{name:cur().name,a:cur().lines[st.k%cur().lines.length][0],b:cur().lines[st.k%cur().lines.length][1]});
+const cur=()=>st.res.names[st.i], pair=()=>{const p=[...(st.res.offline&&!lib()?cur().lines:[]),...(st.res.match||[]),...act().l];return p[st.k%p.length]}, text=()=>st.edit||(st.tpl=='dup'?{name:lib()?act().n:cur().name,a:pair()[0],b:pair()[1]}:{name:cur().name,a:cur().lines[st.k%cur().lines.length][0],b:cur().lines[st.k%cur().lines.length][1]});
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 
 /* ---------- photo ---------- */
 async function shrink(blob){const b=await createImageBitmap(blob),s=Math.min(1,1100/Math.max(b.width,b.height)),c=cv(Math.round(b.width*s),Math.round(b.height*s));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return c}
-async function session(){return sess??=(async()=>{for(let n=0;!window.ort&&n<200;n++)await new Promise(r=>setTimeout(r,50));
+const model=async u=>{for(let n=0;!window.ort&&n<200;n++)await new Promise(r=>setTimeout(r,50));
  ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths={'ort-wasm-simd.wasm':new URL('ort-wasm-simd.wasm',location.href).href};
- const f=await fetch('u2netp.onnx');if(!f.ok)throw Error('model '+f.status);const m=await f.arrayBuffer();return ort.InferenceSession.create(m,{executionProviders:['wasm']})})().catch(e=>{sess=null;throw e})}
+ const f=await fetch(u);if(!f.ok)throw Error('model '+f.status);const m=await f.arrayBuffer();return ort.InferenceSession.create(m,{executionProviders:['wasm']})};
+const session=()=>sess??=model('u2netp.onnx').catch(e=>{sess=null;throw e});
 // 去背後補洞（深色眼睛、鼻子常被挖空），並清掉飛在旁邊的碎塊
 function tidy(d,N){const L=new Int32Array(N*N),R=[];for(let i=0;i<N*N;i++){if(L[i])continue;const on=d[i*4+3]>127,q=[i],id=R.length+1;let edge=false;L[i]=id;for(let h=0;h<q.length;h++){const p=q[h],a=p%N,b=(p/N)|0;if(!a||!b||a==N-1||b==N-1)edge=true;for(const[k,ok]of[[p-1,a],[p+1,a<N-1],[p-N,b],[p+N,b<N-1]])if(ok&&!L[k]&&d[k*4+3]>127==on)L[k]=id,q.push(k)}R.push({on,n:q.length,edge})}
  const big=Math.max(...R.filter(r=>r.on).map(r=>r.n));for(let i=0;i<N*N;i++){const r=R[L[i]-1];if(!r.on&&!r.edge&&r.n<N*N*.008)d[i*4+3]=255;else if(r.on&&r.n<big*.08)d[i*4+3]=0}}
@@ -167,7 +168,7 @@ async function draw(){if(!img)return;const n=++drawN,t=text(),all=[t.name,t.a,t.
 
 /* ---------- interface ---------- */
 function err(s){$('msg').hidden=!s;$('msg').textContent=s||''}
-function ui(fields=true){const t=text();$('title').textContent=busy?'讓我看看牠是誰':'牠看起來就叫'+(t.name||'？');$('eyebrow').textContent=busy?(API?'AI 看照片中':'看照片中'):lib()?'動作梗圖牆：'+act().t:st.demo?'範例照片，換成你家的試試看':st.res.offline?(API?'AI 沒連上，先用毛色想的':'看毛色想了三個'):st.res.mood=='gentle'?'牠好像有點緊張，AI 寫得溫柔一點':'AI 看完照片，想了三個';
+function ui(fields=true){const t=text();$('title').textContent=busy?'讓我看看牠是誰':'牠看起來就叫'+(t.name||'？');$('eyebrow').textContent=busy?'AI 看照片中':lib()?'動作梗圖牆：'+act().t:st.demo?'範例照片，換成你家的試試看':st.res.offline?(st.res.saw?'AI 看完照片，挑了三個名字':'看毛色想了三個'):st.res.mood=='gentle'?'牠好像有點緊張，AI 寫得溫柔一點':'AI 看完照片，想了三個';
  $('lead').textContent=busy?'大約要幾秒到半分鐘':lib()?act().d:(st.res.traits||[]).join('、');
  $('names').replaceChildren(...st.res.names.map((n,i)=>{const b=document.createElement('button'),h=document.createElement('b'),s=document.createElement('span');b.type='button';b.disabled=busy;b.setAttribute('aria-pressed',!lib()&&i==st.i);h.textContent=n.name;s.textContent=n.why;b.append(h,s);b.onclick=()=>{st.i=i;st.subj='me';st.k=0;st.edit=null;go()};return b}));
  for(const[id,v]of[['tpl',st.tpl],['mode',st.mode],['subj',st.subj]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v==v);
@@ -183,9 +184,29 @@ function parse(r){if(!r||r.pet===false)return null;const names=(Array.isArray(r.
 async function callAI(signal){if(!API)throw{code:'none'};const c=cv(img.width,img.height);c.getContext('2d').drawImage(img,0,0);
  const r=await fetch(API,{method:'POST',signal,headers:{'content-type':'application/json'},body:JSON.stringify({image:c.toDataURL('image/jpeg',.85).split(',')[1],mode:st.mode,trait:st.trait.slice(0,200),old:st.demo?[]:st.res.names.map(n=>n.name)})});
  if(!r.ok)throw{code:r.status==429?'rate_limited':'http_'+r.status};return r.json()}
-function offline(){const c=cv(24,24),x=c.getContext('2d',{willReadFrequently:true}),s=pet?.c||img;x.drawImage(s,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>200){r+=d[i];g+=d[i+1];b+=d[i+2];n++}r/=n||1;g/=n||1;b/=n||1;
- const l=(r+g+b)/3,sat=Math.max(r,g,b)-Math.min(r,g,b),k=l<75?'黑色系':sat>38?'黃棕色系':l>170?'白色系':'灰色系',N={'黑色系':['木炭','仙草','黑輪','芝麻糊','皮蛋','海苔','停電','夜市','烏賊麵'],'黃棕色系':['地瓜','雞排','麻糬','滷蛋','油條','肉鬆','吐司邊','雞蛋糕','豆皮'],'白色系':['豆花','饅頭','米粉','衛生紙','湯圓','牙膏','椰果','米漿','棉被'],'灰色系':['水泥','芋泥','鐵門','灰塵','烏雲','拖把','石頭','柏油','毛巾']}[k].filter(n=>st.demo||!st.res.names.some(o=>o.name==n)).sort(()=>Math.random()-.5).slice(0,3);
- return{offline:true,mood:'funny',act:'stare',traits:[k+'的毛'],names:N.map((n,i)=>({name:n,why:'顏色很像，喊起來也順口',slogan:'用心陪伴',lines:[[['各位請注意','我只說一次','今日公告'],['現在輪到我','先別走開','跟你商量']][0][i]&&[['各位請注意','我只說一次','今日公告'][i],['開飯時間到了','沙發是我的','摸摸不能停'][i]],[['先別走開','跟你商量','有事報告'][i],['零食還沒給','再睡五分鐘','我肚子餓了'][i]]]}))}}
+// 在瀏覽器裡看照片：是不是貓狗、像哪個品種、在做什麼（petnet.onnx），再用去背後的像素看毛色
+const BREED=["Abyssinian","Bengal","Birman","Bombay","British_Shorthair","Egyptian_Mau","Maine_Coon","Persian","Ragdoll","Russian_Blue","Siamese","Sphynx","american_bulldog","american_pit_bull_terrier","basset_hound","beagle","boxer","chihuahua","english_cocker_spaniel","english_setter","german_shorthaired","great_pyrenees","havanese","japanese_chin","keeshond","leonberger","miniature_pinscher","newfoundland","pomeranian","pug","saint_bernard","samoyed","scottish_terrier","shiba_inu","staffordshire_bull_terrier","wheaten_terrier","yorkshire_terrier"],EXTRA=["golden_retriever","labrador","corgi","poodle","husky","border_collie","french_bulldog","schnauzer","maltese"],ACTS=["laugh","sleep","flat","run","bin"];
+const LIKE={shiba_inu:'柴犬',pug:'巴哥',pomeranian:'博美',samoyed:'薩摩耶',chihuahua:'吉娃娃',beagle:'米格魯',boxer:'拳師犬',basset_hound:'巴吉度',scottish_terrier:'蘇格蘭㹴',yorkshire_terrier:'約克夏',great_pyrenees:'大白熊犬',saint_bernard:'聖伯納',newfoundland:'紐芬蘭犬',keeshond:'荷蘭毛獅犬',japanese_chin:'日本狆',english_cocker_spaniel:'可卡犬',miniature_pinscher:'迷你杜賓',golden_retriever:'黃金獵犬',labrador:'拉布拉多',corgi:'柯基',poodle:'貴賓',husky:'哈士奇',border_collie:'邊境牧羊犬',french_bulldog:'法鬥',schnauzer:'雪納瑞',maltese:'馬爾濟斯',Siamese:'暹羅貓',Persian:'波斯貓',Ragdoll:'布偶貓',Birman:'伯曼貓',Sphynx:'無毛貓',British_Shorthair:'英國短毛貓',Russian_Blue:'俄羅斯藍貓',Maine_Coon:'緬因貓',Bengal:'豹貓',Egyptian_Mau:'埃及貓',Abyssinian:'阿比西尼亞貓',Bombay:'孟買貓'};
+const COAT={black:'黑毛',white:'白毛',orange:'橘黃毛',brown:'棕毛',grey:'灰毛',bw:'黑白花',calico:'三花',tabby:'虎斑'},DOING={laugh:'笑得很開',sleep:'想睡',flat:'趴平',run:'在外面跑跳',bin:'窩在小地方'},LIMIT={laugh:0,sleep:-.2,flat:0,run:1,bin:-.35};
+let eye=null,book=null,seenBy=null;
+async function look(im){const s=await(eye??=model('petnet.onnx').catch(e=>{eye=null;throw e})),N=224,c=cv(N,N),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(im,0,0,N,N);const d=x.getImageData(0,0,N,N).data,f=new Float32Array(3*N*N);for(let i=0;i<N*N;i++)for(let k=0;k<3;k++)f[k*N*N+i]=d[i*4+k]/255;
+ const y=(await s.run({x:new ort.Tensor('float32',f,[1,3,N,N])})).y.data,ex=[...y.slice(2,2+EXTRA.length)],br=[...y.slice(2+EXTRA.length,2+EXTRA.length+BREED.length)],ac=[...y.slice(2+EXTRA.length+BREED.length)];
+ const best=a=>a.indexOf(Math.max(...a)),b=best(br),e=best(ex),sum=(...n)=>n.reduce((t,k)=>t+br[BREED.indexOf(k)],0),cat=ex[e]<.4&&br.reduce((t,v,i)=>t+(/^[A-Z]/.test(BREED[i])?v:0),0)>.5;
+ const over=ac.map((v,i)=>v-LIMIT[ACTS[i]]),a=best(over);
+ return{pet:y[0]>.08||br[b]>.5,cat,breed:[ex[e]>.4?EXTRA[e]:br[b]>.75?BREED[b]:null].find(k=>LIKE[k])||null,act:over[a]>0?ACTS[a]:null,tabby:cat&&(y[1]>.3||br[b]<=.75&&sum('Bengal','Egyptian_Mau','Maine_Coon','Abyssinian')>.55)}}
+function coat(tabby,cat){const c=cv(48,48),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(pet?.c||img,0,0,48,48);const d=x.getImageData(0,0,48,48).data,n={w:0,k:0,o:0,g:0,b:0};let t=0,R=0,B=0;
+ for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],b=d[i+2],l=(r+g+b)/3,s=Math.max(r,g,b)-Math.min(r,g,b);t++;R+=r;B+=b;n[l<38||l<72&&s<24?'k':l>160&&s<48?'w':r>g&&g>b&&r>125&&r-b>.42*r?'o':s<30?'g':'b']++}
+ for(const k in n)n[k]/=t||1;const warm=1-B/(R||1);look.n={...n,warm};
+ if(cat&&n.w>.18&&n.k>.12&&n.o>.12)return'calico';if(n.w>.2&&n.k>.25&&n.o+n.b<.3)return'bw';if(tabby)return n.o>.5||warm>.455?'orange':'tabby';
+ return{w:'white',k:'black',o:'orange',g:'grey',b:'brown'}[Object.keys(n).sort((a,b)=>n[b]-n[a])[0]]}
+async function offline(){const im=img;let v=null;try{v=await look(im)}catch(e){console.warn('look',e)}
+ try{book??=await(await fetch('names.json')).json()}catch{}
+ const c=coat(v?.tabby,v?.cat),mix=a=>[...a].sort(()=>Math.random()-.5),pool=k=>mix(book?.[k]||[]);if(seenBy?.im!=im)seenBy={im,n:new Set()};
+ const lists=[v?.pet&&v.act?pool(v.act):[],v?.pet&&v.breed?pool(v.breed):[],pool('c_'+c),v?.pet?pool(v.cat?'s_cat':'s_dog'):[]],out=[];
+ for(let round=0;round<2&&out.length<3;round++){for(let turn=0;turn<4&&out.length<3;turn++)for(const l of lists){const n=l.find(n=>!seenBy.n.has(n[0])&&!out.includes(n)&&!out.some(o=>o[0]==n[0]));if(n&&out.length<3)out.push(n)}if(out.length<3)seenBy.n.clear()}
+ while(out.length<3)out.push([['麻糬','黑輪','豆皮'][out.length],'喊起來順口','用心陪伴','各位請注意','我肚子餓了']);
+ out.forEach(n=>seenBy.n.add(n[0]));
+ return{offline:true,saw:!!v,pet:v?v.pet:true,mood:'funny',act:v?.pet&&v.act||'stare',traits:[COAT[c],v?.pet&&v.breed?'有點像'+LIKE[v.breed]:null,v?.pet&&v.act?DOING[v.act]:null].filter(Boolean),names:out.map(([name,why,slogan,a,b])=>({name,why,slogan,lines:[[a,b]]}))}}
 let cutting=null;
 const doCut=()=>{const my=img;pet=null;return cutting=cutout(my).then(p=>{if(img==my){pet=p;if(!busy)go(false)}}).catch(e=>console.warn('cutout',e))};
 async function think(fresh){if(busy)return;const r=++run;busy=true;st.subj='me';err();ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),65000);ui(false);
@@ -193,10 +214,10 @@ async function think(fresh){if(busy)return;const r=++run;busy=true;st.subj='me';
   // 去背模型約 15 MB，網路慢就先出圖，去好背再補上
   if(fresh)await Promise.race([doCut(),new Promise(q=>setTimeout(q,12000))]);
   const a=await ai;if(r!=run)return;if(a.e)throw a.e;const res=parse(a.v);
-  if(!res){if(fresh)st={...st,res:offline(),i:0,k:0,edit:null,demo:false};err(a.v?.pet===false?'照片裡好像沒有貓或狗，換一張清楚一點的試試看。':'AI 這次沒有回答，再試一次。');return}
+  if(!res){if(fresh)st={...st,res:await offline(),i:0,k:0,edit:null,demo:false};err(a.v?.pet===false?'照片裡好像沒有貓或狗，換一張清楚一點的試試看。':'AI 這次沒有回答，再試一次。');return}
   st={...st,res,i:0,k:0,edit:null,demo:false}}
- catch(e){if(r!=run)return;if(!API){st={...st,res:offline(),i:0,k:0,edit:null,demo:fresh?false:st.demo};return}
-  console.warn(e?.code||e);if(fresh)st={...st,res:offline(),i:0,k:0,edit:null,demo:false};
+ catch(e){if(r!=run)return;if(!API){const res=await offline();if(r!=run)return;st={...st,res,i:0,k:0,edit:null,demo:fresh?false:st.demo};if(!res.pet)err('照片裡好像沒有貓或狗，換一張清楚一點的試試看。');return}
+  console.warn(e?.code||e);if(fresh)st={...st,res:await offline(),i:0,k:0,edit:null,demo:false};
   err(e?.code=='rate_limited'?'今天的 AI 次數用完了，明天再來。梗圖還是可以做。':e?.code=='http_403'?'你所在的地區不能用 AI 取名，梗圖還是可以做。':'AI 這次沒有回答，再試一次。')}
  finally{clearTimeout(to);if(r==run){busy=false;go()}}}
 
@@ -216,7 +237,7 @@ $('trait').oninput=e=>{st.trait=e.target.value};$('contact').oninput=e=>{st.cont
 $('save').onclick=()=>{if(!draw.blob)return;const a=document.createElement('a'),u=URL.createObjectURL(draw.blob);a.href=u;a.download=(text().name||'喵汪')+'-梗圖.jpg';document.body.append(a);a.click();a.remove();setTimeout(URL.revokeObjectURL,10000,u)};
 $('privacy').textContent=API?'取名時，照片和你寫的個性會傳給 Google 的 Gemini 免費版。Google 可能會保留、由人工查看，並用來改善產品，所以別傳有人臉或住址的照片。':'照片只在你的手機或電腦上處理，不會上傳。';
 $('care').textContent=(API?'生病、受傷或害怕的動物，AI 會改用溫和的寫法。':'')+'分享前，請先看過圖上的字。';
-if(API)$('wallnote').textContent+='傳了照片，AI 會看你家的在做什麼，配上同動作的台詞。';else{$('who').textContent='這是誰家的？';$('traitrow').hidden=true}
+if(API)$('wallnote').textContent+='傳了照片，AI 會看你家的在做什麼，配上同動作的台詞。';else{$('wallnote').textContent+='傳了照片，AI 會看你家的長相和動作來挑名字。';$('who').textContent='這是誰家的？';$('traitrow').hidden=true}
 async function start(){img=await shrink(await(await fetch('cat.jpg')).blob());await go()}
 start();
 </script>

@@ -9,7 +9,12 @@
 - 在瀏覽器裡去背，照片不離開裝置
 - 四種版型、22 種動作、96 組台詞，都可以改字和下載
 - 「正在找家」模式：把收容所名稱或電話印在圖上
-- 線上版目前照毛色取名。AI 看圖取名寫好了（`../pets-api`），還沒啟用
+- 在瀏覽器裡用小模型看照片（`petnet.onnx`，5.8 MB）：分貓狗、猜長得像哪個品種、看是不是在笑、想睡、趴平、跑跳或窩著，再從 `names.json` 的 115 組名字裡挑三個
+- 另有會當場想名字的雲端版（`../pets-api`，用 Gemini），寫好了，還沒啟用
+
+## 小模型準不準
+
+骨幹是 MobileNetV3-Large（timm 的 ImageNet 權重），凍結不動，只用 Oxford-IIIT Pet 訓練最後一層。四分之一的照片沒有拿來訓練，用其中 261 張測打包後的模型：貓狗 261 張全對，37 個品種答對 93%。動作只憑少量人工挑選的照片訓練，大多會對，但不保證。資料集多是品種貓狗，米克斯沒把握時不會說像哪個品種。它只用來取名，不能判斷健康或血統。
 
 ## 在自己電腦上跑
 
@@ -45,6 +50,7 @@ node pets-api/test.mjs
 | `cat.jpg`、`og.jpg`、`memes/` 的 `reach` `mutter` `pupil` `bin` | 作者自己拍的貓，保留著作權，只用在本專案 |
 | `memes/` 其他照片 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant)，來自 [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/)，經過裁切 |
 | `flower.webp` | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.zh-hant)，作者 [vultilion](https://www.flickr.com/photos/vultilion/6056698931/)，已去背 |
+| `petnet.onnx` | 骨幹 Apache 2.0（timm），最後一層用 Oxford-IIIT Pet（CC BY-SA 4.0）訓練 |
 | 去背模型和執行程式 | Apache 2.0 和 MIT，全文在 [THIRD-PARTY.txt](THIRD-PARTY.txt) |
 
 授權只涵蓋 `pets/` 和 `pets-api/`，不包含這個倉庫的其他頁面。

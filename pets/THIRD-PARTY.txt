@@ -1,6 +1,7 @@
 這個資料夾裡別人寫的東西，各自照原本的授權：
 
 u2netp.onnx：U²-Net（https://github.com/xuebinqin/U-2-Net），Apache License 2.0
+petnet.onnx：骨幹是 pytorch-image-models（timm，https://github.com/huggingface/pytorch-image-models）的 mobilenetv3_large_100，Apache License 2.0（全文同下方 U²-Net 那份），改過最後一層並壓縮；最後一層用 Oxford-IIIT Pet Dataset（CC BY-SA 4.0）訓練
 ort.wasm.min.js、ort-wasm-simd.wasm：ONNX Runtime Web 1.16.3（https://github.com/microsoft/onnxruntime），MIT License
 
 ======== U²-Net ========
