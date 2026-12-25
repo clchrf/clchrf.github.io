@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7uQAT7yNEQ7X77P2BWqQjoO2q4+6fd5q8byb4O2sPtY=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-g3vqAkcbLMWBPU3fSgyo3JNAZ76DILdatgKYhiJpA8k=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>李欣妍 Hsin-Yen Lee｜作品集與工具箱</title>
@@ -595,6 +595,12 @@
   .rd-sp{flex:0 0 40px}
   .rd-color{flex:0 0 auto;width:40px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
   .rd-tip{margin:0}
+  .rd-dev{display:grid;gap:14px;min-width:0}
+  .rd-dev .check{margin-top:0}
+  .rd-sws{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .rd-sw{width:32px;height:32px;padding:0;border-radius:50%;border:1px solid var(--line);cursor:pointer}
+  .rd-sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+  .rd-sws label{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);cursor:pointer}
   .rd-fmt{max-width:260px}
   .rd-view{margin:0;text-align:center;position:sticky;top:76px;min-width:0}
   .rd-view canvas{display:inline-block;vertical-align:top;outline-offset:3px;
@@ -1213,7 +1219,7 @@
   <div class="tool-top">
     <a class="back" href="#tools" data-en="‹ Toolbox">‹ 工具箱</a>
     <h1 class="tool-title" data-en="Round, Crop &amp; Frame Images">圖片圓角・裁切・外框</h1>
-    <p class="tool-sub" data-en="Crop to a ratio, round the corners and add a frame, padding or a shadow, with a live preview. Everything outside the corners becomes transparent unless you pick a background color. Images are processed in your browser and never uploaded. Up to 30 images of 40 MB each.">裁切成固定比例、把角變圓，再加上外框、留白或陰影，邊調邊看預覽。圓角外面預設是透明的，想要底色也可以自己選。圖片只在你的瀏覽器裡處理，不會上傳；一次最多 30 張、每張 40 MB。</p>
+    <p class="tool-sub" data-en="Crop to a ratio, round the corners and add a frame, padding or a shadow, with a live preview. Screenshots can go inside a phone or browser frame. Everything outside the corners becomes transparent unless you pick a background color. Images are processed in your browser and never uploaded. Up to 30 images of 40 MB each.">裁切成固定比例、把角變圓，再加上外框、留白或陰影，邊調邊看預覽。截圖還可以套上手機或瀏覽器外框。圓角外面預設是透明的，想要底色也可以自己選。圖片只在你的瀏覽器裡處理，不會上傳；一次最多 30 張、每張 40 MB。</p>
   </div>
   <div class="panel" style="margin-top:18px">
     <label class="drop" id="rdDrop"><input type="file" id="rdFile" accept="image/*,.heic,.heif" multiple>
@@ -1229,9 +1235,31 @@
             <button type="button" class="chip rd-pre" data-p="slide"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="6" width="13" height="9" rx="1.5" class="sh"/><rect x="3" y="5" width="13" height="9" rx="1.5"/></svg><span data-en="Slide screenshot">簡報截圖</span></button>
             <button type="button" class="chip rd-pre" data-p="photo"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="1.5"/><rect x="5" y="6.5" width="10" height="7" rx="1" class="in"/></svg><span data-en="White-framed photo">白框相片</span></button>
             <button type="button" class="chip rd-pre" data-p="card"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3.5" width="17" height="13" rx="1" class="bg"/><rect x="5" y="6.5" width="10" height="7" rx="2"/></svg><span data-en="Soft card">柔和卡片</span></button>
+            <button type="button" class="chip rd-pre" data-p="phone"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="1.8" width="9" height="16.4" rx="2.4"/><path d="M8.7 4.4h2.6"/></svg><span data-en="Phone screenshot">手機截圖</span></button>
+            <button type="button" class="chip rd-pre" data-p="web"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3.5" width="16" height="13" rx="2"/><path d="M2 7.4h16"/></svg><span data-en="Web page screenshot">網頁截圖</span></button>
             <button type="button" class="chip rd-pre" data-p="clear"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="5" width="13" height="10"/></svg><span data-en="Reset all">全部清除</span></button>
           </div>
           <p class="note rd-tip" data-en="One tap sets the crop, corners, frame and shadow together. You can still fine-tune everything below.">按一下會一次設定好裁切、圓角、外框和陰影，之後還是可以在下面微調。</p>
+        </div>
+        <div class="rd-sec">
+          <div class="rd-head"><div class="k" data-en="Device frame">裝置外框</div>
+            <div class="seg" id="rdDev"><button type="button" data-d="none" aria-pressed="true" data-en="None">不用</button><button type="button" data-d="phone" aria-pressed="false" data-en="Phone">手機</button><button type="button" data-d="web" aria-pressed="false" data-en="Browser">瀏覽器</button></div></div>
+          <div class="rd-dev" id="rdPhoneOpt" hidden>
+            <div class="rd-chips" id="rdPhone">
+              <button type="button" class="chip rd-pre" data-m="island" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="1.8" width="10" height="16.4" rx="2.8"/><path d="M8.6 4.6h2.8"/></svg><span data-en="iPhone, Dynamic Island">iPhone 動態島</span></button>
+              <button type="button" class="chip rd-pre" data-m="notch" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="1.8" width="10" height="16.4" rx="2.6"/><path d="M8 2v1.6h4V2"/></svg><span data-en="iPhone, notch">iPhone 瀏海</span></button>
+              <button type="button" class="chip rd-pre" data-m="home" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="1.8" width="10" height="16.4" rx="2"/><path d="M5 5h10M5 14.6h10"/><circle cx="10" cy="16.4" r=".5"/></svg><span data-en="iPhone, Home button">iPhone 主畫面鍵</span></button>
+              <button type="button" class="chip rd-pre" data-m="punch" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="1.8" width="10" height="16.4" rx="2"/><circle cx="10" cy="4.6" r=".5"/></svg><span data-en="Android, rounded">Android 圓角</span></button>
+              <button type="button" class="chip rd-pre" data-m="square" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="1.8" width="10" height="16.4" rx=".6"/><circle cx="10" cy="4.6" r=".5"/></svg><span data-en="Android, square">Android 方角</span></button>
+            </div>
+            <div class="rd-sws" id="rdSws"><button type="button" class="rd-sw" data-c="#2e2e30" aria-pressed="true" style="background:#2e2e30" aria-label="黑色" data-en-label="Black"></button><button type="button" class="rd-sw" data-c="#dcdde0" aria-pressed="false" style="background:#dcdde0" aria-label="銀色" data-en-label="Silver"></button><button type="button" class="rd-sw" data-c="#9b968c" aria-pressed="false" style="background:#9b968c" aria-label="鈦灰色" data-en-label="Titanium"></button><button type="button" class="rd-sw" data-c="#f0dfc6" aria-pressed="false" style="background:#f0dfc6" aria-label="金色" data-en-label="Gold"></button><button type="button" class="rd-sw" data-c="#3f5878" aria-pressed="false" style="background:#3f5878" aria-label="藍色" data-en-label="Blue"></button><button type="button" class="rd-sw" data-c="#eab9c4" aria-pressed="false" style="background:#eab9c4" aria-label="粉紅色" data-en-label="Pink"></button><button type="button" class="rd-sw" data-c="#b9cdb4" aria-pressed="false" style="background:#b9cdb4" aria-label="綠色" data-en-label="Green"></button><button type="button" class="rd-sw" data-c="#b7a9d0" aria-pressed="false" style="background:#b7a9d0" aria-label="紫色" data-en-label="Purple"></button><label><input type="color" class="rd-color" id="rdPCol" value="#2e2e30"><span data-en="Any color">自己選顏色</span></label></div>
+            <label class="check" id="rdCamRow"><input type="checkbox" id="rdCam" checked><span data-en="Draw the camera cutout">畫出動態島、瀏海或鏡頭孔</span></label>
+            <p class="note rd-tip" id="rdPhoneTip" hidden data-en="This image isn't shaped like a phone screenshot, so the frame stretches to fit. For normal phone proportions, pick “Phone” under Crop to a ratio.">這張圖的比例不像手機截圖，外框會跟著變寬或變長。想要一般手機的比例，可以在下面的裁切比例選「手機」。</p>
+          </div>
+          <div class="rd-dev" id="rdWebOpt" hidden>
+            <div class="rd-head"><span class="rd-lb" data-en="Window color">視窗顏色</span><div class="seg" id="rdTone"><button type="button" data-t="light" aria-pressed="true" data-en="Light">淺色</button><button type="button" data-t="dark" aria-pressed="false" data-en="Dark">深色</button></div></div>
+            <div class="field"><label for="rdUrl" data-en="Address bar text (optional)">網址列文字（可以不填）</label><input type="text" class="input" id="rdUrl" maxlength="200" placeholder="example.com" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+          </div>
         </div>
         <div class="rd-sec">
           <div class="k" data-en="Crop to a ratio">裁切比例</div>
@@ -1242,6 +1270,7 @@
             <button type="button" class="chip" data-r="0.75" aria-pressed="false">3:4</button>
             <button type="button" class="chip" data-r="1.7777778" aria-pressed="false">16:9</button>
             <button type="button" class="chip" data-r="0.5625" aria-pressed="false">9:16</button>
+            <button type="button" class="chip" data-r="0.4612676" aria-pressed="false" data-en="Phone">手機</button>
             <button type="button" class="chip" data-r="0.7070707" aria-pressed="false" data-en="A4 portrait">A4 直</button>
             <button type="button" class="chip" data-r="1.4142857" aria-pressed="false" data-en="A4 landscape">A4 橫</button>
             <button type="button" class="chip" data-r="c" aria-pressed="false" data-en="Custom">自訂</button>
@@ -1257,7 +1286,8 @@
           <label class="rd-slider"><span class="rd-lb" data-en="Frame">外框</span><input type="range" id="rd-bord" min="0" max="20" step="1" value="0"><input type="number" class="input" id="rd-bordN" min="0" max="20" value="0" aria-label="外框粗細" data-en-label="Frame width"><span class="rd-u">%</span><input type="color" class="rd-color" id="rdBCol" value="#ffffff" aria-label="外框顏色" data-en-label="Frame color"></label>
           <label class="rd-slider"><span class="rd-lb" data-en="Padding">留白</span><input type="range" id="rd-pad" min="0" max="40" step="1" value="0"><input type="number" class="input" id="rd-padN" min="0" max="40" value="0" aria-label="留白" data-en-label="Padding"><span class="rd-u">%</span><span class="rd-sp"></span></label>
           <label class="rd-slider"><span class="rd-lb" data-en="Shadow">陰影</span><input type="range" id="rd-shad" min="0" max="20" step="1" value="0"><input type="number" class="input" id="rd-shadN" min="0" max="20" value="0" aria-label="陰影" data-en-label="Shadow"><span class="rd-u">%</span><span class="rd-sp"></span></label>
-          <p class="note rd-tip" data-en="% is measured on the short side after cropping, so images of different sizes come out looking the same. Corners at 50% make a circle or pill. A shadow adds the space it needs around the image.">% 是用裁切後的短邊來算，大小不同的圖也會長得一樣。圓角 50% 會變成圓形或膠囊形。開陰影時會自動在外圍留出需要的空間。</p>
+          <p class="note rd-tip" id="rdDevTip" hidden data-en="Corners and frame width come from the device frame, so those two sliders are hidden.">圓角和外框粗細由裝置外框決定，所以這兩個滑桿先收起來。</p>
+          <p class="note rd-tip" id="rdSizeTip" data-en="% is measured on the short side after cropping, so images of different sizes come out looking the same. Corners at 50% make a circle or pill. A shadow adds the space it needs around the image.">% 是用裁切後的短邊來算，大小不同的圖也會長得一樣。圓角 50% 會變成圓形或膠囊形。開陰影時會自動在外圍留出需要的空間。</p>
         </div>
         <div class="rd-sec">
           <div class="rd-head"><div class="k" data-en="Background">背景</div>
@@ -1980,7 +2010,7 @@
     }
   };
   var TOOLS = [
-    {href:'#round', name:['圖片圓角・裁切・外框', 'Round, Crop & Frame'], desc:['裁成 1:1、16:9 等固定比例，|四個角變圓、加外框、留白和陰影，|圓角外直接變透明，可以一次處理很多張。', 'Crop to 1:1, 16:9 and other ratios.|Round the corners and add a frame, padding or a shadow.|Corners turn transparent, and many images at once.'],
+    {href:'#round', name:['圖片圓角・裁切・外框', 'Round, Crop & Frame'], desc:['裁成 1:1、16:9 等固定比例，|四個角變圓、加外框、留白和陰影，|截圖還能套上手機或瀏覽器外框。', 'Crop to 1:1, 16:9 and other ratios.|Round the corners and add a frame, padding or a shadow.|Put screenshots inside a phone or browser frame.'],
       icon:'<rect x="5" y="7" width="24" height="20" rx="7"/><path d="M9 22l6-6 4 4 3-3 3 3"/><circle cx="22" cy="13" r="1.5"/>'},
     {href:'#calc', name:['電子計算機', 'Electronics Calculator'], desc:['電阻色碼、電容代碼、LED 限流電阻、分壓、RC 時間常數，|常用計算 All in one。', 'Resistor colors, capacitor codes, LED resistors, dividers and RC time constants.|Everyday calculations, all in one.'],
       icon:'<path d="M3 17h6M25 17h6"/><rect x="9" y="11" width="16" height="12" rx="4"/><path d="M14 11v12M18 11v12M21 11v12"/>'},
@@ -2765,10 +2795,22 @@
     } catch (e) { $('heicMsg').textContent = tx(LIB_FAIL); }
   });
 
-  /* --- image tool: crop → rounded corners → frame → padding / background → shadow --- */
+  /* --- image tool: crop → rounded corners → frame or phone / browser frame → padding / background → shadow --- */
   // only the File and a small preview are kept per image; full size is decoded again at download time
-  var RD = {items:[], sel:null, unit:'pct', ratio:0, bg:'none'}, rdBusy = Promise.resolve(), RD_PREV = 1200;
+  var RD = {items:[], sel:null, unit:'pct', ratio:0, bg:'none', dev:'none', phone:'island', tone:'light', demo:{}}, rdBusy = Promise.resolve(), RD_PREV = 1200;
   var RD_KEYS = ['rad', 'bord', 'pad', 'shad'], RD_PCT = {rad:50, bord:20, pad:40, shad:20};  // slider max in % of the short side
+  // phone frames, sizes as a fraction of the screen's short side: bezel at the sides / top / bottom, metal ring, screen radius, body radius
+  var RD_PHONES = {
+    island:{side:.05, top:.05, bot:.05, ring:.02, r:.14, R:.19, cam:'island', btn:'ios'},
+    notch:{side:.056, top:.056, bot:.056, ring:.02, r:.12, R:.176, cam:'notch', btn:'ios'},
+    home:{side:.076, top:.295, bot:.295, ring:.017, r:0, R:.16, cam:null, btn:'ios'},
+    punch:{side:.044, top:.048, bot:.052, ring:.017, r:.09, R:.134, cam:'hole', btn:'android'},
+    square:{side:.034, top:.038, bot:.042, ring:.017, r:.02, R:.052, cam:'hole', btn:'android'}
+  };
+  // side buttons as [side, start, end] along the body, same unit
+  var RD_BTNS = {ios:[['l', .5, .58], ['l', .69, .86], ['l', .92, 1.09], ['r', .76, 1.04]], android:[['r', .56, .84], ['r', .96, 1.12]]};
+  var RD_BTN_OUT = .008;  // how far the buttons stick out
+  var RD_TONES = {light:{bar:'#f1f2f4', pill:'#ffffff', text:'#4a4d52', line:'#cfd2d7'}, dark:{bar:'#2b2c2f', pill:'#3d3e43', text:'#d5d7db', line:'#4b4c52'}};
   function isHeic(f){ return /\.(heic|heif)$/i.test(f.name) || /hei[cf]/i.test(f.type); }
   async function rdDecode(f){
     if (!isHeic(f)) return await createImageBitmap(f);
@@ -2784,6 +2826,10 @@
   function rdOpts(){
     var o = {unit:RD.unit, ratio:rdAspect(), bcol:$('rdBCol').value, bg:RD.bg === 'color' ? $('rdBgCol').value : null};
     RD_KEYS.forEach(function(k){ o[k] = Math.max(0, +$('rd-' + k).value || 0); });
+    o.dev = RD.dev;
+    if (o.dev !== 'none') o.rad = o.bord = 0;  // the device decides its own corners and frame
+    if (o.dev === 'phone') { o.phone = RD_PHONES[RD.phone]; o.pcol = $('rdPCol').value; o.cam = $('rdCam').checked; }
+    if (o.dev === 'web') { o.tone = RD_TONES[RD.tone]; o.url = $('rdUrl').value.trim().replace(/^https?:\/\//i, '').replace(/\/$/, ''); }
     return o;
   }
   // geometry in original-image pixels; it.cx / it.cy (crop centre, 0–1) and it.z (zoom) belong to each image
@@ -2794,8 +2840,16 @@
     it.cx = cx / sw; it.cy = cy / sh;
     var W = Math.max(1, Math.round(cw)), H = Math.max(1, Math.round(ch)), s = Math.min(W, H);
     var px = function(v){ return o.unit === 'pct' ? s * v / 100 : v; };
-    var bl = px(o.shad), oy = bl / 3;
-    return {sx:cx - cw / 2, sy:cy - ch / 2, cw:cw, ch:ch, W:W, H:H, s:s, r:Math.min(s / 2, px(o.rad)), b:px(o.bord), bl:bl, oy:oy,
+    var bl = px(o.shad), oy = bl / 3, b = px(o.bord), ins = {l:b, t:b, r:b, b:b}, p = o.phone;
+    if (o.dev === 'phone') {
+      var sd = s * (p.side + RD_BTN_OUT);
+      // a landscape screenshot gets the phone turned on its side, top edge to the left
+      ins = W > H ? {l:s * p.top, t:sd, r:s * p.bot, b:sd} : {l:sd, t:s * p.top, r:sd, b:s * p.bot};
+    } else if (o.dev === 'web') {
+      var hl = Math.max(1, W * .0008);
+      ins = {l:hl, t:Math.max(W * .042, s * .06), r:hl, b:hl};
+    }
+    return {ins:ins, sx:cx - cw / 2, sy:cy - ch / 2, cw:cw, ch:ch, W:W, H:H, s:s, r:Math.min(s / 2, px(o.rad)), b:px(o.bord), bl:bl, oy:oy,
       M:Math.max(px(o.pad), bl ? bl * 1.2 + oy : 0)};
   }
   function rrect(g, x, y, w, h, r){
@@ -2803,6 +2857,87 @@
     g.beginPath(); g.moveTo(x + r, y);
     g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r);
     g.closePath();
+  }
+  // lighten (a > 0) or darken (a < 0) a #rrggbb colour
+  function rdShade(hex, a){
+    var n = parseInt(hex.slice(1), 16);
+    return 'rgb(' + [n >> 16, n >> 8 & 255, n & 255].map(function(v){ return Math.round(a > 0 ? v + (255 - v) * a : v * (1 + a)); }).join(',') + ')';
+  }
+  // draw in upright-phone coordinates even when the phone lies on its side
+  function rdUpright(x, L, land, fn){
+    x.save();
+    if (land) { x.translate(0, L.height); x.rotate(-Math.PI / 2); }
+    fn(land ? L.height : L.width, land ? L.width : L.height);
+    x.restore();
+  }
+  function rdPhoneBody(x, pw, ph, s, o, top, bot){
+    var p = o.phone, e = s * RD_BTN_OUT, ring = Math.max(1, s * p.ring), u = Math.min(s, ph / 2.1), R = p.R * s, bw = pw - 2 * e;
+    x.fillStyle = rdShade(o.pcol, -.3);
+    RD_BTNS[p.btn].forEach(function(b){
+      rrect(x, b[0] === 'l' ? 0 : pw - 3 * e, b[1] * u, 3 * e, (b[2] - b[1]) * u, e * .7); x.fill();
+    });
+    var gr = x.createLinearGradient(0, 0, pw, ph);
+    gr.addColorStop(0, rdShade(o.pcol, .3)); gr.addColorStop(.35, o.pcol); gr.addColorStop(.7, rdShade(o.pcol, -.18)); gr.addColorStop(1, rdShade(o.pcol, .18));
+    x.fillStyle = gr; rrect(x, e, 0, bw, ph, R); x.fill();
+    x.fillStyle = '#060607'; rrect(x, e + ring, ring, bw - 2 * ring, ph - 2 * ring, R - ring); x.fill();
+    if (p === RD_PHONES.home) {
+      x.fillStyle = '#26262a'; rrect(x, pw / 2 - s * .085, top / 2 - s * .01, s * .17, s * .02, s * .01); x.fill();
+      x.strokeStyle = '#3a3a3f'; x.lineWidth = Math.max(1, s * .008);
+      x.beginPath(); x.arc(pw / 2, ph - bot / 2, s * .088, 0, Math.PI * 2); x.stroke();
+    }
+  }
+  function rdPhoneCam(x, pw, s, p, top){
+    var c = pw / 2, lens = function(cx, cy, r){
+      x.fillStyle = '#15161c'; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#2a3350'; x.beginPath(); x.arc(cx, cy, r * .45, 0, Math.PI * 2); x.fill();
+    };
+    x.fillStyle = '#060607';
+    if (p.cam === 'island') {
+      rrect(x, c - s * .16, top + s * .028, s * .32, s * .094, s * .047); x.fill();
+      lens(c + s * .113, top + s * .075, s * .022);
+    } else if (p.cam === 'notch') {
+      // starts inside the bezel so only its lower corners look rounded
+      rrect(x, c - s * .207, top - s * .04, s * .414, s * .125, s * .05); x.fill();
+      lens(c + s * .13, top + s * .036, s * .02);
+    } else {
+      x.beginPath(); x.arc(c, top + s * .062, s * .029, 0, Math.PI * 2); x.fill();
+      lens(c, top + s * .062, s * .017);
+    }
+  }
+  function rdBrowser(x, w, h, bar, hl, rad, o){
+    var T = o.tone, mid = hl + (bar - hl) / 2;
+    x.fillStyle = T.line; rrect(x, 0, 0, w, h, rad); x.fill();
+    x.fillStyle = T.bar; rrect(x, hl, hl, w - 2 * hl, h - 2 * hl, rad - hl); x.fill();
+    x.fillStyle = T.line; x.fillRect(hl, bar - hl, w - 2 * hl, hl);
+    ['#ff5f57', '#febc2e', '#28c840'].forEach(function(c, i){ x.fillStyle = c; x.beginPath(); x.arc(bar * (.5 + i * .42), mid, bar * .13, 0, Math.PI * 2); x.fill(); });
+    var pw = Math.min(w * .5, w - bar * 3.6), ph = bar * .6, px = (w - pw) / 2;
+    x.fillStyle = T.pill; rrect(x, px, mid - ph / 2, pw, ph, ph * .32); x.fill();
+    if (!o.url) return;
+    x.fillStyle = T.text; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '500 ' + (bar * .32) + 'px -apple-system, "Segoe UI", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif';
+    var u = Array.from(o.url), max = pw - ph, s = o.url;
+    while (u.length > 1 && x.measureText(s).width > max) { u.pop(); s = u.join('') + '…'; }
+    x.fillText(s, w / 2, mid + bar * .015);
+  }
+  // device frame around the W × H picture I; every size in I below is already in output pixels
+  function rdDevice(I, W, H, g, o, k){
+    var R = function(v){ return Math.max(1, Math.round(v * k)); }, n = g.ins, l = R(n.l), t = R(n.t), r = R(n.r), b = R(n.b);
+    var L = document.createElement('canvas'); L.width = W + l + r; L.height = H + t + b;
+    var x = L.getContext('2d'), ig = I.getContext('2d'), s = g.s * k, land = W > H;
+    ig.globalCompositeOperation = 'destination-in';
+    if (o.dev === 'phone') {
+      if (o.phone.r > 0) { rrect(ig, 0, 0, W, H, o.phone.r * s); ig.fill(); }
+      var top = land ? l : t, bot = land ? r : b;
+      rdUpright(x, L, land, function(pw, ph){ rdPhoneBody(x, pw, ph, s, o, top, bot); });
+      x.drawImage(I, l, t);
+      if (o.phone.cam && o.cam) rdUpright(x, L, land, function(pw){ rdPhoneCam(x, pw, s, o.phone, top); });
+    } else {
+      var rad = Math.min(t * .32, s * .05);
+      rrect(ig, 0, -2 * rad, W, H + 2 * rad, rad - l); ig.fill();
+      rdBrowser(x, L.width, L.height, t, l, rad, o);
+      x.drawImage(I, l, t);
+    }
+    return L;
   }
   // k = scale from original pixels to src pixels (the small preview, or ~1 for the full image)
   function rdRender(src, k, g, o, c){
@@ -2816,7 +2951,8 @@
       ig.globalCompositeOperation = 'destination-in'; rrect(ig, 0, 0, W, H, g.r * k); ig.fill();
     }
     var L = I;
-    if (B > 0) {
+    if (o.dev !== 'none') L = rdDevice(I, W, H, g, o, k);
+    else if (B > 0) {
       L = document.createElement('canvas'); L.width = W + 2 * B; L.height = H + 2 * B;
       var lg = L.getContext('2d');
       lg.fillStyle = o.bcol; rrect(lg, 0, 0, L.width, L.height, g.r > 0 ? g.r * k + B : 0); lg.fill();
@@ -2834,15 +2970,16 @@
   }
   // sample picture shown before anything is chosen, so every control can be tried right away (never downloaded)
   function rdDemo(){
-    if (RD.demo) return RD.demo;
-    var c = document.createElement('canvas'); c.width = 1200; c.height = 750;
-    var g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 1200, 750);
+    var up = RD.dev === 'phone', key = up ? 'tall' : 'wide', w = up ? 590 : 1200, h = up ? 1279 : 750;
+    if (RD.demo[key]) return RD.demo[key];
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, w, h);
     gr.addColorStop(0, '#e8a33d'); gr.addColorStop(1, '#3d6be8');
-    g.fillStyle = gr; g.fillRect(0, 0, 1200, 750);
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
     g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = '700 150px -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif';
-    g.fillText('Cindy', 600, 385);
-    return (RD.demo = {w:1200, h:750, thumb:c, cx:0.5, cy:0.5, z:1, demo:true});
+    g.fillText('Cindy', w / 2, h / 2 + 10);
+    return (RD.demo[key] = {w:w, h:h, thumb:c, cx:0.5, cy:0.5, z:1, demo:true});
   }
   function rdCur(){ return RD.sel || rdDemo(); }
   function rdShort(){ return rdGeo(rdCur(), rdOpts()).s; }
@@ -2863,18 +3000,27 @@
     var z = Math.round(rdCur().z * 100);
     $('rdZoom').value = z; $('rdZoomOut').textContent = z + '%';
   }
+  function rdDevUI(){
+    var d = RD.dev, on = d !== 'none';
+    $('rdPhoneOpt').hidden = d !== 'phone'; $('rdWebOpt').hidden = d !== 'web';
+    $('rd-rad').parentNode.hidden = $('rd-bord').parentNode.hidden = $('rdSizeTip').hidden = on;
+    $('rdDevTip').hidden = !on;
+    $('rdCamRow').hidden = !RD_PHONES[RD.phone].cam;
+  }
   function rdPreview(){
     var it = rdCur(), o = rdOpts(), g = rdGeo(it, o);
     var cv = rdRender(it.thumb, it.thumb.width / it.w, g, o, $('rdCv'));
     // fill the preview column (up to 520 px tall) even when a zoomed crop leaves only a few preview pixels
     var vw = $('rdView').clientWidth, f = Math.min(vw / cv.width, 520 / cv.height);
     if (vw) cv.style.width = Math.round(cv.width * f) + 'px'; if (vw) cv.style.height = Math.round(cv.height * f) + 'px';
-    var b = Math.round(g.b), M = Math.round(g.M);
-    $('rdCap').textContent = (it.demo ? t('範例圖，選好圖片就會換成你的 · ', 'Sample image, replaced once you choose yours · ') : '') + t('輸出 ', 'Output ') + (g.W + 2 * b + 2 * M) + ' × ' + (g.H + 2 * b + 2 * M) + ' px · ' +
-      t('圓角半徑 ', 'corner radius ') + Math.round(g.r) + ' px' + (b ? t(' · 外框 ', ' · frame ') + b + ' px' : '') +
+    var b = Math.round(g.b), M = Math.round(g.M), n = g.ins, R = function(v){ return o.dev === 'none' ? Math.round(v) : Math.max(1, Math.round(v)); };
+    var q = Math.max(g.W, g.H) / g.s;
+    $('rdPhoneTip').hidden = o.dev !== 'phone' || (q >= 1.7 && q <= 2.4);
+    $('rdCap').textContent = (it.demo ? t('範例圖，選好圖片就會換成你的 · ', 'Sample image, replaced once you choose yours · ') : '') + t('輸出 ', 'Output ') + (g.W + R(n.l) + R(n.r) + 2 * M) + ' × ' + (g.H + R(n.t) + R(n.b) + 2 * M) + ' px' +
+      (o.dev === 'none' ? t(' · 圓角半徑 ', ' · corner radius ') + Math.round(g.r) + ' px' : '') + (b ? t(' · 外框 ', ' · frame ') + b + ' px' : '') +
       (RD.items.length > 1 ? t('（每張圖都用同樣的設定）', ' (same settings for every image)') : '');
   }
-  function rdRefresh(){ rdLimits(); rdCropUI(); rdPreview(); }
+  function rdRefresh(){ rdDevUI(); rdLimits(); rdCropUI(); rdPreview(); }
   function rdSelect(it){
     RD.items.forEach(function(o){ o.row.li.classList.toggle('on', o === it && RD.items.length > 1); });
     RD.sel = it; rdRefresh();
@@ -2901,6 +3047,17 @@
     });
     RD.unit = u; rdRefresh();
   });
+  segInit('rdDev', 'aria-pressed', function(b){ RD.dev = b.getAttribute('data-d'); rdRefresh(); });
+  segInit('rdPhone', 'aria-pressed', function(b){ RD.phone = b.getAttribute('data-m'); rdRefresh(); });
+  segInit('rdTone', 'aria-pressed', function(b){ RD.tone = b.getAttribute('data-t'); rdPreview(); });
+  segInit('rdSws', 'aria-pressed', function(b){ $('rdPCol').value = b.getAttribute('data-c'); rdPreview(); });
+  $('rdPCol').addEventListener('input', function(){
+    var v = this.value;
+    document.querySelectorAll('#rdSws .rd-sw').forEach(function(x){ x.setAttribute('aria-pressed', String(x.getAttribute('data-c') === v)); });
+    rdPreview();
+  });
+  $('rdCam').addEventListener('change', rdPreview);
+  $('rdUrl').addEventListener('input', rdPreview);
   segInit('rdRatio', 'aria-pressed', function(b){
     var v = b.getAttribute('data-r');
     RD.ratio = v === 'c' ? 'c' : +v; $('rdCustom').hidden = v !== 'c';
@@ -2997,12 +3154,15 @@
     slide:{r:'0', rad:3, bord:0, pad:6, shad:4, bg:'none'},
     photo:{r:'0', rad:2, bord:4, bcol:'#ffffff', pad:3, shad:3, bg:'none'},
     card:{r:'1.7777778', rad:6, bord:0, pad:8, shad:4, bg:'color', bgcol:'#f5f5f7'},
+    phone:{dev:'phone', r:'0', rad:0, bord:0, pad:6, shad:5, bg:'none'},
+    web:{dev:'web', r:'0', rad:0, bord:0, pad:6, shad:4, bg:'none'},
     clear:{r:'0', rad:0, bord:0, pad:0, shad:0, bg:'none'}
   };
   document.querySelectorAll('#rdPresets .rd-pre').forEach(function(b){
     b.addEventListener('click', function(){
       var p = RD_PRESETS[b.getAttribute('data-p')];
       if (RD.unit !== 'pct') document.querySelector('#rdUnit [data-u="pct"]').click();
+      document.querySelector('#rdDev [data-d="' + (p.dev || 'none') + '"]').click();
       document.querySelector('#rdRatio [data-r="' + p.r + '"]').click();
       RD_KEYS.forEach(function(k){ var r = $('rd-' + k); r.max = RD_PCT[k]; r.value = p[k]; });
       if (p.bcol) $('rdBCol').value = p.bcol;
