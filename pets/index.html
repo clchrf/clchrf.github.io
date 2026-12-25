@@ -39,7 +39,7 @@ h1{font-size:clamp(38px,5vw,62px);line-height:1.1;letter-spacing:-.025em;margin-
 .names b{font-size:26px;line-height:1.2;min-width:3.1em}.names span{font-size:15px;line-height:1.45;color:var(--ink2)}
 .names button[aria-pressed=true]{border-color:var(--ink)}
 .stage{position:relative;grid-column:2;grid-row:1/span 2;align-self:center;justify-self:end;width:100%;max-width:440px}
-.stage img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:var(--sh);background:var(--fill)}
+.stage img{display:block;width:100%;height:auto;min-height:240px;border-radius:28px;box-shadow:var(--sh);background:var(--fill)}
 .stage.busy img{opacity:.55}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-block:32px 56px}
 .card{background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:28px;display:flex;flex-direction:column;gap:16px}
@@ -133,14 +133,15 @@ function placePet(x,top,bot){x.save();x.beginPath();x.rect(0,0,W,bot);x.clip();
   x.drawImage(pet.c,pet.l,pet.u,pet.w,pet.h,pet.L?0:pet.R?W-w:(W-w)/2,h>bot-top?top:bot-h,w,h)}
  else{const m=60;x.fillStyle='#fff';x.fillRect(m-14,top+34,W-2*m+28,bot-top);cover(x,img,m,top+48,W-2*m,bot-top-48)}x.restore()}
 const NS='900 #px "Noto Sans TC","PingFang TC",sans-serif',HU='400 #px Huninn,"PingFang TC","Noto Sans TC",sans-serif',RB=['#e4002b','#f57c00','#c79a00','#0a8f3c','#0b62d6','#8a1fc4','#e0008a'];
-const box=(x,X,Y,z,f)=>{x.save();x.beginPath();x.roundRect(X,Y,z,z,44);x.clip();f();x.restore()};
-function face(x,X,Y,z){const w=img.width,h=img.height;let n=Math.min(w,h),l=(w-n)/2,u=(h-n)*.35;if(pet){n=Math.min(n,Math.max(pet.w,Math.min(pet.h,pet.w*1.25))*1.08);l=Math.max(0,Math.min(w-n,(st.res.face?st.res.face[0]*w:pet.l+pet.w/2)-n/2));u=Math.max(0,Math.min(h-n,pet.u-n*.04))}x.drawImage(img,l,u,n,n,X,Y,z,z)}
+function face(x,X,Y,z){const w=img.width,h=img.height;let n=Math.min(w,h),l=(w-n)/2,u=(h-n)*.35;if(pet){n=Math.min(n,Math.max(pet.w,Math.min(pet.h,pet.w*1.25))*1.3);l=Math.max(0,Math.min(w-n,(st.res.face?st.res.face[0]*w:pet.l+pet.w/2)-n/2));u=Math.max(0,Math.min(h-n,pet.u-n*.15))}x.drawImage(img,l,u,n,n,X,Y,z,z)}
+// 梗圖字：白字、粗黑框，直接壓在照片上
+const meme=(x,s,Y)=>{const z=fit(x,s,W-110,132,NS);put(x,s,W/2,Y,W-110,132,NS,'#fff',[['#000',z*.27]])};
 const T={
-dup(x,t){const ad=st.mode=='adopt'&&!lib(),z=ad?900:1000,X=(W-z)/2,Y=196,m=pics[act().id];x.fillStyle='#fff4e2';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';
- put(x,t.a,W/2,144,W-90,112,NS,'#1d1d1f');box(x,X,Y,z,()=>lib()?m&&x.drawImage(m,X,Y,z,z):face(x,X,Y,z));
- if(t.name){x.font=NS.replace('#',60);const w=x.measureText(t.name).width+64;x.fillStyle='#fff';x.beginPath();x.roundRect(X+28,Y+28,w,92,46);x.fill();put(x,t.name,X+28+w/2,Y+95,w,60,NS,'#1f6f5c')}
- put(x,t.b,W/2,Y+z+112,W-90,116,NS,'#e8430f');
- if(ad){x.fillStyle='#fff';x.fillRect(0,H-96,W,96);put(x,'正在找家　'+(st.contact||'（請填聯絡方式）'),W/2,H-31,W-70,50,NS,'#1d1d1f')}},
+dup(x,t){const ad=st.mode=='adopt'&&!lib(),m=pics[act().id];x.fillStyle='#111';x.fillRect(0,0,W,x.canvas.height);x.textBaseline='alphabetic';
+ if(!lib())face(x,0,0,W);else if(m)x.drawImage(m,0,0,W,W);
+ meme(x,t.a,150);meme(x,t.b,W-52);
+ if(t.name)put(x,t.name,44,W-200,400,58,NS,'#fff',[['#000',18]],'left');
+ if(ad){x.fillStyle='#fff';x.fillRect(0,W,W,110);put(x,'正在找家　'+(st.contact||'（請填聯絡方式）'),W/2,W+74,W-70,54,NS,'#1d1d1f')}},
 vote(x,t){const ad=st.mode=='adopt',band=ad?300:250,b=H-band;x.fillStyle='#fff4e2';x.fillRect(0,0,W,H);x.save();x.translate(W/2,H*.74);x.rotate(-.13);x.fillStyle='#ffdf8c';x.fillRect(-W,-250,2*W,900);x.restore();
  x.fillStyle='#f0531c';x.beginPath();x.arc(126,122,86,0,7);x.fill();x.textBaseline='middle';put(x,String(st.i+1),126,130,150,130,NS,'#fff');
  const sl=ad?'懇請賜我一個家':cur().slogan||'懇請賜我罐罐';put(x,sl,240,122,W-290,68,NS,'#111',[],'left');
@@ -158,7 +159,7 @@ photo(x,t){const ad=st.mode=='adopt',b=H-(ad?130:0);cover(x,img,0,0,W,b);x.textB
 async function draw(){if(!img)return;const n=++drawN,t=text(),all=[t.name,t.a,t.b,cur().slogan,act().t,st.contact,'同款懇請賜我一個家罐罐認同請分享養洽（填聯絡方式）在下正找本名：0123456789'].join('');
  const need=[...new Set(all)].filter(c=>!seen.has(c)).join('');
  if(need){await Promise.race([Promise.allSettled([...['900 60px "Noto Sans TC"','700 60px "Noto Sans TC"','60px Huninn'].map(f=>document.fonts.load(f,need)),flowerOk]).then(()=>{for(const c of need)seen.add(c)}),new Promise(r=>setTimeout(r,2500))])}
- if(st.tpl=='dup')await pic(act().id).catch(()=>{});if(n!=drawN)return;const c=cv(W,H);T[st.tpl](c.getContext('2d'),t);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(n!=drawN)return;
+ if(st.tpl=='dup')await pic(act().id).catch(()=>{});if(n!=drawN)return;const c=cv(W,st.tpl!='dup'?H:st.mode=='adopt'&&!lib()?W+110:W);T[st.tpl](c.getContext('2d'),t);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(n!=drawN)return;
  const u=URL.createObjectURL(b);$('out').src=u;$('out').alt=`${t.name}的梗圖：${t.a}，${t.b}`;if(lastUrl)setTimeout(URL.revokeObjectURL,2000,lastUrl);lastUrl=u;draw.blob=b}
 
 /* ---------- interface ---------- */
