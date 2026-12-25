@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>喵汪取名所</title>
+<meta name="description" content="傳一張貓狗照片，取三個好笑的名字，做成梗圖、競選看板或長輩圖。免登入，也能做送養圖。">
+<link rel="canonical" href="https://clchrf.com/pets/">
+<meta name="theme-color" content="#f5f5f7">
+<meta property="og:type" content="website"><meta property="og:url" content="https://clchrf.com/pets/">
+<meta property="og:title" content="喵汪取名所"><meta property="og:description" content="傳一張貓狗照片，取三個好笑的名字，做成梗圖。">
+<meta property="og:image" content="https://clchrf.com/pets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:only light;--bg:#f5f5f7;--card:#fff;--fill:#e8e8ed;--fill2:#f2f2f4;--ink:#1d1d1f;--ink2:#6e6e73;--line:#d2d2d7;--btn:#1d1d1f;--btnink:#fff;--link:#0066cc;--err:#b3261e;
+--sh:0 1px 2px rgba(0,0,0,.04),0 14px 34px -14px rgba(0,0,0,.22)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{text-wrap:balance}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible,.file:focus-within{outline:3px solid var(--link);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+header .wrap{height:52px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700}.brand svg{width:24px;height:24px}
+header a{color:var(--ink2);font-size:14px;text-decoration:none;padding:12px 0}header a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px 72px;padding-block:52px 40px;align-content:start}
+.top{align-self:end}.pick{align-self:start}
+.eyebrow{font-size:15px;font-weight:600;color:var(--ink2)}
+h1{font-size:clamp(38px,5vw,62px);line-height:1.1;letter-spacing:-.025em;margin-top:12px}
+.lead{font-size:clamp(17px,2vw,21px);font-weight:500;color:var(--ink2);margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border:0;border-radius:999px;font-size:15px;font-weight:600;background:var(--fill);color:var(--ink);cursor:pointer;transition:transform .2s}
+.pill:hover{transform:scale(1.03)}.dark{background:var(--btn);color:var(--btnink)}.pill:disabled{opacity:.45;transform:none;cursor:default}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;font-size:0}
+.names{display:grid;gap:10px}
+.names button{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:center;text-align:left;border:2px solid transparent;border-radius:22px;background:var(--card);box-shadow:var(--sh);padding:14px 20px}
+.names b{font-size:26px;line-height:1.2;min-width:3.1em}.names span{font-size:15px;line-height:1.45;color:var(--ink2)}
+.names button[aria-pressed=true]{border-color:var(--ink)}
+.stage{position:relative;grid-column:2;grid-row:1/span 2;align-self:center;justify-self:end;width:100%;max-width:440px}
+.stage img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:var(--sh);background:var(--fill)}
+.stage.busy img{opacity:.55}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-block:32px 56px}
+.card{background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:28px;display:flex;flex-direction:column;gap:16px}
+h2{font-size:24px;line-height:1.25;letter-spacing:-.01em}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--fill);border-radius:14px;padding:4px}
+.seg button{border:0;background:none;border-radius:11px;min-height:44px;font-size:15px;font-weight:600;padding:4px;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.16)}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink2)}
+.f input,textarea{width:100%;border:1px solid var(--line);background:var(--fill2);border-radius:12px;padding:11px 14px;font-size:16px;font-weight:400;color:var(--ink)}textarea{min-height:88px;resize:vertical;line-height:1.5}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px}.chk input{width:22px;height:22px;accent-color:var(--ink)}
+.wall{padding-block:0 72px}.wall .note{margin-top:6px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:20px}
+.grid button{border:3px solid transparent;background:var(--card);border-radius:22px;padding:0;overflow:hidden;box-shadow:var(--sh);font-size:15px;font-weight:600;text-align:center}.grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}.grid span{display:block;padding:9px 4px 10px}.grid button[aria-pressed=true]{border-color:var(--ink)}
+.end{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:14px;color:var(--ink2)}#privacy{margin-top:14px;max-width:34em}#msg{color:var(--err);font-weight:600;font-size:15px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:13px;color:var(--ink2)}footer a{color:inherit}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:24px;padding-block:32px 24px}.stage{grid-column:1;grid-row:auto;justify-self:center;max-width:400px}.wall{padding-bottom:48px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cards{grid-template-columns:1fr}.card{padding:22px}h1 br{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><ellipse cx="4.6" cy="11" rx="2.3" ry="3" transform="rotate(-22 4.6 11)"/><ellipse cx="9" cy="5.6" rx="2.4" ry="3.3" transform="rotate(-6 9 5.6)"/><ellipse cx="15" cy="5.6" rx="2.4" ry="3.3" transform="rotate(6 15 5.6)"/><ellipse cx="19.4" cy="11" rx="2.3" ry="3" transform="rotate(22 19.4 11)"/><path d="M12 11c-3.3 0-6.4 3.9-6.4 6.9 0 2.1 1.5 3.3 3.3 3.3 1.2 0 2-.5 3.1-.5s1.9.5 3.1.5c1.8 0 3.3-1.2 3.3-3.3 0-3-3.1-6.9-6.4-6.9z"/></svg><span>喵汪取名所</span></div></div></header>
+<main>
+<section class="wrap hero">
+<div class="top"><p class="eyebrow" id="eyebrow" role="status">範例照片</p><h1 id="title">牠看起來就叫蛤蜊</h1><p class="lead" id="lead">張大嘴、圓臉、一身灰毛</p>
+<div class="row"><label class="pill dark file">拍照或選照片<input type="file" id="file" accept="image/*"></label><button type="button" class="pill" id="retry" hidden>再看一次照片</button></div><p id="msg" role="alert" hidden></p><p class="note" id="privacy"></p></div>
+<div class="stage" id="stage"><img id="out" alt="做好的梗圖"></div>
+<div class="pick names" id="names" role="group" aria-label="選一個名字"></div>
+</section>
+<section class="wrap cards">
+<div class="card"><h2>改成你要的樣子</h2>
+<div class="seg" id="tpl" role="group" aria-label="版型"><button type="button" data-v="dup">動作梗圖</button><button type="button" data-v="vote">競選看板</button><button type="button" data-v="elder">長輩圖</button><button type="button" data-v="photo">大字報</button></div>
+<div class="seg" id="subj" role="group" aria-label="用誰的照片"><button type="button" data-v="me">我的照片</button><button type="button" data-v="lib">梗圖牆的照片</button></div>
+<label class="f">名字<input id="fname" maxlength="6" autocomplete="off"></label>
+<div class="two"><label class="f">第一句<input id="fa" maxlength="12" autocomplete="off"></label><label class="f">第二句<input id="fb" maxlength="14" autocomplete="off"></label></div>
+<label class="chk" id="cutrow"><input type="checkbox" id="cut" checked>把背景去掉</label>
+<div class="end"><button type="button" class="pill dark" id="save">下載圖片</button><button type="button" class="pill" id="swap">換一句</button></div>
+<p class="note" id="savenote">手機沒有跳出下載的話，長按梗圖就能存起來。</p></div>
+<div class="card"><h2 id="who">跟 AI 說說牠的個性</h2>
+<div class="seg" id="mode" role="group" aria-label="用途"><button type="button" data-v="own">自己家的</button><button type="button" data-v="adopt">正在找家</button></div>
+<label class="f" id="traitrow">牠平常怎樣？可以不填<textarea id="trait" maxlength="200" placeholder="愛吃、膽小、半夜會跑酷"></textarea></label>
+<label class="f" id="contactrow" hidden>認養聯絡方式，會印在圖上<input id="contact" maxlength="26" autocomplete="off" placeholder="收容所名稱、收容編號或電話"></label>
+<div class="end"><button type="button" class="pill dark" id="more">再想三個名字</button></div>
+<p class="note" id="care"></p></div>
+</section>
+<section class="wrap wall"><h2>動作梗圖牆</h2><p class="note" id="wallnote">點一張，就換成那隻的梗圖。</p><div class="grid" id="grid" role="group" aria-label="動作梗圖"></div></section>
+</main>
+<footer><div class="wrap">範例貓和動作梗圖照片：<a href="https://www.robots.ox.ac.uk/~vgg/data/pets/">Oxford-IIIT Pet Dataset</a>，<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>，已裁切。花：<a href="https://www.flickr.com/photos/vultilion/6056698931/">vultilion</a>，<a href="https://creativecommons.org/licenses/by/2.0/deed.zh-hant">CC BY 2.0</a>，已去背。去背模型：U²-Net（Apache 2.0），以 ONNX Runtime Web（MIT）執行。</div></footer>
+<script src="ort.wasm.min.js" defer></script>
+<script type="module">
+const $=i=>document.getElementById(i), W=1080, H=1350;
+// 取名後端的網址（pets-api/）。空字串＝不用 AI，只看毛色取名，照片不離開裝置。
+const API='';
+const LIB=[{"id": "laugh", "t": "大笑", "d": "張嘴笑、看起來很開心", "l": [["同事：我要離職了", "我：好可惜喔"], ["主揪說他請客", "那我加點三份"], ["考卷發下來", "至少名字寫對了"], ["前任傳：在嗎", "全群組都在看"], ["聽到你被罵", "我在幫你打氣"]], "n": "直銷"}, {"id": "yell", "t": "大叫", "d": "嘴巴張很大、打哈欠或像在喊", "l": [["半夜三點", "我只是想聊聊"], ["飯碗露出一點底", "我要餓死了！"], ["看到一隻蟑螂", "你去！"], ["踩到我尾巴", "叫我律師來"], ["門關得很輕", "全家都被我叫醒"]], "n": "淑芬"}, {"id": "tongue", "t": "舔嘴", "d": "伸舌頭舔嘴或鼻子", "l": [["醫生說要忌口", "舔一下不算"], ["隔壁開罐頭", "我可以姓陳"], ["才剛吃飽", "我今天還沒吃"], ["減肥第一天", "聞一下會胖嗎"], ["你的便當", "本來就少一塊"]], "n": "試吃員"}, {"id": "side", "t": "斜眼", "d": "眼睛瞄旁邊或看向別處", "l": [["朋友說他不八卦", "然後講了兩小時"], ["你身上有狗味", "牠叫什麼名字"], ["你說在路上了", "我聽到你在洗澡"], ["你說最後一包", "上個月也這樣說"], ["阿姨問月薪多少", "阿姨你先說"]], "n": "鄰居"}, {"id": "grumpy", "t": "臭臉", "d": "板著臉、瞇眼、不耐煩", "l": [["週五 17:59", "主管：有空嗎"], ["親戚：還記得我嗎", "不記得"], ["你說出去一下", "七小時了"], ["你幫我穿衣服", "還發限動"], ["群組：收到請回", "已讀 47"]], "n": "主任"}, {"id": "stare", "t": "死盯", "d": "正面直直盯著鏡頭", "l": [["你打開洋芋片", "我們是家人對吧"], ["你去上廁所", "門為什麼要關"], ["早上六點", "我知道你醒著"], ["你說沒有零食了", "左邊口袋"], ["你在跟誰視訊", "牠有我可愛嗎"]], "n": "班導"}, {"id": "flat", "t": "趴平", "d": "整隻趴在地上不想動", "l": [["星期一早上九點", "我已經盡力了"], ["散步走到一半", "幫我叫車"], ["健身房年費", "只去洗過澡"], ["醫生說要多走動", "我走到這裡了"], ["薪水入帳三分鐘", "我跟我的戶頭"]], "n": "連假"}, {"id": "sleep", "t": "想睡", "d": "眼睛快閉上或睡著", "l": [["線上會議", "我有在聽"], ["昨晚跑酷到四點", "白天不要吵我"], ["老師：下課再睡", "那我先預習"], ["你加班到十點", "看你忙我好累"]], "n": "夜班"}, {"id": "belly", "t": "翻肚", "d": "翻過來、肚子朝上", "l": [["肚子可以摸", "第三下會咬人"], ["車禍現場", "三個罐頭和解"], ["到了動物醫院", "我突然會裝死"], ["說好不吵架", "我先躺下算你輸"]], "n": "碰瓷"}, {"id": "up", "t": "抬頭", "d": "抬頭往上看", "l": [["牆上什麼都沒有", "你確定？"], ["老闆畫的大餅", "在哪我看看"], ["看到薪資單", "小數點點錯了吧"], ["樓上又在拖椅子", "我記住你了"]], "n": "監工"}, {"id": "run", "t": "衝刺", "d": "跑步或走過來", "l": [["聽到塑膠袋聲", "我來了我來了"], ["垃圾車來了", "等等我啊！"], ["最後一組特價", "阿姨請讓開"], ["冰箱門開了", "我人在隔壁縣市"]], "n": "外送"}, {"id": "bite", "t": "咬著", "d": "嘴裡咬著東西", "l": [["你另一隻拖鞋呢", "什麼拖鞋"], ["你丟我撿", "到底誰在運動"], ["警察：嘴巴張開", "這是我奶奶的"], ["你的有線耳機", "幫你改成無線"]], "n": "回收"}, {"id": "tilt", "t": "歪頭", "d": "頭歪一邊、很疑惑", "l": [["你叫我坐下", "有薪水嗎"], ["你剛說散步", "結果是去打針"], ["你說牠是新妹妹", "我同意了嗎"], ["主管：你懂我意思嗎", "完全不懂"], ["電話說我中獎了", "你要我的帳號？"]], "n": "登愣"}, {"id": "hang", "t": "掛著", "d": "掛在或癱在家具、東西上", "l": [["瑜珈第一堂", "老師我卡住了"], ["連假最後一天", "靈魂還在墾丁"], ["續攤第三間", "我叫好車了"], ["家族旅行第二天", "我想回家"]], "n": "星期一"}, {"id": "dress", "t": "穿搭", "d": "穿衣服、戴帽子或配件", "l": [["媽媽說外面冷", "外面三十二度"], ["相親當天", "我媽幫我搭的"], ["賣家說有色差", "這叫色差？"], ["表哥穿不下的", "現在是我的了"]], "n": "乖孫"}, {"id": "sad", "t": "委屈", "d": "眉頭皺、眼神可憐", "l": [["我沒有偷吃", "嘴邊那是胎記"], ["晚餐吃過了", "跟爸爸說還沒"], ["你點了鹹酥雞", "問都沒問我"], ["醫生說我胖", "那是毛"]], "n": "冤枉"}, {"id": "paw", "t": "出手", "d": "舉起前腳、抓東西或擊掌", "l": [["杯子放在桌邊", "我幫你推一下"], ["握手可以", "先付訂金"], ["你的報告我看過", "幫你全刪了"], ["你在打報告", "送出我幫你按了"], ["老師我有問題", "可以下課嗎"]], "n": "水電"}, {"id": "shy", "t": "害羞", "d": "低頭、躲著、害怕緊張", "l": [["不急", "慢慢認識我"], ["我比較慢熟", "熟了會很黏"], ["先坐我旁邊", "不用說話"]], "n": "新同學"}];
+const act=()=>LIB.find(m=>m.id==st.res.act)||LIB.find(m=>m.id=='stare'),pics={};
+const pic=async id=>{if(pics[id])return pics[id];const i=new Image();i.src='memes/'+id+'.jpg';await i.decode();return pics[id]=i};
+const DEMO={mood:'funny',act:'yell',traits:['張大嘴','圓臉','一身灰毛'],names:[
+{name:'蛤蜊',why:'嘴巴張這麼大，每句話都像在喊「蛤？」',slogan:'凡事先問一聲',lines:[['蛤？！','罐罐只剩半罐？'],['你說什麼？','今天要去看醫生？']]},
+{name:'淑芬',why:'一開口，整棟樓都知道要吃飯了',slogan:'樓下都聽得到',lines:[['吃飯了！','我數到三'],['你沒穿外套','我在陽台看到了']]},
+{name:'房東',why:'這張臉，一看就是來收租的',slogan:'水電另計',lines:[['這個月的罐罐','你拖三天了'],['沙發是我的','你只是租客']]}]};
+let st={res:DEMO,i:0,k:0,tpl:'dup',subj:'me',mode:'own',demo:true,photo:null,edit:null,trait:'',contact:'',cut:true};
+const seen=new Set();let img=null, pet=null, run=0, ctl=null, busy=false, sess=null, lastUrl=null, drawN=0;
+const flower=new Image(); flower.src='flower.webp'; const flowerOk=flower.decode().catch(()=>{});
+const lib=()=>st.tpl=='dup'&&st.subj=='lib';
+const cur=()=>st.res.names[st.i], pair=()=>{const p=[...(st.res.match||[]),...act().l];return p[st.k%p.length]}, text=()=>st.edit||(st.tpl=='dup'?{name:lib()?act().n:cur().name,a:pair()[0],b:pair()[1]}:{name:cur().name,a:cur().lines[st.k%cur().lines.length][0],b:cur().lines[st.k%cur().lines.length][1]});
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+
+/* ---------- photo ---------- */
+async function shrink(blob){const b=await createImageBitmap(blob),s=Math.min(1,1100/Math.max(b.width,b.height)),c=cv(Math.round(b.width*s),Math.round(b.height*s));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return c}
+async function session(){return sess??=(async()=>{for(let n=0;!window.ort&&n<200;n++)await new Promise(r=>setTimeout(r,50));
+ ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths={'ort-wasm-simd.wasm':new URL('ort-wasm-simd.wasm',location.href).href};
+ const f=await fetch('u2netp.onnx');if(!f.ok)throw Error('model '+f.status);const m=await f.arrayBuffer();return ort.InferenceSession.create(m,{executionProviders:['wasm']})})().catch(e=>{sess=null;throw e})}
+async function cutout(c){const s=await session(),N=320,t=cv(N,N),x=t.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0,N,N);
+ const d=x.getImageData(0,0,N,N).data,f=new Float32Array(3*N*N),M=[.485,.456,.406],D=[.229,.224,.225];let mx=1;for(let i=0;i<d.length;i++)if(i%4<3&&d[i]>mx)mx=d[i];
+ for(let i=0;i<N*N;i++)for(let k=0;k<3;k++)f[k*N*N+i]=(d[i*4+k]/mx-M[k])/D[k];
+ const o=await s.run({[s.inputNames[0]]:new ort.Tensor('float32',f,[1,3,N,N])}),m=o[s.outputNames[0]].data;
+ let lo=1,hi=0;for(const v of m){if(v<lo)lo=v;if(v>hi)hi=v}const im=x.createImageData(N,N);let n=0;
+ for(let i=0;i<N*N;i++){let v=(m[i]-lo)/(hi-lo||1);v=Math.min(1,Math.max(0,(v-.35)/.35));if(v>.5)n++;im.data[i*4+3]=v*255}
+ if(n<N*N*.04)return null; x.putImageData(im,0,0);
+ const p=cv(c.width,c.height),q=p.getContext('2d',{willReadFrequently:true});q.imageSmoothingQuality='high';q.drawImage(t,0,0,c.width,c.height);q.globalCompositeOperation='source-in';q.drawImage(c,0,0);
+ const a=q.getImageData(0,0,p.width,p.height).data;let l=p.width,r=0,u=p.height,b=0;for(let y=0;y<p.height;y+=2)for(let z=0;z<p.width;z+=2)if(a[(y*p.width+z)*4+3]>90){if(z<l)l=z;if(z>r)r=z;if(y<u)u=y;if(y>b)b=y}
+ return{c:p,l,u,w:r-l+1,h:b-u+1,L:l<p.width*.03,R:r>p.width*.97}}
+
+/* ---------- drawing ---------- */
+function fit(x,s,max,size,font){do{x.font=font.replace('#',size);size-=2}while(x.measureText(s).width>max&&size>24);return size+2}
+function put(x,s,X,Y,max,size,font,fill,strokes=[],al='center'){const z=fit(x,s,max,size,font);x.textAlign=al;x.lineJoin='round';for(const[c,w]of strokes){x.strokeStyle=c;x.lineWidth=w;x.strokeText(s,X,Y)}
+ if(Array.isArray(fill)){let p=al=='center'?X-x.measureText(s).width/2:X;x.textAlign='left';[...s].forEach((ch,i)=>{x.fillStyle=fill[i%fill.length];x.fillText(ch,p,Y);p+=x.measureText(ch).width})}else{x.fillStyle=fill;x.fillText(s,X,Y)}return z}
+function cover(x,c,X,Y,w,h,fy=.4){const cw=c.width,ch=c.height,s=Math.max(w/cw,h/ch);x.drawImage(c,(cw-w/s)/2,(ch-h/s)*fy,w/s,h/s,X,Y,w,h)}
+function placePet(x,top,bot){x.save();x.beginPath();x.rect(0,0,W,bot);x.clip();
+ if(st.cut&&pet){const both=pet.L&&pet.R,s=both?W/pet.w:Math.min((W-(pet.L||pet.R?90:120))/pet.w,(bot-top)/pet.h),w=pet.w*s,h=pet.h*s;
+  x.drawImage(pet.c,pet.l,pet.u,pet.w,pet.h,pet.L?0:pet.R?W-w:(W-w)/2,h>bot-top?top:bot-h,w,h)}
+ else{const m=60;x.fillStyle='#fff';x.fillRect(m-14,top+34,W-2*m+28,bot-top);cover(x,img,m,top+48,W-2*m,bot-top-48)}x.restore()}
+const NS='900 #px "Noto Sans TC","PingFang TC",sans-serif',HU='400 #px Huninn,"PingFang TC","Noto Sans TC",sans-serif',RB=['#e4002b','#f57c00','#c79a00','#0a8f3c','#0b62d6','#8a1fc4','#e0008a'];
+const box=(x,X,Y,z,f)=>{x.save();x.beginPath();x.roundRect(X,Y,z,z,44);x.clip();f();x.restore()};
+function face(x,X,Y,z){const w=img.width,h=img.height;let n=Math.min(w,h),l=(w-n)/2,u=(h-n)*.35;if(pet){n=Math.min(n,Math.max(pet.w,Math.min(pet.h,pet.w*1.25))*1.08);l=Math.max(0,Math.min(w-n,(st.res.face?st.res.face[0]*w:pet.l+pet.w/2)-n/2));u=Math.max(0,Math.min(h-n,pet.u-n*.04))}x.drawImage(img,l,u,n,n,X,Y,z,z)}
+const T={
+dup(x,t){const ad=st.mode=='adopt'&&!lib(),z=ad?900:1000,X=(W-z)/2,Y=196,m=pics[act().id];x.fillStyle='#fff4e2';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';
+ put(x,t.a,W/2,144,W-90,112,NS,'#1d1d1f');box(x,X,Y,z,()=>lib()?m&&x.drawImage(m,X,Y,z,z):face(x,X,Y,z));
+ if(t.name){x.font=NS.replace('#',60);const w=x.measureText(t.name).width+64;x.fillStyle='#fff';x.beginPath();x.roundRect(X+28,Y+28,w,92,46);x.fill();put(x,t.name,X+28+w/2,Y+95,w,60,NS,'#1f6f5c')}
+ put(x,t.b,W/2,Y+z+112,W-90,116,NS,'#e8430f');
+ if(ad){x.fillStyle='#fff';x.fillRect(0,H-96,W,96);put(x,'正在找家　'+(st.contact||'（請填聯絡方式）'),W/2,H-31,W-70,50,NS,'#1d1d1f')}},
+vote(x,t){const ad=st.mode=='adopt',band=ad?300:250,b=H-band;x.fillStyle='#fff4e2';x.fillRect(0,0,W,H);x.save();x.translate(W/2,H*.74);x.rotate(-.13);x.fillStyle='#ffdf8c';x.fillRect(-W,-250,2*W,900);x.restore();
+ x.fillStyle='#f0531c';x.beginPath();x.arc(126,122,86,0,7);x.fill();x.textBaseline='middle';put(x,String(st.i+1),126,130,150,130,NS,'#fff');
+ const sl=ad?'懇請賜我一個家':cur().slogan||'懇請賜我罐罐';put(x,sl,240,122,W-290,68,NS,'#111',[],'left');
+ x.textBaseline='alphabetic';const z=fit(x,t.name,W-100,280,NS),y=212+z*.88;put(x,t.name,W/2,y,W-100,280,NS,'#e8430f',[['#fff',34]]);
+ placePet(x,y+22,b);x.fillStyle='#fff';x.fillRect(0,b,W,band);put(x,t.a,W/2,b+104,W-90,94,NS,'#e8430f');put(x,t.b,W/2,b+202,W-90,78,NS,'#1d1d1f');
+ if(ad)put(x,st.contact||'聯絡方式請填在下方',W/2,b+268,W-90,40,NS.replace('900','700'),'#55555a')},
+elder(x,t){const ad=st.mode=='adopt',b=H-(ad?190:0);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ffe9ee');g.addColorStop(.55,'#fff8e6');g.addColorStop(1,'#d9f1ea');x.fillStyle=g;x.fillRect(0,0,W,H);if(flower.naturalWidth){const q=flower.naturalWidth/1280,z=1000;x.drawImage(flower,335*q,160*q,570*q,560*q,(W-z)/2,300,z,z*.98)}
+ x.textBaseline='alphabetic';const z=fit(x,t.name,W-120,240,HU);placePet(x,z+40,b);
+ put(x,t.name,W/2,30+z*.92,W-120,240,HU,'#e4002b',[['#fff',40]]);
+ put(x,t.a,W/2,b-150,W-90,118,HU,'#0a7a2f',[['#fff',30]]);put(x,t.b,W/2,b-38,W-90,104,HU,RB,[['#fff',30]]);
+ if(ad){x.fillStyle='#fff3b0';x.fillRect(0,b,W,190);put(x,'認同請分享',W/2,b+102,W-90,96,HU,'#d3001f');put(x,'認養請洽 '+(st.contact||'（請填聯絡方式）'),W/2,b+162,W-80,42,NS.replace('900','700'),'#111')}},
+photo(x,t){const ad=st.mode=='adopt',b=H-(ad?130:0);cover(x,img,0,0,W,b);x.textBaseline='alphabetic';put(x,t.a,W/2,150,W-80,130,NS,'#fff',[['#111',26]]);put(x,t.b,W/2,b-54,W-80,112,NS,'#fff',[['#111',26]]);
+ x.font=NS.replace('#',46);const s='本名：'+t.name,w=x.measureText(s).width;x.fillStyle='#fff';x.fillRect(W/2-w/2-26,b-252,w+52,72);put(x,s,W/2,b-199,W,46,NS,'#e8430f');
+ if(ad){x.fillStyle='#ffe9a8';x.fillRect(0,b,W,130);put(x,'正在找家　'+(st.contact||'（請填聯絡方式）'),W/2,b+84,W-70,54,NS,'#111')}}};
+async function draw(){if(!img)return;const n=++drawN,t=text(),all=[t.name,t.a,t.b,cur().slogan,act().t,st.contact,'同款懇請賜我一個家罐罐認同請分享養洽（填聯絡方式）在下正找本名：0123456789'].join('');
+ const need=[...new Set(all)].filter(c=>!seen.has(c)).join('');
+ if(need){await Promise.race([Promise.allSettled([...['900 60px "Noto Sans TC"','700 60px "Noto Sans TC"','60px Huninn'].map(f=>document.fonts.load(f,need)),flowerOk]).then(()=>{for(const c of need)seen.add(c)}),new Promise(r=>setTimeout(r,2500))])}
+ if(st.tpl=='dup')await pic(act().id).catch(()=>{});if(n!=drawN)return;const c=cv(W,H);T[st.tpl](c.getContext('2d'),t);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(n!=drawN)return;
+ const u=URL.createObjectURL(b);$('out').src=u;$('out').alt=`${t.name}的梗圖：${t.a}，${t.b}`;if(lastUrl)setTimeout(URL.revokeObjectURL,2000,lastUrl);lastUrl=u;draw.blob=b}
+
+/* ---------- interface ---------- */
+function err(s){$('msg').hidden=!s;$('msg').textContent=s||''}
+function ui(fields=true){const t=text();$('title').textContent=busy?'讓我看看牠是誰':'牠看起來就叫'+(t.name||'？');$('eyebrow').textContent=busy?(API?'AI 看照片中':'看照片中'):lib()?'動作梗圖牆：'+act().t:st.demo?'範例照片，換成你家的試試看':st.res.offline?(API?'AI 沒連上，先用毛色想的':'看毛色想了三個'):st.res.mood=='gentle'?'牠好像有點緊張，AI 寫得溫柔一點':'AI 看完照片，想了三個';
+ $('lead').textContent=busy?'大約要幾秒到半分鐘':lib()?act().d:(st.res.traits||[]).join('、');
+ $('names').replaceChildren(...st.res.names.map((n,i)=>{const b=document.createElement('button'),h=document.createElement('b'),s=document.createElement('span');b.type='button';b.disabled=busy;b.setAttribute('aria-pressed',!lib()&&i==st.i);h.textContent=n.name;s.textContent=n.why;b.append(h,s);b.onclick=()=>{st.i=i;st.subj='me';st.k=0;st.edit=null;go()};return b}));
+ for(const[id,v]of[['tpl',st.tpl],['mode',st.mode],['subj',st.subj]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v==v);
+ if(fields){$('fname').value=t.name;$('fa').value=t.a;$('fb').value=t.b;$('trait').value=st.trait;$('contact').value=st.contact}
+ $('subj').hidden=st.tpl!='dup';$('subj').firstChild.textContent=st.demo?'範例貓':'我的照片';$('cut').checked=st.cut;$('cutrow').hidden=st.tpl=='photo'||st.tpl=='dup'||!pet;for(const b of $('grid').children)b.setAttribute('aria-pressed',b.dataset.v==act().id);$('contactrow').hidden=st.mode!='adopt';$('stage').classList.toggle('busy',busy);
+ for(const i of['more','swap','save','retry'])$(i).disabled=busy;$('retry').hidden=!API||st.demo||!st.res.offline}
+const go=f=>{ui(f);return draw()};
+
+/* ---------- AI ---------- */
+const clean=(s,n)=>typeof s=='string'?[...s.replace(/\s+/g,' ').trim()].slice(0,n).join(''):'';
+function parse(r){if(!r||r.pet===false)return null;const names=(Array.isArray(r.names)?r.names:[]).map(n=>({name:clean(n?.name,4),why:clean(n?.why,30),slogan:clean(n?.slogan,9),lines:(Array.isArray(n?.lines)?n.lines:[]).map(l=>[clean(l?.[0],9),clean(l?.[1],10)]).filter(l=>l[0]&&l[1]).slice(0,2)})).filter(n=>n.name&&n.lines.length).slice(0,3);
+ if(!names.length)throw Error('empty');return{mood:r.mood=='gentle'?'gentle':'funny',face:Array.isArray(r.face)&&r.face.length==2&&r.face.every(v=>typeof v=='number'&&v>=0&&v<=1)?r.face:null,match:(Array.isArray(r.match)?r.match:[]).map(l=>[clean(l?.[0],11),clean(l?.[1],11)]).filter(l=>l[0]&&l[1]).slice(0,2),act:r.mood=='gentle'?'shy':LIB.some(m=>m.id==r.act)?r.act:'stare',traits:(Array.isArray(r.traits)?r.traits:[]).map(t=>clean(t,8)).filter(Boolean).slice(0,3),names}}
+async function callAI(signal){if(!API)throw{code:'none'};const c=cv(img.width,img.height);c.getContext('2d').drawImage(img,0,0);
+ const r=await fetch(API,{method:'POST',signal,headers:{'content-type':'application/json'},body:JSON.stringify({image:c.toDataURL('image/jpeg',.85).split(',')[1],mode:st.mode,trait:st.trait.slice(0,200),old:st.demo?[]:st.res.names.map(n=>n.name)})});
+ if(!r.ok)throw{code:r.status==429?'rate_limited':'http_'+r.status};return r.json()}
+function offline(){const c=cv(24,24),x=c.getContext('2d',{willReadFrequently:true}),s=pet?.c||img;x.drawImage(s,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>200){r+=d[i];g+=d[i+1];b+=d[i+2];n++}r/=n||1;g/=n||1;b/=n||1;
+ const l=(r+g+b)/3,sat=Math.max(r,g,b)-Math.min(r,g,b),k=l<75?'黑色系':sat>38?'黃棕色系':l>170?'白色系':'灰色系',N={'黑色系':['木炭','仙草','黑輪','芝麻糊','皮蛋','海苔','停電','夜市','烏賊麵'],'黃棕色系':['地瓜','雞排','麻糬','滷蛋','油條','肉鬆','吐司邊','雞蛋糕','豆皮'],'白色系':['豆花','饅頭','米粉','衛生紙','湯圓','牙膏','椰果','米漿','棉被'],'灰色系':['水泥','芋泥','鐵門','灰塵','烏雲','拖把','石頭','柏油','毛巾']}[k].filter(n=>st.demo||!st.res.names.some(o=>o.name==n)).sort(()=>Math.random()-.5).slice(0,3);
+ return{offline:true,mood:'funny',act:'stare',traits:[k+'的毛'],names:N.map((n,i)=>({name:n,why:'顏色很像，喊起來也順口',slogan:'用心陪伴',lines:[[['各位請注意','我只說一次','今日公告'],['現在輪到我','先別走開','跟你商量']][0][i]&&[['各位請注意','我只說一次','今日公告'][i],['開飯時間到了','沙發是我的','摸摸不能停'][i]],[['先別走開','跟你商量','有事報告'][i],['零食還沒給','再睡五分鐘','我肚子餓了'][i]]]}))}}
+let cutting=null;
+const doCut=()=>{const my=img;pet=null;return cutting=cutout(my).then(p=>{if(img==my){pet=p;if(!busy)go(false)}}).catch(e=>console.warn('cutout',e))};
+async function think(fresh){if(busy)return;const r=++run;busy=true;st.subj='me';err();ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),65000);ui(false);
+ try{const ai=callAI(ctl.signal).then(v=>({v}),e=>({e}));
+  // 去背模型約 15 MB，網路慢就先出圖，去好背再補上
+  if(fresh)await Promise.race([doCut(),new Promise(q=>setTimeout(q,12000))]);
+  const a=await ai;if(r!=run)return;if(a.e)throw a.e;const res=parse(a.v);
+  if(!res){if(fresh)st={...st,res:offline(),i:0,k:0,edit:null,demo:false};err(a.v?.pet===false?'照片裡好像沒有貓或狗，換一張清楚一點的試試看。':'AI 這次沒有回答，再試一次。');return}
+  st={...st,res,i:0,k:0,edit:null,demo:false}}
+ catch(e){if(r!=run)return;if(!API){st={...st,res:offline(),i:0,k:0,edit:null,demo:fresh?false:st.demo};return}
+  console.warn(e?.code||e);if(fresh)st={...st,res:offline(),i:0,k:0,edit:null,demo:false};
+  err(e?.code=='rate_limited'?'今天的 AI 次數用完了，明天再來。梗圖還是可以做。':e?.code=='http_403'?'你所在的地區不能用 AI 取名，梗圖還是可以做。':'AI 這次沒有回答，再試一次。')}
+ finally{clearTimeout(to);if(r==run){busy=false;go()}}}
+
+/* ---------- events ---------- */
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||busy)return;err();try{img=await shrink(f)}catch{err('這張照片打不開，請改用 JPG 或 PNG。');return}st.photo=img.toDataURL('image/jpeg',.82);think(true)};
+$('more').onclick=()=>think(false);$('retry').onclick=()=>think(false);
+const top=()=>{if($('stage').getBoundingClientRect().bottom<200)$('stage').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const setTpl=v=>{if(v!='dup'&&!cutting)doCut();if(v!='dup')st.subj='me';const n=st.edit?.name;st.tpl=v;st.k=0;st.edit=null;if(n)st.edit={...text(),name:n}};
+const setAct=v=>{st.res={...st.res,act:v,match:null};st.subj='lib';st.edit=null;setTpl('dup');go();top()};
+$('grid').append(...LIB.map(m=>{const b=document.createElement('button'),i=new Image(),s=document.createElement('span');b.type='button';b.dataset.v=m.id;i.loading='lazy';i.alt='';i.width=i.height=640;i.src='memes/'+m.id+'.jpg';s.textContent=m.t;b.append(i,s);b.onclick=()=>{if(!busy)setAct(m.id)};return b}));
+$('swap').onclick=()=>{const n=st.edit?.name;st.k++;st.edit=null;if(n)st.edit={...text(),name:n};go()};
+$('subj').onclick=e=>{const v=e.target.dataset?.v;if(!v||busy)return;st.subj=v;st.edit=null;go()};
+for(const id of['tpl','mode'])$(id).onclick=e=>{const v=e.target.dataset?.v;if(!v)return;if(id=='tpl'){setTpl(v);go();top()}else{st[id]=v;go()}};
+$('cut').onchange=e=>{st.cut=e.target.checked;go()};
+for(const id of['fname','fa','fb'])$(id).oninput=()=>{st.edit={name:$('fname').value.trim()||cur().name,a:$('fa').value,b:$('fb').value};go(false)};
+$('trait').oninput=e=>{st.trait=e.target.value};$('contact').oninput=e=>{st.contact=e.target.value;draw()};
+$('save').onclick=()=>{if(!draw.blob)return;const a=document.createElement('a'),u=URL.createObjectURL(draw.blob);a.href=u;a.download=(text().name||'喵汪')+'-梗圖.jpg';document.body.append(a);a.click();a.remove();setTimeout(URL.revokeObjectURL,10000,u)};
+$('privacy').textContent=API?'取名時，照片和你寫的個性會傳給 Google 的 Gemini 免費版。Google 可能會保留、由人工查看，並用來改善產品，所以別傳有人臉或住址的照片。':'照片只在你的手機或電腦上處理，不會上傳。';
+$('care').textContent=(API?'生病、受傷或害怕的動物，AI 會改用溫和的寫法。':'')+'分享前，請先看過圖上的字。';
+if(API)$('wallnote').textContent+='傳了照片，AI 會看你家的在做什麼，配上同動作的台詞。';else{$('who').textContent='這是誰家的？';$('traitrow').hidden=true}
+async function start(){img=await shrink(await(await fetch('cat.jpg')).blob());await go()}
+start();
+</script>
+</body>
+</html>

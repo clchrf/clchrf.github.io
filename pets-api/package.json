@@ -1,0 +1,1 @@
+{ "name": "pets-api", "private": true, "type": "module", "engines": { "node": ">=20" } }
