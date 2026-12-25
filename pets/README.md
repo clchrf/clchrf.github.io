@@ -7,7 +7,7 @@
 ## 現在能做什麼
 
 - 在瀏覽器裡去背，照片不離開裝置
-- 四種版型、18 種動作、80 組台詞，都可以改字和下載
+- 四種版型、22 種動作、96 組台詞，都可以改字和下載
 - 「正在找家」模式：把收容所名稱或電話印在圖上
 - 線上版目前照毛色取名。AI 看圖取名寫好了（`../pets-api`），還沒啟用
 
@@ -42,7 +42,8 @@ node pets-api/test.mjs
 | 內容 | 授權 |
 | --- | --- |
 | 我們寫的程式和台詞 | [MIT](LICENSE) |
-| `cat.jpg`、`memes/`、`og.jpg` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant)，來自 [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/)，經過裁切；`og.jpg` 另外加了字 |
+| `cat.jpg`、`og.jpg`、`memes/` 的 `reach` `mutter` `pupil` `bin` | 作者自己拍的貓，保留著作權，只用在本專案 |
+| `memes/` 其他照片 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant)，來自 [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/)，經過裁切 |
 | `flower.webp` | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.zh-hant)，作者 [vultilion](https://www.flickr.com/photos/vultilion/6056698931/)，已去背 |
 | 去背模型和執行程式 | Apache 2.0 和 MIT，全文在 [THIRD-PARTY.txt](THIRD-PARTY.txt) |
 
@@ -52,7 +53,6 @@ node pets-api/test.mjs
 
 | 檔案 | 資料集裡的檔名 |
 | --- | --- |
-| `cat.jpg` | `British_Shorthair_212.jpg` |
 | `memes/laugh.jpg` | `samoyed_29.jpg` |
 | `memes/yell.jpg` | `Sphynx_42.jpg` |
 | `memes/tongue.jpg` | `havanese_131.jpg` |
