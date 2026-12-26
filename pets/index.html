@@ -54,7 +54,7 @@ label.f{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink2)}
 .wall{padding-block:0 72px}.wall .note{margin-top:6px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:20px}
 .grid button{border:3px solid transparent;background:var(--card);border-radius:22px;padding:0;overflow:hidden;box-shadow:var(--sh);font-size:15px;font-weight:600;text-align:center}.grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}.grid span{display:block;padding:9px 4px 10px}.grid button[aria-pressed=true]{border-color:var(--ink)}
 .end{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px}
-.note{font-size:14px;color:var(--ink2)}#privacy{margin-top:14px;max-width:34em}#msg{color:var(--err);font-weight:600;font-size:15px;margin-top:14px}
+.note{font-size:14px;color:var(--ink2)}#privacy{margin-top:14px;max-width:34em}#adopt{display:grid;gap:14px}#fromqr{background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:14px 18px;margin-bottom:22px;color:var(--ink);max-width:34em}#msg{color:var(--err);font-weight:600;font-size:15px;margin-top:14px}
 footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:13px;color:var(--ink2)}footer a{color:inherit}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:24px;padding-block:32px 24px}.stage{grid-column:1;grid-row:auto;justify-self:center;max-width:400px}.wall{padding-bottom:48px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cards{grid-template-columns:1fr}.card{padding:22px}h1 br{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -64,7 +64,7 @@ footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:13px;c
 <header><div class="wrap"><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><ellipse cx="4.6" cy="11" rx="2.3" ry="3" transform="rotate(-22 4.6 11)"/><ellipse cx="9" cy="5.6" rx="2.4" ry="3.3" transform="rotate(-6 9 5.6)"/><ellipse cx="15" cy="5.6" rx="2.4" ry="3.3" transform="rotate(6 15 5.6)"/><ellipse cx="19.4" cy="11" rx="2.3" ry="3" transform="rotate(22 19.4 11)"/><path d="M12 11c-3.3 0-6.4 3.9-6.4 6.9 0 2.1 1.5 3.3 3.3 3.3 1.2 0 2-.5 3.1-.5s1.9.5 3.1.5c1.8 0 3.3-1.2 3.3-3.3 0-3-3.1-6.9-6.4-6.9z"/></svg><span>喵汪取名所</span></div></div></header>
 <main>
 <section class="wrap hero">
-<div class="top"><p class="eyebrow" id="eyebrow" role="status">範例照片</p><h1 id="title">牠看起來就叫貴妃</h1><p class="lead" id="lead">側躺、伸手、黑黃相間</p>
+<div class="top"><p class="note" id="fromqr" hidden><b>從梗圖掃進來的嗎？</b>想認養牠，請看那張圖上的聯絡方式。也歡迎傳一張照片，做你自己的梗圖。</p><p class="eyebrow" id="eyebrow" role="status">範例照片</p><h1 id="title">牠看起來就叫貴妃</h1><p class="lead" id="lead">側躺、伸手、黑黃相間</p>
 <div class="row"><label class="pill dark file">拍照或選照片<input type="file" id="file" accept="image/*"></label><button type="button" class="pill" id="retry" hidden>再看一次照片</button></div><p id="msg" role="alert" hidden></p><p class="note" id="privacy"></p></div>
 <div class="stage" id="stage"><img id="out" alt="做好的梗圖"></div>
 <div class="pick names" id="names" role="group" aria-label="選一個名字"></div>
@@ -81,7 +81,9 @@ footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:13px;c
 <div class="card"><h2 id="who">跟 AI 說說牠的個性</h2>
 <div class="seg" id="mode" role="group" aria-label="用途"><button type="button" data-v="own">自己家的</button><button type="button" data-v="adopt">正在找家</button></div>
 <label class="f" id="traitrow">牠平常怎樣？可以不填<textarea id="trait" maxlength="200" placeholder="愛吃、膽小、半夜會跑酷"></textarea></label>
-<label class="f" id="contactrow" hidden>認養聯絡方式，會印在圖上<input id="contact" maxlength="26" autocomplete="off" placeholder="收容所名稱、收容編號或電話"></label>
+<div id="adopt" hidden><p class="note">圖的下面會多一排履歷和 QR code。沒填的就不會印。</p>
+<label class="f">認養聯絡方式<input id="contact" maxlength="36" autocomplete="off" placeholder="收容所名稱、收容編號或電話"></label>
+<div class="two"><label class="f">基本資料<input id="basic" maxlength="16" autocomplete="off" placeholder="貓、女、3 歲"></label><label class="f">專長<input id="skill" maxlength="16" autocomplete="off" placeholder="愛撒嬌、會坐下"></label></div></div>
 <div class="end"><button type="button" class="pill dark" id="more">再想三個名字</button></div>
 <p class="note" id="care"></p></div>
 </section>
@@ -100,7 +102,7 @@ const DEMO={mood:'funny',act:'reach',traits:['側躺','伸手','黑黃相間'],n
 {name:'貴妃',why:'側躺著伸手，等人來扶',slogan:'起床要人扶',lines:[['扶我起來','算了我再躺'],['本宮乏了','罐罐端過來']]},
 {name:'伸手牌',why:'躺著也要討，一看就是老江湖',slogan:'薪水先放這',lines:[['我不收現金','刷罐頭就好'],['借我一百','下輩子還你']]},
 {name:'鍋巴',why:'黑一塊黃一塊，焦得剛剛好',slogan:'焦得剛剛好',lines:[['不是沒洗澡','我本來就這色'],['外酥內軟','咬人不算']]}]};
-let st={res:DEMO,i:0,k:0,tpl:'dup',subj:'me',mode:'own',demo:true,photo:null,edit:null,trait:'',contact:'',cut:true};
+let st={res:DEMO,i:0,k:0,tpl:'dup',subj:'me',mode:'own',demo:true,photo:null,edit:null,trait:'',contact:'',basic:'',skill:'',cut:true};
 const seen=new Set();let img=null, pet=null, run=0, ctl=null, busy=false, sess=null, lastUrl=null, drawN=0;
 const flower=new Image(); flower.src='flower.webp'; const flowerOk=flower.decode().catch(()=>{});
 const lib=()=>st.tpl=='dup'&&st.subj=='lib';
@@ -128,7 +130,7 @@ async function cutout(c){const s=await session(),N=320,t=cv(N,N),x=t.getContext(
  return{c:p,l,u,w:r-l+1,h:b-u+1,L:l<p.width*.03,R:r>p.width*.97}}
 
 /* ---------- drawing ---------- */
-function fit(x,s,max,size,font){do{x.font=font.replace('#',size);size-=2}while(x.measureText(s).width>max&&size>24);return size+2}
+function fit(x,s,max,size,font,min=24){do{x.font=font.replace('#',size);size-=2}while(x.measureText(s).width>max&&size>min);return size+2}
 function put(x,s,X,Y,max,size,font,fill,strokes=[],al='center'){const z=fit(x,s,max,size,font);x.textAlign=al;x.lineJoin='round';for(const[c,w]of strokes){x.strokeStyle=c;x.lineWidth=w;x.strokeText(s,X,Y)}
  if(Array.isArray(fill)){let p=al=='center'?X-x.measureText(s).width/2:X;x.textAlign='left';[...s].forEach((ch,i)=>{x.fillStyle=fill[i%fill.length];x.fillText(ch,p,Y);p+=x.measureText(ch).width})}else{x.fillStyle=fill;x.fillText(s,X,Y)}return z}
 function cover(x,c,X,Y,w,h,fy=.4){const cw=c.width,ch=c.height,s=Math.max(w/cw,h/ch);x.drawImage(c,(cw-w/s)/2,(ch-h/s)*fy,w/s,h/s,X,Y,w,h)}
@@ -140,30 +142,34 @@ const NS='900 #px "Noto Sans TC","PingFang TC",sans-serif',HU='400 #px Huninn,"P
 function face(x,X,Y,z){const w=img.width,h=img.height;let n=Math.min(w,h),l=(w-n)/2,u=(h-n)*.35;if(pet){n=Math.min(n,Math.max(pet.w,Math.min(pet.h,pet.w*1.25))*1.3);l=Math.max(0,Math.min(w-n,(st.res.face?st.res.face[0]*w:pet.l+pet.w/2)-n/2));u=Math.max(0,Math.min(h-n,pet.u-n*.15))}x.drawImage(img,l,u,n,n,X,Y,z,z)}
 // 梗圖字：白字、粗黑框，直接壓在照片上
 const meme=(x,s,Y)=>{const z=fit(x,s,W-110,132,NS);put(x,s,W/2,Y,W-110,132,NS,'#fff',[['#000',z*.27]])};
+// 「正在找家」時接在圖下面的履歷。QR code 是固定的 https://clchrf.com/pets/?q，25×25 格，一列一個十六進位數
+const adopting=()=>st.mode=='adopt'&&!lib(),CV=270,QR=['1fd247f','1048541','175b85d','1746a5d','174f45d','1057d41','1fd557f','b600','1464325','110776b','1164f0d','cb3308','1b7d161','690263','1ac2bcd','51c7f8','1ef63f2','1f511','1fda951','1047311','17443f2','174e596','17567bb','1043770','1fd95c9'].map(h=>parseInt(h,16).toString(2).padStart(25,'0'));
+function resume(x,t,Y){x.fillStyle='#fff';x.fillRect(0,Y,W,CV);const B=NS.replace('900','700'),z=7,n=25*z,l=W-60-n;x.fillStyle='#000';QR.forEach((r,j)=>[...r].forEach((v,i)=>{if(v=='1')x.fillRect(l+i*z,Y+20+j*z,z,z)}));
+ x.textBaseline='alphabetic';put(x,'掃我，約面試',l+n/2,Y+224,n+40,25,B,'#1d1d1f');put(x,'clchrf.com/pets',l+n/2,Y+250,n+40,21,B,'#6e6e73');
+ const rows=[['應徵','你的家人'],['基本',st.basic.trim()],['專長',st.skill.trim()],['聯絡',st.contact.trim()||'（請填聯絡方式）']].filter(r=>r[1]),h=44,y=Y+(CV-58-rows.length*h)/2+44;
+ put(x,t.name+'的履歷',48,y,l-100,48,NS,'#1d1d1f',[],'left');rows.forEach(([k,v],i)=>{put(x,k,48,y+52+i*h,90,31,B,'#6e6e73',[],'left');put(x,v,140,y+52+i*h,l-180,fit(x,v,l-180,31,B,17),B,'#1d1d1f',[],'left')});
+ if(st.demo){x.save();x.translate(W-44,Y+CV/2);x.rotate(Math.PI/2);put(x,'範例',0,0,200,22,B,'#6e6e73');x.restore()}}
 const T={
-dup(x,t){const ad=st.mode=='adopt'&&!lib(),m=pics[act().id];x.fillStyle='#111';x.fillRect(0,0,W,x.canvas.height);x.textBaseline='alphabetic';
+dup(x,t){const m=pics[act().id];x.fillStyle='#111';x.fillRect(0,0,W,x.canvas.height);x.textBaseline='alphabetic';
  if(!lib())face(x,0,0,W);else if(m)x.drawImage(m,0,0,W,W);
  meme(x,t.a,150);meme(x,t.b,W-52);
- if(t.name)put(x,t.name,44,W-200,400,58,NS,'#fff',[['#000',18]],'left');
- if(ad){x.fillStyle='#fff';x.fillRect(0,W,W,110);put(x,'正在找家　'+(st.contact||'（請填聯絡方式）'),W/2,W+74,W-70,54,NS,'#1d1d1f')}},
-vote(x,t){const ad=st.mode=='adopt',band=ad?300:250,b=H-band;x.fillStyle='#fff4e2';x.fillRect(0,0,W,H);x.save();x.translate(W/2,H*.74);x.rotate(-.13);x.fillStyle='#ffdf8c';x.fillRect(-W,-250,2*W,900);x.restore();
+ if(t.name)put(x,t.name,44,W-200,400,58,NS,'#fff',[['#000',18]],'left')},
+vote(x,t){const ad=st.mode=='adopt',band=250,b=H-band;x.fillStyle='#fff4e2';x.fillRect(0,0,W,H);x.save();x.translate(W/2,H*.74);x.rotate(-.13);x.fillStyle='#ffdf8c';x.fillRect(-W,-250,2*W,900);x.restore();
  x.fillStyle='#f0531c';x.beginPath();x.arc(126,122,86,0,7);x.fill();x.textBaseline='middle';put(x,String(st.i+1),126,130,150,130,NS,'#fff');
  const sl=ad?'懇請賜我一個家':cur().slogan||'懇請賜我罐罐';put(x,sl,240,122,W-290,68,NS,'#111',[],'left');
  x.textBaseline='alphabetic';const z=fit(x,t.name,W-100,280,NS),y=212+z*.88;put(x,t.name,W/2,y,W-100,280,NS,'#e8430f',[['#fff',34]]);
- placePet(x,y+22,b);x.fillStyle='#fff';x.fillRect(0,b,W,band);put(x,t.a,W/2,b+104,W-90,94,NS,'#e8430f');put(x,t.b,W/2,b+202,W-90,78,NS,'#1d1d1f');
- if(ad)put(x,st.contact||'聯絡方式請填在下方',W/2,b+268,W-90,40,NS.replace('900','700'),'#55555a')},
-elder(x,t){const ad=st.mode=='adopt',b=H-(ad?190:0);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ffe9ee');g.addColorStop(.55,'#fff8e6');g.addColorStop(1,'#d9f1ea');x.fillStyle=g;x.fillRect(0,0,W,H);if(flower.naturalWidth){const q=flower.naturalWidth/1280,z=1000;x.drawImage(flower,335*q,160*q,570*q,560*q,(W-z)/2,300,z,z*.98)}
+ placePet(x,y+22,b);x.fillStyle='#fff';x.fillRect(0,b,W,band);put(x,t.a,W/2,b+104,W-90,94,NS,'#e8430f');put(x,t.b,W/2,b+202,W-90,78,NS,'#1d1d1f')},
+elder(x,t){const ad=st.mode=='adopt',b=H-(ad?130:0);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ffe9ee');g.addColorStop(.55,'#fff8e6');g.addColorStop(1,'#d9f1ea');x.fillStyle=g;x.fillRect(0,0,W,H);if(flower.naturalWidth){const q=flower.naturalWidth/1280,z=1000;x.drawImage(flower,335*q,160*q,570*q,560*q,(W-z)/2,300,z,z*.98)}
  x.textBaseline='alphabetic';const z=fit(x,t.name,W-120,240,HU);placePet(x,z+40,b);
  put(x,t.name,W/2,30+z*.92,W-120,240,HU,'#e4002b',[['#fff',40]]);
  put(x,t.a,W/2,b-150,W-90,118,HU,'#0a7a2f',[['#fff',30]]);put(x,t.b,W/2,b-38,W-90,104,HU,RB,[['#fff',30]]);
- if(ad){x.fillStyle='#fff3b0';x.fillRect(0,b,W,190);put(x,'認同請分享',W/2,b+102,W-90,96,HU,'#d3001f');put(x,'認養請洽 '+(st.contact||'（請填聯絡方式）'),W/2,b+162,W-80,42,NS.replace('900','700'),'#111')}},
-photo(x,t){const ad=st.mode=='adopt',b=H-(ad?130:0);cover(x,img,0,0,W,b);x.textBaseline='alphabetic';put(x,t.a,W/2,150,W-80,130,NS,'#fff',[['#111',26]]);put(x,t.b,W/2,b-54,W-80,112,NS,'#fff',[['#111',26]]);
- x.font=NS.replace('#',46);const s='本名：'+t.name,w=x.measureText(s).width;x.fillStyle='#fff';x.fillRect(W/2-w/2-26,b-252,w+52,72);put(x,s,W/2,b-199,W,46,NS,'#e8430f');
- if(ad){x.fillStyle='#ffe9a8';x.fillRect(0,b,W,130);put(x,'正在找家　'+(st.contact||'（請填聯絡方式）'),W/2,b+84,W-70,54,NS,'#111')}}};
-async function draw(){if(!img)return;const n=++drawN,t=text(),all=[t.name,t.a,t.b,cur().slogan,act().t,st.contact,'同款懇請賜我一個家罐罐認同請分享養洽（填聯絡方式）在下正找本名：0123456789'].join('');
+ if(ad){x.fillStyle='#fff3b0';x.fillRect(0,b,W,130);put(x,'認同請分享',W/2,b+98,W-90,96,HU,'#d3001f')}},
+photo(x,t){const b=H;cover(x,img,0,0,W,b);x.textBaseline='alphabetic';put(x,t.a,W/2,150,W-80,130,NS,'#fff',[['#111',26]]);put(x,t.b,W/2,b-54,W-80,112,NS,'#fff',[['#111',26]]);
+ x.font=NS.replace('#',46);const s='本名：'+t.name,w=x.measureText(s).width;x.fillStyle='#fff';x.fillRect(W/2-w/2-26,b-252,w+52,72);put(x,s,W/2,b-199,W,46,NS,'#e8430f')}};
+async function draw(){if(!img)return;const n=++drawN,t=text(),all=[t.name,t.a,t.b,cur().slogan,act().t,st.contact,st.basic,st.skill,'懇請賜我一個家罐罐認同請分享（填聯絡方式）本名：的履歷應徵你家人基本專長掃我，約面試範例clchrf.com/pets0123456789'].join('');
  const need=[...new Set(all)].filter(c=>!seen.has(c)).join('');
  if(need){await Promise.race([Promise.allSettled([...['900 60px "Noto Sans TC"','700 60px "Noto Sans TC"','60px Huninn'].map(f=>document.fonts.load(f,need)),flowerOk]).then(()=>{for(const c of need)seen.add(c)}),new Promise(r=>setTimeout(r,2500))])}
- if(st.tpl=='dup')await pic(act().id).catch(()=>{});if(n!=drawN)return;const c=cv(W,st.tpl!='dup'?H:st.mode=='adopt'&&!lib()?W+110:W);T[st.tpl](c.getContext('2d'),t);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(n!=drawN)return;
+ if(st.tpl=='dup')await pic(act().id).catch(()=>{});if(n!=drawN)return;const h=st.tpl=='dup'?W:H,ad=adopting(),c=cv(W,h+(ad?CV:0)),x=c.getContext('2d');T[st.tpl](x,t);if(ad)resume(x,t,h);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(n!=drawN)return;
  const u=URL.createObjectURL(b);$('out').src=u;$('out').alt=`${t.name}的梗圖：${t.a}，${t.b}`;if(lastUrl)setTimeout(URL.revokeObjectURL,2000,lastUrl);lastUrl=u;draw.blob=b}
 
 /* ---------- interface ---------- */
@@ -172,8 +178,8 @@ function ui(fields=true){const t=text();$('title').textContent=busy?'讓我看�
  $('lead').textContent=busy?'大約要幾秒到半分鐘':lib()?act().d:(st.res.traits||[]).join('、');
  $('names').replaceChildren(...st.res.names.map((n,i)=>{const b=document.createElement('button'),h=document.createElement('b'),s=document.createElement('span');b.type='button';b.disabled=busy;b.setAttribute('aria-pressed',!lib()&&i==st.i);h.textContent=n.name;s.textContent=n.why;b.append(h,s);b.onclick=()=>{st.i=i;st.subj='me';st.k=0;st.edit=null;go()};return b}));
  for(const[id,v]of[['tpl',st.tpl],['mode',st.mode],['subj',st.subj]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v==v);
- if(fields){$('fname').value=t.name;$('fa').value=t.a;$('fb').value=t.b;$('trait').value=st.trait;$('contact').value=st.contact}
- $('subj').hidden=st.tpl!='dup';$('subj').firstChild.textContent=st.demo?'範例貓':'我的照片';$('cut').checked=st.cut;$('cutrow').hidden=st.tpl=='photo'||st.tpl=='dup'||!pet;for(const b of $('grid').children)b.setAttribute('aria-pressed',b.dataset.v==act().id);$('contactrow').hidden=st.mode!='adopt';$('stage').classList.toggle('busy',busy);
+ if(fields){$('fname').value=t.name;$('fa').value=t.a;$('fb').value=t.b;$('trait').value=st.trait;for(const i of['contact','basic','skill'])$(i).value=st[i]}
+ $('subj').hidden=st.tpl!='dup';$('subj').firstChild.textContent=st.demo?'範例貓':'我的照片';$('cut').checked=st.cut;$('cutrow').hidden=st.tpl=='photo'||st.tpl=='dup'||!pet;for(const b of $('grid').children)b.setAttribute('aria-pressed',b.dataset.v==act().id);$('adopt').hidden=st.mode!='adopt';$('stage').classList.toggle('busy',busy);
  for(const i of['more','swap','save','retry'])$(i).disabled=busy;$('retry').hidden=!API||st.demo||!st.res.offline}
 const go=f=>{ui(f);return draw()};
 
@@ -233,11 +239,12 @@ $('subj').onclick=e=>{const v=e.target.dataset?.v;if(!v||busy)return;st.subj=v;s
 for(const id of['tpl','mode'])$(id).onclick=e=>{const v=e.target.dataset?.v;if(!v)return;if(id=='tpl'){setTpl(v);go();top()}else{st[id]=v;go()}};
 $('cut').onchange=e=>{st.cut=e.target.checked;go()};
 for(const id of['fname','fa','fb'])$(id).oninput=()=>{st.edit={name:$('fname').value.trim()||cur().name,a:$('fa').value,b:$('fb').value};go(false)};
-$('trait').oninput=e=>{st.trait=e.target.value};$('contact').oninput=e=>{st.contact=e.target.value;draw()};
+$('trait').oninput=e=>{st.trait=e.target.value};for(const i of['contact','basic','skill'])$(i).oninput=e=>{st[i]=e.target.value;draw()};
 $('save').onclick=()=>{if(!draw.blob)return;const a=document.createElement('a'),u=URL.createObjectURL(draw.blob);a.href=u;a.download=(text().name||'喵汪')+'-梗圖.jpg';document.body.append(a);a.click();a.remove();setTimeout(URL.revokeObjectURL,10000,u)};
 $('privacy').textContent=API?'取名時，照片和你寫的個性會傳給 Google 的 Gemini 免費版。Google 可能會保留、由人工查看，並用來改善產品，所以別傳有人臉或住址的照片。':'照片只在你的手機或電腦上處理，不會上傳。';
 $('care').textContent=(API?'生病、受傷或害怕的動物，AI 會改用溫和的寫法。':'')+'分享前，請先看過圖上的字。';
 if(API)$('wallnote').textContent+='傳了照片，AI 會看你家的在做什麼，配上同動作的台詞。';else{$('wallnote').textContent+='傳了照片，AI 會看你家的長相和動作來挑名字。';$('who').textContent='這是誰家的？';$('traitrow').hidden=true}
+$('fromqr').hidden=!new URLSearchParams(location.search).has('q');
 async function start(){img=await shrink(await(await fetch('cat.jpg')).blob());await go()}
 start();
 </script>
