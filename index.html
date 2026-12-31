@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-L7kQvgkl+3V6/IFTML88uGHqR8MxbfpJdmFUy2Kgh/A=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8z0/fLbaJ2hpaVslxzrFTxtJ60WnCe2iH8heZDdXC8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>李欣妍 Hsin-Yen Lee｜作品集與工具箱</title>
@@ -617,6 +617,17 @@
   .check{display:flex;gap:10px;align-items:center;font-size:15px;margin-top:16px;cursor:pointer}
   .check input{width:18px;height:18px;accent-color:var(--ink)}
 
+  /* qr codes */
+  .qr-ctl textarea{resize:vertical;min-height:84px;font-family:var(--font);line-height:1.45}
+  .qr-paper svg{width:min(100%,360px)}
+  .qr-paper.clear svg{background:repeating-conic-gradient(#d9d9de 0 25%,#fff 0 50%) 0 0/20px 20px}
+  .qr-scan{display:flex;gap:12px;text-align:left;background:var(--fill-2);border-radius:var(--r-md);padding:16px 18px;margin-top:14px}
+  .qr-scan i{flex:0 0 auto;width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--ink-3)}
+  .qr-scan[data-s="ok"] i{background:#30b158} .qr-scan[data-s="risk"] i{background:var(--warn)} .qr-scan[data-s="bad"] i{background:var(--red)}
+  .qr-scan b{display:block;font-size:17px} .qr-scan ul{margin:4px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink-2);display:grid;gap:4px}
+  .qr-line{animation:qrLine 3.6s ease-in-out infinite}
+  @keyframes qrLine{0%,100%{transform:translateY(0)}50%{transform:translateY(172px)}}
+  @media (prefers-reduced-motion: reduce){ .qr-line{animation:none} }
   /* aruco markers */
   .ar-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 36px;align-items:start}
   .ar-ctl{display:grid;gap:16px;min-width:0}
@@ -634,6 +645,7 @@
   .ar-axis{transform-origin:200px 108px;animation:arAxis 5s ease-in-out infinite}
   @keyframes arAxis{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
   @media (max-width:860px){ .ar-grid{grid-template-columns:1fr} .ar-view{position:static} }
+  @media (max-width:860px){ [data-view="qr"] .ar-view{order:-1} .qr-paper svg{width:min(100%,280px)} }
   @media (prefers-reduced-motion: reduce){ .ar-axis{animation:none} }
   /* ===================== Frog photo mini-game ===================== */
   .hero{position:relative}
@@ -1068,6 +1080,53 @@
     <div class="k">Python</div>
     <pre class="code" id="hsvCode"></pre>
     <div class="btns" style="margin-top:14px"><button type="button" class="pill dark" id="hsvCopy" data-en="Copy code">複製程式碼</button><button type="button" class="pill gray" id="hsvReset" data-en="Reset sliders">重設滑桿</button></div>
+  </div>
+</main>
+
+<!-- ===================== QR CODE ===================== -->
+<main class="wrap" data-view="qr" hidden>
+  <div class="tool-top">
+    <a class="back" href="#tools" data-en="‹ Toolbox">‹ 工具箱</a>
+    <h1 class="tool-title" data-en="QR Code Generator">QR Code 產生器</h1>
+    <p class="tool-sub" data-en="Pick a color, add a logo, and see right away whether it will still scan. The code holds your link itself, so it never expires. Everything runs in your browser.">換顏色、放 logo，馬上知道還掃不掃得到。內容直接寫在圖裡，不會過期，全部在你的瀏覽器裡處理。</p>
+  </div>
+  <div class="panel">
+    <div class="ar-grid">
+      <div class="ar-ctl qr-ctl">
+        <div class="field"><label for="qrText" data-en="Link or text">網址或文字</label><textarea class="input" id="qrText" maxlength="1200" rows="3" spellcheck="false" autocapitalize="off">https://clchrf.com</textarea></div>
+        <p class="note ar-tip" id="qrHint" hidden data-en="Links need https:// at the front, or some phones will show plain text instead of opening the page.">網址前面要有 https://，不然有些手機只會顯示文字，不會打開網頁。</p>
+        <div class="rd-sec"><div class="k" data-en="Color">顏色</div>
+          <div class="rd-sws" id="qrSws"><button type="button" class="rd-sw" data-c="#1d1d1f" aria-pressed="true" style="background:#1d1d1f" aria-label="黑色" data-en-label="Black"></button><button type="button" class="rd-sw" data-c="#5b5b60" aria-pressed="false" style="background:#5b5b60" aria-label="灰色" data-en-label="Grey"></button><button type="button" class="rd-sw" data-c="#1f3a68" aria-pressed="false" style="background:#1f3a68" aria-label="深藍色" data-en-label="Navy"></button><button type="button" class="rd-sw" data-c="#1f5c45" aria-pressed="false" style="background:#1f5c45" aria-label="深綠色" data-en-label="Dark green"></button><button type="button" class="rd-sw" data-c="#8a2f3c" aria-pressed="false" style="background:#8a2f3c" aria-label="酒紅色" data-en-label="Burgundy"></button><button type="button" class="rd-sw" data-c="#5a3b86" aria-pressed="false" style="background:#5a3b86" aria-label="紫色" data-en-label="Purple"></button><label><input type="color" class="rd-color" id="qrFg" value="#1d1d1f"><span data-en="Any color">自己選顏色</span></label></div></div>
+        <div class="rd-head"><div class="k" data-en="Background">背景</div>
+          <div class="seg" id="qrBgSeg"><button type="button" data-b="color" aria-pressed="true" data-en="Color">顏色</button><button type="button" data-b="none" aria-pressed="false" data-en="Transparent">透明</button></div>
+          <input type="color" class="rd-color" id="qrBg" value="#ffffff" aria-label="背景顏色" data-en-label="Background color"></div>
+        <div class="rd-sec"><div class="k" data-en="Logo in the middle (optional)">中間的 logo（可以不放）</div>
+          <label class="drop" id="qrDrop"><input type="file" id="qrFile" accept="image/*,.heic,.heif">
+            <b data-en="Choose a logo">選擇 logo</b><span data-en="or drop it here. PNG, SVG and JPG all work.">或拖到這裡，PNG、SVG、JPG 都可以。</span></label>
+          <div class="rd-dev" id="qrLogoOpt" hidden>
+            <label class="rd-slider"><span class="rd-lb" data-en="Size">大小</span><input type="range" id="qrSize" min="10" max="35" step="1" value="22"><output id="qrSizeOut" class="rd-u">22%</output></label>
+            <label class="check"><input type="checkbox" id="qrClear" checked><span data-en="Leave space around the logo">logo 周圍留空</span></label>
+            <div class="btns ar-btns"><button type="button" class="pill gray" id="qrNoLogo" data-en="Remove logo">拿掉 logo</button></div>
+          </div>
+        </div>
+        <div class="field"><label for="qrPx" data-en="PNG size">PNG 大小</label><select class="input" id="qrPx"><option value="512" data-en="Small, about 512 px">小，約 512 px</option><option value="1024" selected data-en="Medium, about 1024 px">中，約 1024 px</option><option value="2048" data-en="Large, about 2048 px (posters)">大，約 2048 px（海報）</option></select></div>
+        <div class="btns ar-btns"><button type="button" class="pill dark" id="qrPng" disabled data-en="Download PNG">下載 PNG</button><button type="button" class="pill gray" id="qrSvg" disabled data-en="Download SVG">下載 SVG</button></div>
+        <p class="note ar-tip" id="qrMsg" role="status" aria-live="polite"></p>
+      </div>
+      <figure class="ar-view">
+        <div class="ar-paper qr-paper" id="qrBox"></div>
+        <div class="qr-scan" id="qrScan" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><div><b id="qrState"></b><ul id="qrWhy"></ul></div></div>
+      </figure>
+    </div>
+  </div>
+  <div class="panel">
+    <h3 data-en="Before you print or present">印出來或放進簡報之前</h3>
+    <ul class="cv-how">
+      <li data-en="The scan check simulates a clear shot and a slightly blurry one in your browser. It can't account for glare, distance or your printer, so scan it once with a real phone.">掃描檢查是在瀏覽器裡模擬清楚和有點模糊的畫面，反光、距離和印刷品質算不到，用之前請拿手機實際掃一次。</li>
+      <li data-en="Keep the blank margin around the code. The download already includes it, so don't crop it off.">四周的空白不要裁掉，下載的圖已經留好了。</li>
+      <li data-en="As a rule of thumb, make the code at least a tenth of the scanning distance: about 30 cm wide if people scan from 3 m away.">大小可以抓掃描距離的十分之一，例如觀眾離 3 公尺，就做到約 30 公分寬。</li>
+      <li data-en="SVG stays sharp at any size, which suits posters and design software.">SVG 放多大都清楚，適合海報和設計軟體。</li>
+    </ul>
   </div>
 </main>
 
@@ -1561,7 +1620,7 @@
   new MutationObserver(drawThemeBtn).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 
   /* ================= router ================= */
-  var VIEWS = ['tools','round','calc','kmap','timer','hsv','aruco','deadline','convert','policy'], current = 'home';
+  var VIEWS = ['tools','round','calc','kmap','timer','hsv','aruco','qr','deadline','convert','policy'], current = 'home';
   function route(){
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
     var view = VIEWS.indexOf(h) >= 0 ? h : 'home', changed = view !== current;
@@ -1974,6 +2033,12 @@
         '<path d="M200 108H246" stroke-width="6" style="stroke:#ff453a" ' + S + '/><path d="M200 108V62" stroke-width="6" style="stroke:#32d74b" ' + S + '/><path d="M200 108l-26 24" stroke-width="6" style="stroke:#409cff" ' + S + '/><circle cx="200" cy="108" r="5" style="fill:#fff"/></g>' +
         '<text x="322" y="104" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--ink)">ID 7</text><text x="322" y="126" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink-2)">50 mm</text>');
     },
+    qr: function(){
+      // a real code for https://clchrf.com, with a scan line passing over it
+      return sv('<rect x="104" y="24" width="192" height="192" rx="20" style="fill:#fff"/><path transform="translate(118.75 38.75) scale(6.5)" d="M0 0h7v1h-7zM8 0h6v1h-6zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h1v1h-1zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h3v1h-3zM13 4h4v1h-4zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h4v1h-4zM14 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h8v1h-8zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h1v1h-1zM13 8h2v1h-2zM16 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM23 8h2v1h-2zM1 9h2v1h-2zM4 9h2v1h-2zM7 9h4v1h-4zM16 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM0 10h3v1h-3zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM18 10h2v1h-2zM5 11h1v1h-1zM13 11h3v1h-3zM19 11h1v1h-1zM21 11h2v1h-2zM0 12h1v1h-1zM2 12h3v1h-3zM6 12h2v1h-2zM17 12h2v1h-2zM20 12h1v1h-1zM22 12h3v1h-3zM3 13h1v1h-1zM8 13h4v1h-4zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h4v1h-4zM24 13h1v1h-1zM1 14h3v1h-3zM6 14h2v1h-2zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM22 14h2v1h-2zM0 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h2v1h-2zM16 15h2v1h-2zM19 15h2v1h-2zM24 15h1v1h-1zM2 16h7v1h-7zM10 16h2v1h-2zM16 16h9v1h-9zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h2v1h-2zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM0 18h7v1h-7zM8 18h1v1h-1zM11 18h2v1h-2zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h3v1h-3zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h3v1h-3zM12 19h1v1h-1zM15 19h2v1h-2zM20 19h1v1h-1zM23 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM10 20h4v1h-4zM16 20h6v1h-6zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h1v1h-1zM12 21h7v1h-7zM20 21h5v1h-5zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h2v1h-2zM11 22h3v1h-3zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM18 24h7v1h-7z" style="fill:#1d1d1f" shape-rendering="crispEdges"/>' +
+        '<path d="M88 52V26a18 18 0 0 1 18-18h26M268 8h26a18 18 0 0 1 18 18v26M312 188v26a18 18 0 0 1-18 18h-26M132 232h-26a18 18 0 0 1-18-18v-26" stroke-width="6" style="stroke:var(--ink)" ' + S + '/>' +
+        (RM ? '' : '<rect class="qr-line" x="96" y="32" width="208" height="5" rx="2.5" style="fill:#30d158"/>'));
+    },
     deadline: function(){
       var d = function(x, txt){ return '<rect x="' + x + '" y="78" width="62" height="84" rx="12" style="fill:var(--screen)"/><text x="' + (x + 31) + '" y="136" text-anchor="middle" font-size="40" font-weight="700" style="fill:var(--screen-ink)">' + txt + '</text>'; };
       var colon = function(x){ return '<g class="dl-colon"><circle cx="' + x + '" cy="108" r="5" style="fill:var(--ink)"/><circle cx="' + x + '" cy="134" r="5" style="fill:var(--ink)"/></g>'; };
@@ -2036,7 +2101,9 @@
     {href:'#deadline', name:['比賽倒數', 'Deadline Countdown'], desc:['在比賽時可以設定繳交截止時間，|大字倒數好刺激。', 'Set the submission deadline during a competition.|A big countdown that keeps the adrenaline going.'],
       icon:'<path d="M9 4h16M9 30h16M11 4c0 8 12 8 12 13s-12 5-12 13M23 4c0 8-12 8-12 13s12 5 12 13"/>'},
     {href:'#convert', name:['檔案轉換', 'File Converter'], desc:['不論你要 HEIC 轉 JPG、PDF 合併、|PDF 轉可編輯的 Word 都 OK！|全部都在瀏覽器裡處理，檔案不會上傳。', 'HEIC to JPG, merging PDFs, or PDF to editable Word, all OK!|Everything runs in your browser and no file is uploaded.'],
-      icon:'<path d="M8 4h12l6 6v8M8 4v26h10M20 4v6h6"/><path d="M22 24h9M27 20l4 4-4 4"/>'}
+      icon:'<path d="M8 4h12l6 6v8M8 4v26h10M20 4v6h6"/><path d="M22 24h9M27 20l4 4-4 4"/>'},
+    {href:'#qr', name:['QR Code 產生器', 'QR Code Generator'], desc:['換顏色、放 logo，|還會檢查掃不掃得到。|簡報、海報都能用，不會過期。', 'Pick a color and add a logo.|It checks that the code still scans.|For slides and posters, and it never expires.'],
+      icon:'<path d="M5 5h9v9H5zM20 5h9v9h-9zM5 20h9v9H5zM20 20h4v4h-4zM29 20v9h-9"/>'}
   ];
 
   var PLAY = [
@@ -4272,6 +4339,190 @@
   }
   window.addEventListener('hashchange', arOpen);
 
+  /* --- QR codes --- */
+  var QR = {mod:null, q:null, n:0, ec:'M', logo:null, bg:'color', tick:0}, QR_QUIET = 4;
+  function qrLoad(){
+    return loadMod('qrcode.mjs').then(function(m){
+      m.default.stringToBytes = function(s){ return Array.from(new TextEncoder().encode(s)); };  // UTF-8, so Chinese text survives
+      QR.mod = m;
+    });
+  }
+  // high error correction when a logo covers part of the code; at least version 4 so the logo doesn't sit on too few modules
+  function qrMake(text){
+    var make = function(v){ var q = QR.mod.default(v, QR.ec); q.addData(text); q.make(); return q; };
+    QR.ec = QR.logo ? 'H' : 'M';
+    var q = make(0);
+    if (QR.logo && q.getModuleCount() < 33) q = make(4);
+    QR.q = q; QR.n = q.getModuleCount();
+  }
+  // logo box and the modules cleared around it, in modules from the top-left of the code itself
+  function qrLogoBox(){
+    if (!QR.logo) return null;
+    var n = QR.n, m = n * $('qrSize').value / 100, f = m / Math.max(QR.logo.width, QR.logo.height), w = QR.logo.width * f, h = QR.logo.height * f;
+    var odd = function(v){ var c = Math.ceil(v + 1); return c % 2 ? c : c + 1; };  // module counts are odd, so an odd gap stays centred on the grid
+    return {x:(n - w) / 2, y:(n - h) / 2, w:w, h:h, gw:$('qrClear').checked ? odd(w) : 0, gh:$('qrClear').checked ? odd(h) : 0};
+  }
+  // dark modules as [column, row, length] runs
+  function qrRuns(box){
+    var n = QR.n, out = [], x0 = box ? (n - box.gw) / 2 : 0, y0 = box ? (n - box.gh) / 2 : 0;
+    var on = function(r, c){ return QR.q.isDark(r, c) && !(box && box.gw && c >= x0 && c < x0 + box.gw && r >= y0 && r < y0 + box.gh); };
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (on(r, c)) { var e = c; while (e < n && on(r, e)) e++; out.push([c, r, e - c]); c = e; }
+    return out;
+  }
+  function qrCanvas(px, bg){
+    var N = QR.n + 2 * QR_QUIET, c = document.createElement('canvas'), g, box = qrLogoBox(), o = QR_QUIET * px;
+    c.width = c.height = N * px; g = c.getContext('2d', {willReadFrequently:true});
+    if (bg) { g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); }
+    g.fillStyle = $('qrFg').value;
+    qrRuns(box).forEach(function(r){ g.fillRect(o + r[0] * px, o + r[1] * px, r[2] * px, px); });
+    if (box) { g.imageSmoothingQuality = 'high'; g.drawImage(QR.logo, o + box.x * px, o + box.y * px, box.w * px, box.h * px); }
+    return c;
+  }
+  function qrMarkup(){
+    var N = QR.n + 2 * QR_QUIET, box = qrLogoBox(), f = function(v){ return +(v + QR_QUIET).toFixed(3); };
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + N + ' ' + N + '" width="1024" height="1024">' +
+      (QR.bg === 'color' ? '<rect width="' + N + '" height="' + N + '" fill="' + $('qrBg').value + '"/>' : '') +
+      '<path fill="' + $('qrFg').value + '" shape-rendering="crispEdges" d="' + qrRuns(box).map(function(r){ return 'M' + (r[0] + QR_QUIET) + ' ' + (r[1] + QR_QUIET) + 'h' + r[2] + 'v1h-' + r[2] + 'z'; }).join('') + '"/>' +
+      (box ? '<image x="' + f(box.x) + '" y="' + f(box.y) + '" width="' + +box.w.toFixed(3) + '" height="' + +box.h.toFixed(3) + '" href="' + QR.logo.url + '"/>' : '') + '</svg>';
+  }
+  // modules that carry data, in reading order (everything except finders, timing, alignment, format and version areas)
+  function qrPath(n){
+    var v = (n - 17) / 4, fn = [], i, j, r, c;
+    for (i = 0; i < n; i++) fn.push(new Uint8Array(n));
+    var fill = function(r0, c0, h, w){ for (var a = Math.max(0, r0); a < Math.min(n, r0 + h); a++) for (var b = Math.max(0, c0); b < Math.min(n, c0 + w); b++) fn[a][b] = 1; };
+    fill(0, 0, 9, 9); fill(0, n - 8, 9, 8); fill(n - 8, 0, 8, 9); fill(6, 0, 1, n); fill(0, 6, n, 1);
+    if (v > 1) {
+      var k = Math.floor(v / 7) + 2, step = v === 32 ? 26 : Math.ceil((n - 13) / (2 * k - 2)) * 2, pos = [6];
+      for (i = k - 2; i >= 0; i--) pos.push(n - 7 - i * step);
+      for (i = 0; i < k; i++) for (j = 0; j < k; j++) if (!(i === 0 && j === 0 || i === 0 && j === k - 1 || i === k - 1 && j === 0)) fill(pos[i] - 2, pos[j] - 2, 5, 5);
+    }
+    if (v > 6) { fill(0, n - 11, 6, 3); fill(n - 11, 0, 3, 6); }
+    var out = [], up = true;
+    for (c = n - 1; c > 0; c -= 2) {
+      if (c === 6) c--;
+      for (i = 0; i < n; i++) { r = up ? n - 1 - i : i; if (!fn[r][c]) out.push([r, c]); if (!fn[r][c - 1]) out.push([r, c - 1]); }
+      up = !up;
+    }
+    return out;
+  }
+  // which error-correction block each codeword belongs to, in the interleaved order they are drawn
+  function qrBlocks(n){
+    var B = QR.mod.getRSBlocks((n - 17) / 4, {L:1, M:0, Q:3, H:2}[QR.ec]), own = [], i, b, max = 0;
+    B.forEach(function(x){ max = Math.max(max, x.dataCount); });
+    for (i = 0; i < max; i++) for (b = 0; b < B.length; b++) if (i < B[b].dataCount) own.push(b);
+    var ec = B[0].totalCount - B[0].dataCount;
+    for (i = 0; i < ec; i++) for (b = 0; b < B.length; b++) own.push(b);
+    return {own:own, count:B.length, cap:Math.floor((n < 29 ? ec - 2 : ec) / 2)};
+  }
+  /* Reads the finished picture back from its pixels: average each module, threshold it against the finder patterns,
+     then count wrong codewords per block. Reed-Solomon can repair up to `cap` of them, so more than that means unreadable. */
+  function qrCheck(){
+    var n = QR.n, px = n > 90 ? 6 : 8, c = qrCanvas(px, QR.bg === 'color' ? $('qrBg').value : '#ffffff'), W = c.width;
+    var d = c.getContext('2d').getImageData(0, 0, W, W).data, I = new Float64Array((W + 1) * (W + 1)), x, y;
+    for (y = 0; y < W; y++) { var row = 0; for (x = 0; x < W; x++) { var i = (y * W + x) * 4; row += .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2]; I[(y + 1) * (W + 1) + x + 1] = I[y * (W + 1) + x + 1] + row; } }
+    c.width = c.height = 0;
+    var avg = function(r, col, size){  // mean brightness of a size × size window (in modules) centred on a module
+      var cx = (col + QR_QUIET + .5) * px, cy = (r + QR_QUIET + .5) * px, h = size * px / 2;
+      var a = Math.round(cx - h), b = Math.round(cx + h), e = Math.round(cy - h), f = Math.round(cy + h), w = W + 1;
+      return (I[f * w + b] - I[e * w + b] - I[f * w + a] + I[e * w + a]) / ((b - a) * (f - e));
+    };
+    var dark = (avg(3, 3, 3) + avg(3, n - 4, 3) + avg(n - 4, 3, 3)) / 3, light = (avg(-2, 3, 2) + avg(3, -2, 2) + avg(n + 1, n + 1, 2)) / 3;
+    var inv = dark > light, thr = (dark + light) / 2, P = qrPath(n), B = qrBlocks(n), total = B.own.length;
+    var worst = function(size){
+      var bad = new Uint8Array(total), per = new Uint16Array(B.count), k;
+      for (k = 0; k < total * 8; k++) { var m = P[k]; if ((avg(m[0], m[1], size) < thr) !== inv !== QR.q.isDark(m[0], m[1])) bad[k >> 3] = 1; }
+      for (k = 0; k < total; k++) if (bad[k]) per[B.own[k]]++;
+      return Math.max.apply(null, per) / B.cap;
+    };
+    return {contrast:Math.abs(light - dark) / 255, inv:inv, clear:worst(.5), blur:worst(1.3)};
+  }
+  function qrVerdict(r){
+    var why = [], s = 'ok', risk = function(){ if (s === 'ok') s = 'risk'; };
+    if (r.contrast < .2) { s = 'bad'; why.push(t('顏色和背景太接近，選深一點的顏色。', 'The color is too close to the background. Pick a darker color.')); }
+    else if (r.contrast < .4) { risk(); why.push(t('顏色和背景的對比偏低，光線差時可能掃不到。', 'Contrast is low, so it may fail in poor light.')); }
+    if (r.clear > 1) { s = 'bad'; why.push(t('logo 蓋掉太多內容，把 logo 調小一點。', 'The logo covers too much of the code. Make it smaller.')); }
+    else if (r.blur > 1 || r.clear > .7) { risk(); why.push(t('logo 有點大，畫面模糊或印得不清楚時可能掃不到。', 'The logo is a bit large, so a blurry shot or poor print may fail.')); }
+    if (QR.n > 80) { risk(); why.push(t('內容很長，格子會很細，要做大一點、靠近一點才好掃。', 'The content is long, so the squares are tiny. Make it big and scan from close up.')); }
+    if (r.inv) { risk(); why.push(t('圖案比背景亮，有些掃描器不支援這種反白的 QR Code。', 'The pattern is lighter than the background, and some scanners don\'t support that.')); }
+    if (s === 'ok') why.push(t('模擬清楚和有點模糊的畫面，都讀得出來。', 'It reads correctly in both a clear and a slightly blurry simulated shot.'));
+    if (QR.logo && r.clear <= 1) why.push(t('logo 用掉 ', 'The logo uses ') + Math.round(r.clear * 100) + t('% 的容錯空間。', '% of the error correction.'));
+    if (QR.bg === 'none') why.push(t('這是以白底計算的，透明圖請放在淺色背景上。', 'This assumes a white background, so place the transparent image on something light.'));
+    return {s:s, why:why};
+  }
+  function qrShow(s, why){
+    $('qrScan').hidden = false; $('qrScan').setAttribute('data-s', s);
+    $('qrState').textContent = s === 'ok' ? t('掃得到', 'Scans fine') : s === 'risk' ? t('不太保險', 'Risky') : t('很可能掃不到', 'Probably won\'t scan');
+    var ul = $('qrWhy'); ul.innerHTML = ''; why.forEach(function(w){ ul.appendChild(el('li', null, w)); });
+  }
+  function qrRender(){
+    if (!QR.mod) return;
+    var text = $('qrText').value.trim(), ok = false, tick = ++QR.tick;
+    $('qrHint').hidden = !/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(\/\S*)?$/i.test(text);
+    $('qrSizeOut').textContent = $('qrSize').value + '%'; $('qrLogoOpt').hidden = !QR.logo; $('qrBg').hidden = QR.bg !== 'color';
+    if (text) try { qrMake(text); ok = true; } catch (e) {}
+    $('qrPng').disabled = $('qrSvg').disabled = !ok;
+    $('qrMsg').textContent = ok ? '' : text ? t('內容太長，放不進一個 QR Code，請縮短一點' + (QR.logo ? '，或拿掉 logo。' : '。'), 'Too long for one QR code. Shorten it' + (QR.logo ? ' or remove the logo.' : '.')) : t('先輸入網址或文字。', 'Enter a link or some text first.');
+    $('qrBox').classList.toggle('clear', QR.bg === 'none');
+    if (!ok) { $('qrBox').innerHTML = ''; $('qrScan').hidden = true; return; }
+    $('qrBox').innerHTML = qrMarkup();
+    var im = $('qrBox').firstChild; im.setAttribute('role', 'img'); im.setAttribute('aria-label', t('QR Code 預覽', 'QR code preview'));
+    var v = qrVerdict(qrCheck()); qrShow(v.s, v.why);
+    if (v.s !== 'bad' && 'BarcodeDetector' in window) qrNative(text, tick, v);
+  }
+  // browsers that ship a barcode reader (Android Chrome, Safari on some systems) get a real scan on top of the simulation
+  async function qrNative(text, tick, v){
+    try {
+      if ((await BarcodeDetector.getSupportedFormats()).indexOf('qr_code') < 0 || tick !== QR.tick) return;
+      var c = qrCanvas(Math.max(3, Math.round(600 / (QR.n + 8))), QR.bg === 'color' ? $('qrBg').value : '#ffffff'), got = await new BarcodeDetector({formats:['qr_code']}).detect(c);
+      if (tick !== QR.tick) return;
+      if (got.some(function(g){ return g.rawValue === text; })) v.why.push(t('這台裝置內建的掃描器也讀對了。', 'This device\'s built-in scanner read it correctly too.'));
+      else { if (v.s === 'ok') { v.s = 'risk'; v.why.shift(); } v.why.unshift(t('這台裝置內建的掃描器讀不出來。', 'This device\'s built-in scanner couldn\'t read it.')); }
+      qrShow(v.s, v.why);
+    } catch (e) {}
+  }
+  async function qrPick(f){
+    if (!/^image\//.test(f.type) && !isHeic(f)) { $('qrMsg').textContent = t('這不是圖片檔。', 'That isn\'t an image.'); return; }
+    if (f.size > LIM.heicMB * MB) { $('qrMsg').textContent = t('圖片超過 ' + LIM.heicMB + ' MB。', 'That image is over ' + LIM.heicMB + ' MB.'); return; }
+    try {
+      var src, w, h, u = null;
+      if (/svg/.test(f.type)) {
+        // SVG goes through an <img>; one without its own size is drawn at 512 px
+        src = new Image(); u = URL.createObjectURL(f); src.src = u; await src.decode(); w = src.naturalWidth || 512; h = src.naturalHeight || 512;
+        var up = 512 / Math.max(w, h); w *= up; h *= up;
+      } else { src = await rdDecode(f); w = src.width; h = src.height; }
+      var k = Math.min(1, 512 / Math.max(w, h)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+      var g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, c.width, c.height);
+      if (src.close) src.close(); if (u) URL.revokeObjectURL(u);
+      c.url = c.toDataURL('image/png'); QR.logo = c; qrRender();
+    } catch (e) { $('qrMsg').textContent = e && e.message === 'lib' ? tx(LIB_FAIL) : t('讀不出這張圖。', 'Couldn\'t read this image.'); }
+  }
+  function qrName(ext){
+    var s = $('qrText').value.trim().replace(/^https?:\/\/(www\.)?/i, '').replace(/[^\w\u4e00-\u9fff.-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '').slice(0, 40);
+    return 'qr-' + (s || 'code') + ext;
+  }
+  dropZone('qrDrop', function(fs){ qrPick(fs[0]); });
+  $('qrNoLogo').addEventListener('click', function(){ QR.logo = null; qrRender(); });
+  ['qrText', 'qrBg', 'qrSize', 'qrClear'].forEach(function(id){ $(id).addEventListener('input', qrRender); });
+  segInit('qrSws', 'aria-pressed', function(b){ $('qrFg').value = b.getAttribute('data-c'); qrRender(); });
+  $('qrFg').addEventListener('input', function(){
+    var v = this.value;
+    document.querySelectorAll('#qrSws .rd-sw').forEach(function(x){ x.setAttribute('aria-pressed', String(x.getAttribute('data-c') === v)); });
+    qrRender();
+  });
+  segInit('qrBgSeg', 'aria-pressed', function(b){ QR.bg = b.getAttribute('data-b'); qrRender(); });
+  $('qrPng').addEventListener('click', function(){
+    // whole pixels per module keep every edge sharp, so the size lands near the chosen one
+    var c = qrCanvas(Math.max(2, Math.round($('qrPx').value / (QR.n + 2 * QR_QUIET))), QR.bg === 'color' ? $('qrBg').value : null), w = c.width;
+    c.toBlob(function(b){ if (!b) return; saveBlob(b, qrName('.png')); $('qrMsg').textContent = t('已下載 PNG，', 'PNG downloaded, ') + w + ' × ' + w + ' px'; }, 'image/png');
+  });
+  $('qrSvg').addEventListener('click', function(){ saveBlob(new Blob([qrMarkup()], {type:'image/svg+xml'}), qrName('.svg')); $('qrMsg').textContent = t('已下載 SVG', 'SVG downloaded'); });
+  function qrOpen(){
+    if (current !== 'qr' || QR.mod) return;
+    qrLoad().then(qrRender, function(){ $('qrMsg').textContent = t('QR 程式庫下載失敗，請確認網路後重新整理。', 'Couldn\'t load the QR library. Check your connection and refresh.'); });
+  }
+  window.addEventListener('hashchange', qrOpen);
+
   /* ================= language switch ================= */
   function renderAll(){
     applyStatic();
@@ -4283,7 +4534,7 @@
     renderCV();
     if ($('projDlg').open && PD.key) fillProj();
     calcCap(); if ($('capReverseMsg').textContent) $('capReverseMsg').textContent = '';
-    hsvSync(false); if (HSV.hsv) hsvRender(); dlTick(); arRender();
+    hsvSync(false); if (HSV.hsv) hsvRender(); dlTick(); arRender(); qrRender();
   }
   $('langBtn').addEventListener('click', function(){ LANG = LANG === 'en' ? 'zh' : 'en'; save('hy-lang', LANG); renderAll(); });
 
@@ -4398,7 +4649,7 @@
   tmSetup();
   renderAll();
   route();
-  arOpen();
+  arOpen(); qrOpen();
   maybeIntro();
   FROG.refresh();
   window.addEventListener('hashchange', FROG.refresh);
