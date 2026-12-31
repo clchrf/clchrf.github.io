@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-g3vqAkcbLMWBPU3fSgyo3JNAZ76DILdatgKYhiJpA8k=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8CmXPgKwe/7bJmQhkQlDQDY9RsADIQP3Se/c3nfpilc=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>李欣妍 Hsin-Yen Lee｜作品集與工具箱</title>
@@ -434,9 +434,7 @@
   @media (prefers-reduced-motion: reduce){ .km-g{animation:none;stroke-dashoffset:0} .tm-ring,.dl-colon,.tool-card:hover .tool-media svg{animation:none;transform:none} }
   .tool-card p .ln{display:block}
   .play-title{font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-0.02em;margin-top:56px}
-  .play-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
-  .play-grid .tool-media{aspect-ratio:5/2}
-  @media (max-width:860px){ .play-grid{grid-template-columns:1fr} .play-grid .tool-media{aspect-ratio:2/1} }
+  .play-grid{margin-top:20px}
   .privacy{font-size:14px;color:var(--ink-3);margin-top:18px;text-align:center}
 
   /* cv */
@@ -2007,6 +2005,19 @@
     slow: function(){
       var c = function(r, o, r2){ return '<circle cx="200" cy="120" r="' + r + '" style="fill:#7fa99b" opacity="' + o + '">' + (RM ? '' : '<animate attributeName="r" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.42;.5;1" keySplines=".4 0 .4 1;0 0 1 1;.4 0 .4 1" values="' + [r, r2, r2, r].join(';') + '"/>') + '</circle>'; };
       return sv(c(52, .16, 100) + c(42, .28, 74) + c(32, .9, 48));
+    },
+    pets: function(){
+      // a sleepy calico cat
+      var paw = function(x){ return '<ellipse cx="' + x + '" cy="178" rx="19" ry="13" style="fill:#fbecd3"/><path d="M' + (x - 6) + ' 181v7M' + (x + 6) + ' 181v7" stroke-width="2.5" style="stroke:#c9ab80" ' + S + '/>'; };
+      return sv('<g transform="translate(0 11)"><path d="M136 92L140 34Q142 26 150 31L190 58Z" style="fill:#3a3330"/><path d="M264 92L260 34Q258 26 250 31L210 58Z" style="fill:#e8a33d"/>' +
+        '<path d="M147 66L150 46L168 58ZM253 66L250 46L232 58Z" style="fill:#f0a9a0"/>' +
+        '<clipPath id="ptHead' + (++TOOL_ART.n) + '"><ellipse cx="200" cy="114" rx="76" ry="64"/></clipPath>' +
+        '<g clip-path="url(#ptHead' + TOOL_ART.n + ')"><rect x="120" y="46" width="160" height="136" style="fill:#fbecd3"/>' +
+        '<ellipse cx="146" cy="82" rx="50" ry="52" style="fill:#3a3330"/><ellipse cx="262" cy="76" rx="42" ry="46" style="fill:#e8a33d"/></g>' +
+        '<path d="M154 110q12 9 24 0" stroke-width="5" style="fill:none;stroke:#fbecd3" ' + S + '/><path d="M222 110q12 9 24 0" stroke-width="5" style="fill:none;stroke:#3a3330" ' + S + '/>' +
+        '<path d="M193 126h14l-7 8z" style="fill:#e58c84;stroke:#e58c84" stroke-width="3" stroke-linejoin="round"/><path d="M200 136q-6 10-15 5M200 136q6 10 15 5" stroke-width="3.5" style="fill:none;stroke:#3a3330" ' + S + '/>' +
+        '<path d="M112 122l30 4M112 142l30-4M288 122l-30 4M288 142l-30-4" stroke-width="3" style="stroke:var(--ink-3)" ' + S + '/>' +
+        paw(160) + paw(240) + '</g>');
     }
   };
   var TOOLS = [
@@ -2029,8 +2040,9 @@
   ];
 
   var PLAY = [
-    {href:'fingertip/', art:'fingertip', name:['指尖小遊戲', 'Fingertip'], desc:['八個一根手指就能玩的小遊戲，像短影音一樣往上滑，|但它有盡頭。可以加到手機主畫面，離線也能玩。', 'Eight one-finger mini-games you swipe through like short videos,|except this feed ends. Add it to your home screen to play offline. In Chinese.']},
-    {href:'https://clchrf.com/slow-down/', art:'slow', name:['慢慢來', 'Slow Down'], desc:['需要喘口氣的時候可以打開：呼吸練習、54321 著陸、|身體放鬆和背景聲。免登入，筆記只留在你的瀏覽器裡。', 'For when you need a breather: breathing, 54321 grounding,|body relaxation and ambient sound. No sign-in, and notes stay in your browser. In Chinese.']}
+    {href:'fingertip/', art:'fingertip', name:['指尖小遊戲', 'Fingertip'], desc:['八個一根手指就能玩的小遊戲，像短影音一樣往上滑，但它有盡頭。可以加到手機主畫面，離線也能玩。', 'Eight one-finger mini-games you swipe through like short videos, except this feed ends. Add it to your home screen to play offline. In Chinese.']},
+    {href:'https://clchrf.com/slow-down/', art:'slow', name:['慢慢來', 'Slow Down'], desc:['需要喘口氣的時候可以打開：呼吸練習、54321 著陸、身體放鬆和背景聲。免登入，筆記只留在你的瀏覽器裡。', 'For when you need a breather: breathing, 54321 grounding, body relaxation and ambient sound. No sign-in, and notes stay in your browser. In Chinese.']},
+    {href:'pets/', art:'pets', name:['喵汪取名所', 'Pet Namer'], desc:['傳一張貓狗照片，取三個好笑的名字，做成梗圖、競選看板或長輩圖。免登入，照片不會上傳。', 'Pick a cat or dog photo, get three funny names and turn it into a meme. No sign-in, and photos are never uploaded. In Chinese.']}
   ];
 
   /* ================= render home ================= */
